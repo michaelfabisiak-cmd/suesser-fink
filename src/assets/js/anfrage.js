@@ -96,6 +96,12 @@
     }
     return r;
   }
+  /* Preis als HTML: kleines „ab ca." vor dem Betrag, damit die Zahl ruhig steht */
+  function preisHtml() {
+    var p = preis();
+    if (p.summe != null) return (p.ab ? '<small>ab ca.</small> ' : '') + '<b>' + esc(eur(p.summe)) + '</b>';
+    return p.text ? '<small>ab</small> <b>€ 6,50</b> <small>pro Portion</small>' : '';
+  }
   function preisText() { var p = preis(); if (p.summe != null) return (p.ab ? 'ab ca. ' : '') + eur(p.summe); return p.text; }
 
   /* ---------- Zusammenfassung ---------- */
@@ -139,12 +145,11 @@
       h += '<div class="af-side-weg">' + esc(WEGNAME[S.weg]) + '</div><dl>';
       z.forEach(function (r) { h += '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; });
       h += '</dl>';
-      if (p) h += '<div class="af-side-preis"><span>Richtpreis</span><strong>' + esc(p) + '</strong></div>';
-      if (S.uebergabe === 'liefern') h += '<p class="af-side-klein">zzgl. Lieferung ab € 10</p>';
+      if (p) h += '<div class="af-side-preis"><span class="k">Richtpreis' + (S.uebergabe === 'liefern' ? ' · zzgl. Lieferung ab € 10' : '') + '</span><span class="v">' + preisHtml() + '</span></div>';
     }
     h += '<p class="af-side-klein">Noch unverbindlich. Den Preis bestätige ich Ihnen persönlich.</p></div>';
     side.innerHTML = h;
-    navPreis.innerHTML = p ? '<span>Richtpreis</span><strong>' + esc(p) + '</strong>' : '';
+    navPreis.innerHTML = p ? '<span>Richtpreis</span><strong>' + preisHtml() + '</strong>' : '';
   }
 
   /* ---------- Symbole (eigene Linienzeichnungen, 48 × 48) ---------- */
@@ -354,7 +359,7 @@
     });
     if (S.uebergabe === 'liefern' && S.adresse) h += '<div class="af-rv-row"><span>Adresse</span><b>' + esc(S.adresse) + '</b><button type="button" class="af-edit" data-act="goto" data-val="' + st.indexOf('termin') + '">Ändern</button></div>';
     h += '<div class="af-rv-row"><span>Kontakt</span><b>' + esc([S.name, S.mail, S.tel].filter(Boolean).join(' · ')) + '</b><button type="button" class="af-edit" data-act="goto" data-val="' + st.indexOf('kontakt') + '">Ändern</button></div>';
-    if (p) h += '<div class="af-rv-preis"><span>Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + '</span><strong>' + esc(p) + '</strong></div>';
+    if (p) h += '<div class="af-rv-preis"><span>Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + '</span><strong>' + preisHtml() + '</strong></div>';
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese Ihre Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich Ihnen den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label>';
     return h;
