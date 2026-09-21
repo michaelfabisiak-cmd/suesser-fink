@@ -23,6 +23,26 @@
       "fotoAlt": "Moussetörtchen Sonnengeküsst von Süßer Fink, Draufsicht",
       "abPreis": "ab € 27,-",
       "groessen": "6, 10, 14 oder 20 Portionen"
+    },
+    {
+      "name": "Zimt-Mousse mit Bratapfel",
+      "saison": true,
+      "text": "Winterzeit: Zimt-Mousse mit einer Einlage aus Bratapfel.",
+      "allergene": "auf Anfrage",
+      "foto": "/assets/img/torten/mousse-zimt-bratapfel.jpg",
+      "fotoAlt": "Moussetörtchen Zimt-Mousse mit Bratapfel von Süßer Fink",
+      "abPreis": "ab € 27,-",
+      "groessen": "6, 10 oder 14 Portionen"
+    },
+    {
+      "name": "Maroni-Mousse mit Kirsche",
+      "saison": true,
+      "text": "Winterzeit: Maroni-Mousse mit Kirscheinlage.",
+      "allergene": "auf Anfrage",
+      "foto": "/assets/img/torten/mousse-maroni-kirsche.jpg",
+      "fotoAlt": "Moussetörtchen Maroni-Mousse mit Kirsche von Süßer Fink",
+      "abPreis": "ab € 27,-",
+      "groessen": "6, 10 oder 14 Portionen"
     }
   ],
   "moussePreise": [
@@ -43,28 +63,10 @@
       "preis": "€ 82,-"
     }
   ],
-  "mousseHinweis": "Abholung nach Vorbestellung, ab 4 Tagen im Voraus.",
+  "mousseHinweis": "Die beiden Wintersorten gibt es in der kalten Jahreszeit. Abholung nach Vorbestellung, ab 4 Tagen im Voraus.",
   "tortenTitel": "Torten",
   "tortenSub": "Meine Klassiker. Innen leichter als gewohnt, im Geschmack dafür kräftiger.",
   "torten": [
-    {
-      "name": "Erdbeer-Joghurt",
-      "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
-      "allergene": "A · C · G",
-      "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
-      "fotoAlt": "Torte Erdbeer-Joghurt von Süßer Fink, Draufsicht",
-      "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
-    },
-    {
-      "name": "Topfenobers mit Himbeere",
-      "text": "Leichte Topfenoberscreme, erfrischende Himbeereinlage, dünne Biskuitböden.",
-      "allergene": "A · C · G",
-      "foto": "/assets/img/torten/topfenobers-himbeere.jpg",
-      "fotoAlt": "Torte Topfenobers mit Himbeere von Süßer Fink, Draufsicht",
-      "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
-    },
     {
       "name": "Schwarzwälder Kirsch",
       "text": "Schokoladenböden mit Kirschkompott, leichter Schokoladencreme und Kirschwasserobers.",
@@ -75,10 +77,46 @@
       "groessen": "6 bis 35 Portionen"
     },
     {
+      "name": "Esterhazytorte",
+      "text": "Der Wiener Klassiker mit dem typischen Muster aus Schokolade und Mandelblättchen am Rand.",
+      "allergene": "auf Anfrage",
+      "foto": "/assets/img/torten/esterhazytorte.jpg",
+      "fotoAlt": "Esterhazytorte von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Nougat-Walnuss",
+      "text": "Nougatcreme mit Walnüssen, obenauf karamellisierte Walnuss.",
+      "allergene": "auf Anfrage",
+      "foto": "/assets/img/torten/nougat-walnuss.jpg",
+      "fotoAlt": "Nougat-Walnuss-Torte von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Erdbeer-Joghurt",
+      "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
+      "allergene": "A · C · G",
+      "foto": "",
+      "fotoAlt": "Torte Erdbeer-Joghurt von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Topfenobers mit Himbeere",
+      "text": "Leichte Topfenoberscreme, erfrischende Himbeereinlage, dünne Biskuitböden.",
+      "allergene": "A · C · G",
+      "foto": "",
+      "fotoAlt": "Torte Topfenobers mit Himbeere von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
       "name": "Schokolade & Frucht",
       "text": "Schokoladenböden mit feiner Schokoladencreme und Fruchteinlage: Erdbeer, Himbeer, Mango oder Orange.",
       "allergene": "A · C · F · G",
-      "foto": "/assets/img/torten/schokolade-frucht.jpg",
+      "foto": "",
       "fotoAlt": "Torte Schokolade & Frucht von Süßer Fink, Draufsicht",
       "abPreis": "ab € 28,-",
       "groessen": "6 bis 35 Portionen"
@@ -87,7 +125,7 @@
       "name": "Sachertorte",
       "text": "Saftige Schokomasse, gefüllt mit süßer Marillenmarmelade.",
       "allergene": "A · C · F · G",
-      "foto": "/assets/img/torten/sachertorte.jpg",
+      "foto": "",
       "fotoAlt": "Sachertorte von Süßer Fink, Draufsicht",
       "abPreis": "ab € 28,-",
       "groessen": "6 bis 35 Portionen"
@@ -96,7 +134,7 @@
       "name": "Trüffeltorte",
       "text": "Saftige Mandel-Schokoböden mit feiner Schokocreme.",
       "allergene": "C · F · G · H",
-      "foto": "/assets/img/torten/trueffeltorte.jpg",
+      "foto": "",
       "fotoAlt": "Trüffeltorte von Süßer Fink, Draufsicht",
       "abPreis": "ab € 28,-",
       "groessen": "6 bis 35 Portionen"
@@ -140,7 +178,7 @@
       "preis": "€ 150,-"
     }
   ],
-  "tortenHinweis": "Weitere Klassiker in denselben Größen und Preisen: Malakofftorte · Esterhazytorte · Nougat-Walnuss-Torte. Weitere Sorten und Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
+  "tortenHinweis": "Weitere Klassiker in denselben Größen und Preisen: Malakofftorte, Tiramisu, Mozarttorte und mehr. Weitere Sorten und Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
   "kleinTitel": "Kleine Köstlichkeiten",
   "klein": [
     {
@@ -158,8 +196,8 @@
       "text": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Auch als Mini-Gugelhupf einzeln oder im Quartett.",
       "preis": "450 g € 12,50 · Mini einzeln € 3,- · Quartett € 9,-",
       "allergene": "A · C · F · G · H",
-      "foto": "/assets/img/torten/gugelhupf.jpg",
-      "fotoAlt": "Gugelhupf von Süßer Fink"
+      "foto": "/assets/img/torten/gugelhupf-quartett.jpg",
+      "fotoAlt": "Gugelhupf-Quartett von Süßer Fink im Geschenkkarton"
     },
     {
       "name": "Bruchschokolade",
@@ -173,11 +211,11 @@
     {
       "name": "Teebäckerei",
       "neu": false,
-      "text": "Gemischte Teebäckerei aus meiner Backstube, in der Dose oder im Beutel. Ab Herbst auch als Weihnachtsdose.",
+      "text": "Gemischte Teebäckerei aus meiner Backstube. Zu Weihnachten zehn Sorten, im Goldkarton oder in der Keksdose, siehe unten.",
       "preis": "300 g € 18,50 · 500 g € 29,50 · 1000 g € 54,-",
       "allergene": "A · C · F · G · H",
-      "foto": "",
-      "fotoAlt": ""
+      "foto": "/assets/img/torten/teebaeckerei-dose.jpg",
+      "fotoAlt": "Teebäckerei von Süßer Fink in der Keksdose"
     }
   ],
   "wunschTitel": "Ihre Wunschtorte",
@@ -234,7 +272,7 @@
       "preis": "Erdbeeren € 2,- · Macarons € 2,50 je Stück"
     }
   ],
-  "wunschPreisSatz": "Laktosefrei oder glutenfrei: € 0,50 pro Portion, mindestens € 5. Sondergrößen wie Herz-, Buch- oder eckige Torten rechne ich Ihnen gerne aus.",
+  "wunschPreisSatz": "Mit laktosefreien Milchprodukten oder ohne glutenhaltige Zutaten: € 0,50 pro Portion, mindestens € 5. Weil in meiner Backstube auch mit Mehl gearbeitet wird, kann ich Spuren von Gluten nicht ausschließen. Sondergrößen wie Herz-, Buch- oder eckige Torten rechne ich Ihnen gerne aus.",
   "wissenTitel": "Gut zu wissen",
   "wissen": [
     {
@@ -294,10 +332,10 @@
       "antwort": "Anjuta Fink, gelernte Konditorin. Sie backt jede Torte selbst in ihrer Backstube in Wien-Oberlaa. Deshalb ist die Zahl der Torten pro Tag begrenzt."
     }
   ],
-  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50, Teebäckerei ab € 18,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
-  "wunschFoto": "/assets/img/torten/wunschtorte.jpg",
-  "wunschFotoAlt": "Wunschtorte von Süßer Fink, Draufsicht",
-  "platzhalterHinweis": "Die Tortenfotos sind Platzhalter, bis die eigenen Aufnahmen da sind.",
+  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50, Teebäckerei ab € 18,50. Zu Weihnachten: Kekse im Goldkarton ab € 18,50 für 300 g, in der Keksdose ab € 22,50, Christstollen ab € 10,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "wunschFoto": "/assets/img/torten/wunschtorte-hochzeit.jpg",
+  "wunschFotoAlt": "Hochzeitstorte von Süßer Fink, als Wunschtorte gebacken",
+  "platzhalterHinweis": "",
   "rasterHinweis": "Alle Preise gelten für die Größe mit 6 Portionen. Größere Torten stehen in der Preistabelle.",
   "wunschAnkerTitel": "Was eine Wunschtorte kostet",
   "wunschAnker": "ab € 6,50 pro Portion",
@@ -325,5 +363,90 @@
       "preis": "ab € 6,- pro Portion"
     }
   ],
-  "wunschDekorTitel": "Das Dekor kommt dazu"
+  "wunschDekorTitel": "Das Dekor kommt dazu",
+  "weihnachten": {
+    "an": true,
+    "titel": "Weihnachtsbäckerei",
+    "intro": "Zehn Sorten aus meiner Backstube. Gerne stellen Sie sich Ihre Mischung selbst zusammen oder wählen einzelne Lieblingssorten.",
+    "sorten": [
+      "Vanillekipferl",
+      "Ischler",
+      "Linzeraugen",
+      "Pistazientaler",
+      "Linzerkipferl",
+      "Eisenbahner",
+      "Lebkuchen-Polos",
+      "Nougatschnitten",
+      "Schoko-Orangen-Neros",
+      "Marillensterne"
+    ],
+    "foto": "/assets/img/weihnachtsdose.jpg",
+    "fotoAlt": "Weihnachtliche Keksdose von Süßer Fink, gefüllt mit Teebäckerei",
+    "packungen": [
+      {
+        "titel": "Kekse im Goldkarton",
+        "text": "Mischung nach Wunsch oder einzelne Sorten.",
+        "preise": [
+          [
+            "300 g",
+            "€ 18,50"
+          ],
+          [
+            "500 g",
+            "€ 29,50"
+          ],
+          [
+            "1000 g",
+            "€ 54,-"
+          ]
+        ]
+      },
+      {
+        "titel": "In der Keksdose, zum Verschenken",
+        "text": "Die weihnachtlichen Dosen schützen die Kekse. So kommen sie heil zur Familie oder mit der Post zu Ihren Liebsten.",
+        "preise": [
+          [
+            "250 g",
+            "€ 22,50"
+          ],
+          [
+            "450 g",
+            "€ 34,-"
+          ],
+          [
+            "900 g",
+            "€ 58,-"
+          ]
+        ]
+      }
+    ],
+    "dazuTitel": "Dazu aus der Backstube",
+    "dazu": [
+      [
+        "Christstollen",
+        "250 g € 10,50 · 500 g € 18,50"
+      ],
+      [
+        "Zimtsterne",
+        "200 g € 12,50"
+      ],
+      [
+        "Elisenlebkuchen",
+        "150 g € 9,50"
+      ],
+      [
+        "Aranzini-Honiglebkuchen",
+        "150 g € 9,50"
+      ],
+      [
+        "Linzertorte",
+        "klein € 8,50 · groß € 14,50"
+      ],
+      [
+        "Wintertorten",
+        "Zimt-Mousse mit Bratapfel oder Maroni-Mousse mit Kirsche, ab € 27,-"
+      ]
+    ],
+    "hinweis": "Ich backe alles frisch auf Bestellung. Preise gültig für Weihnachten 2026."
+  }
 }

@@ -40,10 +40,10 @@ eleventyComputed:
       <span class="script">{{ sortiment.moussetitel }}</span>
       <div class="goldline"></div>
     </div>
-    <div class="pgrid" style="max-width:640px;margin:0 auto">
+    <div class="pgrid">
       {% for m in sortiment.moussetoertchen %}
-      <a class="tk" href="/anfrage/?sorte=Moussetörtchen" style="grid-column:span 2">
-        <span class="ph"><img src="{{ m.foto }}" alt="{{ m.fotoAlt }}" width="560" height="560" loading="lazy"></span>
+      <a class="tk" href="/anfrage/?sorte=Moussetörtchen">
+        <span class="ph"><img src="{{ m.foto }}" alt="{{ m.fotoAlt }}" width="560" height="560" loading="lazy">{% if m.saison %}<span class="saison">Winter</span>{% endif %}</span>
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
         <span class="nm">Moussetörtchen {{ m.name }}</span>
         <span class="pr">{{ m.abPreis }}</span>
@@ -72,7 +72,7 @@ eleventyComputed:
     <div class="pgrid">
       {% for t in sortiment.torten %}
       <a class="tk" href="/anfrage/?sorte=Torte">
-        <span class="ph"><img src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="560" height="560" loading="lazy"></span>
+        <span class="ph">{% if t.foto %}<img src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="560" height="560" loading="lazy">{% else %}<span class="ph-marke" aria-hidden="true"><img src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span>Foto folgt</span></span>{% endif %}</span>
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
         <span class="nm">{{ t.name }}</span>
         <span class="pr">{{ t.abPreis }}</span>
@@ -82,7 +82,7 @@ eleventyComputed:
       </a>
       {% endfor %}
     </div>
-    <p class="ph-note">{{ sortiment.platzhalterHinweis }}</p>
+    {% if sortiment.platzhalterHinweis %}<p class="ph-note">{{ sortiment.platzhalterHinweis }}</p>{% endif %}
     <div class="prices">
       {% for p in sortiment.tortenPreise %}
       <div class="pp"><div class="n">{{ p.groesse }}</div><div class="v">{{ p.preis }}</div></div>
@@ -115,6 +115,36 @@ eleventyComputed:
     </div>
   </div>
 </section>
+
+{% set w = sortiment.weihnachten %}
+{% if w.an %}
+<section class="weihnachten" id="weihnachten">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ w.titel }}</span>
+      <div class="goldline"></div>
+      <p class="sub">{{ w.intro }}</p>
+    </div>
+    <div class="wh-top">
+      <img src="{{ w.foto }}" alt="{{ w.fotoAlt }}" width="720" height="720" loading="lazy">
+      <ul class="wh-sorten">{% for x in w.sorten %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+    <div class="duo wh-pack">
+      {% for p in w.packungen %}
+      <div class="box"><div>
+        <h3>{{ p.titel }}</h3><p>{{ p.text }}</p>
+        <div class="wh-preise">{% for q in p.preise %}<div><span>{{ q[0] }}</span><strong>{{ q[1] }}</strong></div>{% endfor %}</div>
+      </div></div>
+      {% endfor %}
+    </div>
+    <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
+    <ul class="wh-dazu">{% for d in w.dazu %}<li><span>{{ d[0] }}</span><span>{{ d[1] }}</span></li>{% endfor %}</ul>
+    <p class="note">{{ w.hinweis }}</p>
+    <div class="center" style="margin-top:22px"><a href="mailto:{{ site.email }}?subject=Weihnachtsb%C3%A4ckerei%20bestellen" class="btn btn-primary">Per E-Mail bestellen</a>
+      <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>
+  </div>
+</section>
+{% endif %}
 
 <section class="anlass" id="wunschtorten">
   <div class="wrap">

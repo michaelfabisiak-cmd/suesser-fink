@@ -37,8 +37,7 @@ eleventyComputed:
       <li>Mitgliedschaft: Wirtschaftskammer Wien, Fachgruppe Lebensmittelgewerbe</li>
       <li>Anwendbare Rechtsvorschrift: Gewerbeordnung, abrufbar unter
         <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></li>
-      <li>UID-Nummer: PLATZHALTER_UID</li>
-      <li>Firmenbuchnummer und Firmenbuchgericht: PLATZHALTER_FIRMENBUCH</li>
+      {% if site.uid %}<li>UID-Nummer: {{ site.uid }}</li>{% endif %}
     </ul>
 
     <h2>Blattlinie</h2>

@@ -8,23 +8,23 @@
   "heroFoto": "/assets/img/anjuta-fink.png",
   "heroFotoAlt": "Anjuta Fink, Konditorin der Auftragskonditorei Süßer Fink in Wien-Oberlaa",
   "aktuellAn": true,
-  "aktuellText": "Meine kurze Babypause ist vorbei, ich bin wieder in der Backstube. Danke für Ihre Geduld und die vielen lieben Rückmeldungen.",
+  "aktuellText": "Die Weihnachtsbäckerei ist da: zehn Sorten Kekse, im Goldkarton oder in der Keksdose, dazu Christstollen und Lebkuchen. Ich backe alles frisch auf Bestellung, bestellen Sie also gerne rechtzeitig.",
   "neuAn": true,
-  "neuKicker": "Neu im Sortiment",
-  "neuTitel": "Krokantschokolade",
-  "neuText": "Aromatische, nicht zu süße Krokantmasse, umhüllt von zartschmelzender Schokolade. Handgemacht und mit Bordeaux-Schleife verpackt. Ein Mitbringsel aus Oberlaa.",
-  "neuPreis": "€ 12,50",
-  "neuPreisZusatz": "150 g · Allergene A, F, G, H",
-  "neuFoto": "/assets/img/krokantschokolade.jpg",
-  "neuFotoAlt": "Krokantschokolade mit Bordeaux-Schleife",
+  "neuKicker": "Zu Weihnachten",
+  "neuTitel": "Weihnachtsbäckerei",
+  "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Ihre Mischung stellen Sie sich selbst zusammen, im Goldkarton oder in der weihnachtlichen Keksdose zum Verschenken.",
+  "neuPreis": "ab € 18,50",
+  "neuPreisZusatz": "300 g im Goldkarton · in der Keksdose ab € 22,50",
+  "neuFoto": "/assets/img/weihnachtsdose.jpg",
+  "neuFotoAlt": "Weihnachtliche Keksdose von Süßer Fink mit Teebäckerei",
   "vorschau": [
     {
       "kicker": "im Schokoladenhimmel",
       "titel": "Moussetörtchen",
       "text": "Zarter Schokoboden mit luftig-leichter Mousse au Chocolat und dunkler Ganache.",
       "preis": "ab € 27,-",
-      "groessen": "6, 10 oder 14 Portionen",
-      "foto": "/assets/img/moussetorte.png",
+      "groessen": "6, 10, 14 oder 20 Portionen",
+      "foto": "/assets/img/torten/mousse-schokoladenhimmel.jpg",
       "fotoAlt": "Moussetörtchen im Schokoladenhimmel"
     },
     {
@@ -32,18 +32,18 @@
       "titel": "Torten",
       "text": "Von Erdbeer-Joghurt bis Schwarzwälder Kirsch. Auf jeder liegt eine Goldmedaille.",
       "preis": "ab € 28,-",
-      "groessen": "6 bis 25 Portionen",
-      "foto": "/assets/img/himbeermoussetorte.png",
-      "fotoAlt": "Torte von Süßer Fink mit Goldmedaille, Wien-Oberlaa"
+      "groessen": "6 bis 35 Portionen",
+      "foto": "/assets/img/torten/schwarzwaelder-kirsch.jpg",
+      "fotoAlt": "Schwarzwälder Kirschtorte von Süßer Fink mit Goldmedaille"
     },
     {
       "kicker": "für Ihren Anlass",
       "titel": "Wunschtorten",
       "text": "Geburtstag, Taufe, Hochzeit: Ihre Torte, gemeinsam geplant und für Ihren Tag gebacken.",
-      "preis": "Preis nach Anfrage",
+      "preis": "ab € 6,50 pro Portion",
       "groessen": "Beratung inklusive",
-      "foto": "",
-      "fotoAlt": ""
+      "foto": "/assets/img/torten/tauftorte.jpg",
+      "fotoAlt": "Tauftorte von Süßer Fink mit Kirschblüten und Namen"
     }
   ],
   "vorschauHinweis": "Ihre Größe ist nicht dabei? Weitere Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
@@ -54,7 +54,7 @@
     },
     {
       "titel": "Größe und Geschmack",
-      "text": "Von 3 bis 25 Portionen, innen wie außen nach Ihrem Wunsch."
+      "text": "Von 3 bis 35 Portionen, innen wie außen nach Ihrem Wunsch."
     },
     {
       "titel": "Wunschtermin",
@@ -62,5 +62,9 @@
     }
   ],
   "bestellHinweis": "Dauert keine 2 Minuten. Ich melde mich spätestens am nächsten Werktag.",
-  "antwortBlock": "Süßer Fink ist eine Auftragskonditorei in Wien-Oberlaa. Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr."
+  "antwortBlock": "Süßer Fink ist eine Auftragskonditorei in Wien-Oberlaa. Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
+  "aktuellLink": "/sortiment/#weihnachten",
+  "aktuellLinkText": "Zur Weihnachtsbäckerei",
+  "neuLink": "/sortiment/#weihnachten",
+  "neuButton": "Sorten und Preise ansehen"
 }

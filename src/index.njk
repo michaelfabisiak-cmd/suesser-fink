@@ -32,7 +32,8 @@ eleventyComputed:
   <div class="wrap">
     <div class="aktuell-card">
       <span class="script" style="font-size:1.7rem;color:var(--gold)">Aktuelles</span>
-      <p style="margin-top:10px">{{ startseite.aktuellText }} <span class="heart" style="color:var(--gold)">&#9829;</span></p>
+      <p style="margin-top:10px">{{ startseite.aktuellText }}</p>
+      {% if startseite.aktuellLink %}<a href="{{ startseite.aktuellLink }}" class="btn btn-ghost" style="margin:14px 0 0">{{ startseite.aktuellLinkText }}</a>{% endif %}
     </div>
   </div>
 </section>
@@ -46,9 +47,9 @@ eleventyComputed:
       <h2><span class="script" style="font-size:2.2rem;display:block;color:var(--gold)">{{ startseite.neuTitel }}</span></h2>
       <p>{{ startseite.neuText }}</p>
       <div class="price">{{ startseite.neuPreis }} <small>· {{ startseite.neuPreisZusatz }}</small></div>
-      <a href="/anfrage/" class="btn btn-primary">Jetzt vorbestellen</a>
+      <a href="{{ startseite.neuLink or '/anfrage/' }}" class="btn btn-primary">{{ startseite.neuButton or 'Jetzt vorbestellen' }}</a>
     </div>
-    <div class="imgcol"><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="240" height="320"></div>
+    <div class="imgcol"><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="320" height="320"></div>
   </div>
 </section>
 {% endif %}
