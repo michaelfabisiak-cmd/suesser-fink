@@ -1,0 +1,93 @@
+{
+  "seoTitel": "Anjuta Fink, Konditorin in Wien-Oberlaa · Süßer Fink",
+  "seoBeschreibung": "Anjuta Fink führt die Auftragskonditorei Süßer Fink in Wien-Oberlaa. Warum sie Torten mit weniger Zucker backt, was sie verwendet und wo Sie sie treffen.",
+  "heroKicker": "Weniger Zucker, doppelter Geschmack",
+  "heroTitel": "Ich bin Anjuta Fink,<br>Konditorin in Oberlaa.",
+  "heroSiegel": "Auftragskonditorei seit November 2024",
+  "heroText1": "Auf Festen ist mir über Jahre dasselbe aufgefallen. Das erste Stück wird gelobt, danach bleibt die Torte stehen. Nicht weil sie schlecht war, sondern weil die Süße alles zugedeckt hat.",
+  "heroText2": "Also habe ich angefangen, in bewährten Rezepten den Zucker zurückzunehmen. Heute backe ich in meiner eigenen Backstube in Oberlaa, für Ihre Feier.",
+  "heroFoto": "/assets/img/anjuta-fink.png",
+  "heroFotoAlt": "Anjuta Fink in ihrer Backstube in Wien-Oberlaa",
+  "auszeichnungen": [
+    {
+      "zeichen": "1",
+      "titel": "Bundeslehrlingswettbewerb",
+      "text": "Der erste Wettbewerb"
+    },
+    {
+      "zeichen": "★",
+      "titel": "Zuckerbäcker Award",
+      "text": "Auszeichnung für Konditorei-Handwerk"
+    },
+    {
+      "zeichen": "1",
+      "titel": "Staatsmeisterschaft",
+      "text": "Austrian Skills, Konditorei"
+    },
+    {
+      "zeichen": "W",
+      "titel": "WorldSkills",
+      "text": "Berufs-Weltmeisterschaft, Team Austria"
+    }
+  ],
+  "wegTitel": "Mein Weg",
+  "weg": [
+    {
+      "wann": "Die Lehre",
+      "titel": "Handwerk von Grund auf",
+      "text": "Konditorei war für mich nie nur ein Beruf. Schon in der Lehre wollte ich wissen, wie weit ich komme. Also habe ich bei Wettbewerben mitgemacht, vom Bundeslehrlingswettbewerb bis zur Staatsmeisterschaft."
+    },
+    {
+      "wann": "Die Wettbewerbe",
+      "titel": "Arbeiten unter Zeitdruck",
+      "text": "Bei den Berufsmeisterschaften habe ich für Österreich gebacken. Was davon geblieben ist, ist weniger der Titel als die Gewohnheit, sauber zu arbeiten, auch wenn es eng wird."
+    },
+    {
+      "wann": "Die Erkenntnis",
+      "titel": "Warum so süß?",
+      "text": "Irgendwann habe ich mich gefragt, warum klassische Mehlspeisen eigentlich so süß sein müssen. Die Süße überdeckt den Geschmack. Also habe ich Rezepte umgebaut, den Zucker zurückgenommen und lange probiert, bis es gepasst hat."
+    },
+    {
+      "wann": "November 2024",
+      "titel": "Die eigene Backstube",
+      "text": "Aus dem Ausprobieren wurde meine eigene Auftragskonditorei, mitten in Oberlaa. Seither gibt es das Kaffee-Finkerl beim Dorf-Wirt, den Stand am Dorfmarkt und Torten, die für einen bestimmten Anlass entstehen."
+    }
+  ],
+  "herzTitel": "Worauf es mir ankommt",
+  "herzZitat": "Klassische Mehlspeisen sind vielen zu süß. Die Süße überdeckt den eigentlichen Geschmack. Das muss nicht sein.",
+  "herzText": "Deshalb bekommt jede Torte weniger Zucker und dafür mehr von dem, was zählt: echte Vanille, frische Früchte, gute Kuvertüre. Ob Ihnen das schmeckt, entscheiden am Ende Ihre Gäste.",
+  "zutatenTitel": "Was in Ihre Torte kommt",
+  "zutaten": [
+    {
+      "zeichen": "🥚",
+      "titel": "Bio-Eier",
+      "text": "von den Vorstadthühnern aus Unterlaa, ein paar Minuten von der Backstube"
+    },
+    {
+      "zeichen": "🌾",
+      "titel": "Mehl aus Österreich",
+      "text": "Weizen und Bio-Dinkelvollkorn"
+    },
+    {
+      "zeichen": "🧈",
+      "titel": "Reine Teebutter",
+      "text": "aus Österreich, keine Margarine"
+    },
+    {
+      "zeichen": "🍫",
+      "titel": "Belgische Kuvertüre",
+      "text": "die eine Zutat, die nicht von hier kommt"
+    },
+    {
+      "zeichen": "🍋",
+      "titel": "Echte Aromen",
+      "text": "Vanille, Zitrusabrieb, österreichischer Rübenzucker"
+    }
+  ],
+  "schlussTitel": "Auf einen Kaffee",
+  "schlussText": "Am liebsten lerne ich Sie persönlich kennen, jeden zweiten Sonntag beim Kaffee-Finkerl im Dorf-Wirt. Oder Sie erzählen mir gleich von Ihrem Anlass, dann backe ich Ihnen Ihre Wunschtorte.",
+  "schlussFoto": "/assets/img/anjuta-fink.png",
+  "antwortBlock": "Anjuta Fink ist gelernte Konditorin und führt seit November 2024 die Auftragskonditorei Süßer Fink in Wien-Oberlaa. Sie backt jede Torte selbst, mit weniger Zucker als üblich, aus Bio-Eiern aus Unterlaa, österreichischem Mehl, Teebutter und belgischer Kuvertüre.",
+  "auszeichnungTitel": "Woher ich komme",
+  "auszeichnungIntro": "Gelernt habe ich das Handwerk in der Lehre und bei Wettbewerben. Die Titel hängen an der Wand, gebacken wird trotzdem jeden Tag neu."
+}

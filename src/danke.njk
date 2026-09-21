@@ -1,0 +1,27 @@
+---
+layout: base.njk
+seiteName: "Danke"
+permalink: /danke/
+noindex: true
+eleventyComputed:
+  seoTitel: "Danke für Ihre Anfrage · Süßer Fink"
+  seoBeschreibung: "Ihre Tortenanfrage ist bei Anjuta Fink angekommen."
+---
+
+<section>
+  <div class="wrap-narrow">
+    <div class="box">
+      <div class="success">
+        <div class="medal" aria-hidden="true">&#127874;</div>
+        <span class="script">Vielen Dank!</span>
+        <h1>{{ anfrage.dankeTitel }}</h1>
+        <p>{{ anfrage.dankeText }}</p>
+        <p style="font-size:.88rem;opacity:.8">Falls es eilig ist, ruf mich einfach an: <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a></p>
+        <div style="margin-top:22px">
+          <a href="/" class="btn btn-ghost" style="margin-left:0">Zurück zur Startseite</a>
+          <a href="/sortiment/" class="btn btn-primary">Sortiment ansehen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

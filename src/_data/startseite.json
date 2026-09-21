@@ -1,0 +1,66 @@
+{
+  "seoTitel": "Torten mit weniger Zucker in Wien-Oberlaa · Süßer Fink",
+  "seoBeschreibung": "Weniger Zucker, doppelter Geschmack. Auftragskonditorei in Wien-Oberlaa: Torten ab € 28, Wunschtorten auf Bestellung. Jetzt online anfragen.",
+  "heroKicker": "Auftragskonditorei in Wien-Oberlaa",
+  "heroTitel": "Weniger Zucker,<br>doppelter Geschmack.",
+  "heroSiegel": "Handgemacht in Oberlaa · seit 2024",
+  "heroText": "Ich bin Anjuta Fink. In meiner Backstube in Oberlaa backe ich Torten, bei denen man die Frucht noch schmeckt und nicht nur die Süße. Meine Klassiker finden Sie im Sortiment, Ihre Wunschtorte backe ich genau für Ihren Anlass.",
+  "heroFoto": "/assets/img/anjuta-fink.png",
+  "heroFotoAlt": "Anjuta Fink, Konditorin der Auftragskonditorei Süßer Fink in Wien-Oberlaa",
+  "aktuellAn": true,
+  "aktuellText": "Meine kurze Babypause ist vorbei, ich bin wieder in der Backstube. Danke für Ihre Geduld und die vielen lieben Rückmeldungen.",
+  "neuAn": true,
+  "neuKicker": "Neu im Sortiment",
+  "neuTitel": "Krokantschokolade",
+  "neuText": "Aromatische, nicht zu süße Krokantmasse, umhüllt von zartschmelzender Schokolade. Handgemacht und mit Bordeaux-Schleife verpackt. Ein Mitbringsel aus Oberlaa.",
+  "neuPreis": "€ 12,50",
+  "neuPreisZusatz": "150 g · Allergene A, F, G, H",
+  "neuFoto": "/assets/img/krokantschokolade.jpg",
+  "neuFotoAlt": "Krokantschokolade mit Bordeaux-Schleife",
+  "vorschau": [
+    {
+      "kicker": "im Schokoladenhimmel",
+      "titel": "Moussetörtchen",
+      "text": "Zarter Schokoboden mit luftig-leichter Mousse au Chocolat und dunkler Ganache.",
+      "preis": "ab € 27,-",
+      "groessen": "6, 10 oder 14 Portionen",
+      "foto": "/assets/img/moussetorte.png",
+      "fotoAlt": "Moussetörtchen im Schokoladenhimmel"
+    },
+    {
+      "kicker": "Klassiker",
+      "titel": "Torten",
+      "text": "Von Erdbeer-Joghurt bis Schwarzwälder Kirsch. Auf jeder liegt eine Goldmedaille.",
+      "preis": "ab € 28,-",
+      "groessen": "6 bis 25 Portionen",
+      "foto": "/assets/img/himbeermoussetorte.png",
+      "fotoAlt": "Torte von Süßer Fink mit Goldmedaille, Wien-Oberlaa"
+    },
+    {
+      "kicker": "für Ihren Anlass",
+      "titel": "Wunschtorten",
+      "text": "Geburtstag, Taufe, Hochzeit: Ihre Torte, gemeinsam geplant und für Ihren Tag gebacken.",
+      "preis": "Preis nach Anfrage",
+      "groessen": "Beratung inklusive",
+      "foto": "",
+      "fotoAlt": ""
+    }
+  ],
+  "vorschauHinweis": "Ihre Größe ist nicht dabei? Weitere Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
+  "bestellSchritte": [
+    {
+      "titel": "Anlass",
+      "text": "Geburtstag, Taufe, Hochzeit oder einfach so."
+    },
+    {
+      "titel": "Größe und Geschmack",
+      "text": "Von 3 bis 25 Portionen, innen wie außen nach Ihrem Wunsch."
+    },
+    {
+      "titel": "Wunschtermin",
+      "text": "Sie sagen mir, wann Sie die Torte brauchen, den Termin bestätige ich persönlich."
+    }
+  ],
+  "bestellHinweis": "Dauert keine 2 Minuten. Ich melde mich spätestens am nächsten Werktag.",
+  "antwortBlock": "Süßer Fink ist eine Auftragskonditorei in Wien-Oberlaa. Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr."
+}

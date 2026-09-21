@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.all %}
+{%- if p.data.noindex !== true and p.url and not p.url.endsWith('.txt') and not p.url.endsWith('.xml') %}
+  <url>
+    <loc>{{ site.url }}{{ p.url }}</loc>
+    <changefreq>{% if p.url == '/' %}weekly{% else %}monthly{% endif %}</changefreq>
+    <priority>{% if p.url == '/' %}1.0{% elif p.url == '/anfrage/' %}0.9{% else %}0.8{% endif %}</priority>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

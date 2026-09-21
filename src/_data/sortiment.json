@@ -1,0 +1,329 @@
+{
+  "seoTitel": "Torten und Preise · Sortiment · Süßer Fink Wien-Oberlaa",
+  "seoBeschreibung": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion. Alle Preise, Dekorpreise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+  "heroKicker": "Sortiment und Preise",
+  "heroTitel": "Weniger Zucker,<br>doppelter Geschmack.",
+  "heroText": "Hier stehen meine Klassiker mit den Preisen, die auch wirklich gelten, und darunter, was eine Wunschtorte kostet. Ihre Größe ist nicht dabei? Ab 3 Portionen backe ich Ihnen jede Größe auf Anfrage.",
+  "moussetitel": "Himmlische Moussetörtchen",
+  "moussetoertchen": [
+    {
+      "name": "im Schokoladenhimmel",
+      "text": "Zarter Schokoboden mit luftig-leichter Mousse au Chocolat und dunkler Ganache.",
+      "allergene": "C · F · G",
+      "foto": "/assets/img/torten/mousse-schokoladenhimmel.jpg",
+      "fotoAlt": "Moussetörtchen im Schokoladenhimmel von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 27,-",
+      "groessen": "6, 10, 14 oder 20 Portionen"
+    },
+    {
+      "name": "Sonnengeküsst",
+      "text": "Pistazienboden mit erfrischender Himbeereinlage, fruchtiger Himbeermousse und weißer Schokolade.",
+      "allergene": "A · C · F · G · H",
+      "foto": "/assets/img/torten/mousse-sonnengekuesst.jpg",
+      "fotoAlt": "Moussetörtchen Sonnengeküsst von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 27,-",
+      "groessen": "6, 10, 14 oder 20 Portionen"
+    }
+  ],
+  "moussePreise": [
+    {
+      "groesse": "6 Portionen",
+      "preis": "€ 27,-"
+    },
+    {
+      "groesse": "10 Portionen",
+      "preis": "€ 42,-"
+    },
+    {
+      "groesse": "14 Portionen",
+      "preis": "€ 58,-"
+    },
+    {
+      "groesse": "20 Portionen",
+      "preis": "€ 82,-"
+    }
+  ],
+  "mousseHinweis": "Abholung nach Vorbestellung, ab 4 Tagen im Voraus.",
+  "tortenTitel": "Torten",
+  "tortenSub": "Meine Klassiker. Innen leichter als gewohnt, im Geschmack dafür kräftiger.",
+  "torten": [
+    {
+      "name": "Erdbeer-Joghurt",
+      "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
+      "allergene": "A · C · G",
+      "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
+      "fotoAlt": "Torte Erdbeer-Joghurt von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Topfenobers mit Himbeere",
+      "text": "Leichte Topfenoberscreme, erfrischende Himbeereinlage, dünne Biskuitböden.",
+      "allergene": "A · C · G",
+      "foto": "/assets/img/torten/topfenobers-himbeere.jpg",
+      "fotoAlt": "Torte Topfenobers mit Himbeere von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Schwarzwälder Kirsch",
+      "text": "Schokoladenböden mit Kirschkompott, leichter Schokoladencreme und Kirschwasserobers.",
+      "allergene": "A · C · F · G",
+      "foto": "/assets/img/torten/schwarzwaelder-kirsch.jpg",
+      "fotoAlt": "Torte Schwarzwälder Kirsch von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Schokolade & Frucht",
+      "text": "Schokoladenböden mit feiner Schokoladencreme und Fruchteinlage: Erdbeer, Himbeer, Mango oder Orange.",
+      "allergene": "A · C · F · G",
+      "foto": "/assets/img/torten/schokolade-frucht.jpg",
+      "fotoAlt": "Torte Schokolade & Frucht von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Sachertorte",
+      "text": "Saftige Schokomasse, gefüllt mit süßer Marillenmarmelade.",
+      "allergene": "A · C · F · G",
+      "foto": "/assets/img/torten/sachertorte.jpg",
+      "fotoAlt": "Sachertorte von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    },
+    {
+      "name": "Trüffeltorte",
+      "text": "Saftige Mandel-Schokoböden mit feiner Schokocreme.",
+      "allergene": "C · F · G · H",
+      "foto": "/assets/img/torten/trueffeltorte.jpg",
+      "fotoAlt": "Trüffeltorte von Süßer Fink, Draufsicht",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen"
+    }
+  ],
+  "tortenPreise": [
+    {
+      "groesse": "6 Port.",
+      "preis": "€ 28,-"
+    },
+    {
+      "groesse": "10 Port.",
+      "preis": "€ 45,-"
+    },
+    {
+      "groesse": "12 Port.",
+      "preis": "€ 54,-"
+    },
+    {
+      "groesse": "14 Port.",
+      "preis": "€ 61,-"
+    },
+    {
+      "groesse": "16 Port.",
+      "preis": "€ 70,-"
+    },
+    {
+      "groesse": "20 Port.",
+      "preis": "€ 87,-"
+    },
+    {
+      "groesse": "25 Port.",
+      "preis": "€ 109,-"
+    },
+    {
+      "groesse": "30 Port.",
+      "preis": "€ 130,-"
+    },
+    {
+      "groesse": "35 Port.",
+      "preis": "€ 150,-"
+    }
+  ],
+  "tortenHinweis": "Weitere Klassiker in denselben Größen und Preisen: Malakofftorte · Esterhazytorte · Nougat-Walnuss-Torte. Weitere Sorten und Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
+  "kleinTitel": "Kleine Köstlichkeiten",
+  "klein": [
+    {
+      "name": "Linzertorte",
+      "neu": false,
+      "text": "Mürber Linzerteig mit Ribiselmarmelade, das Gitter von Hand gelegt. Verpackt zum Mitnehmen.",
+      "preis": "klein 3 Port. € 8,50 · groß 6 Port. € 14,50",
+      "allergene": "A · C · G · H",
+      "foto": "",
+      "fotoAlt": ""
+    },
+    {
+      "name": "Gugelhupf",
+      "neu": false,
+      "text": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Auch als Mini-Gugelhupf einzeln oder im Quartett.",
+      "preis": "450 g € 12,50 · Mini einzeln € 3,- · Quartett € 9,-",
+      "allergene": "A · C · F · G · H",
+      "foto": "/assets/img/torten/gugelhupf.jpg",
+      "fotoAlt": "Gugelhupf von Süßer Fink"
+    },
+    {
+      "name": "Bruchschokolade",
+      "neu": true,
+      "text": "Drei Sorten: Krokant, Ruby mit Himbeere und Orange. Das Mitbringsel aus Oberlaa.",
+      "preis": "150 g: Krokant € 12,50 · Ruby-Himbeere € 10,50 · Orange € 10,50",
+      "allergene": "A · F · G · H",
+      "foto": "/assets/img/krokantschokolade.jpg",
+      "fotoAlt": "Bruchschokolade mit Bordeaux-Schleife"
+    },
+    {
+      "name": "Teebäckerei",
+      "neu": false,
+      "text": "Gemischte Teebäckerei aus meiner Backstube, in der Dose oder im Beutel. Ab Herbst auch als Weihnachtsdose.",
+      "preis": "300 g € 18,50 · 500 g € 29,50 · 1000 g € 54,-",
+      "allergene": "A · C · F · G · H",
+      "foto": "",
+      "fotoAlt": ""
+    }
+  ],
+  "wunschTitel": "Ihre Wunschtorte",
+  "wunschText": "Geburtstag, Taufe, Hochzeit oder ein ganz eigener Grund zu feiern: Ihre Wunschtorte planen wir gemeinsam, von der Füllung bis zur Dekoration. Handgemacht, einmalig, mit Goldmedaille.",
+  "wunschExtras": [
+    {
+      "titel": "Ihre Botschaft auf der Torte",
+      "text": "Handgeschrieben, in Schokolade.",
+      "preis": "bis 5 Wörter € 7,50 · ab 6 Wörter € 9,-"
+    },
+    {
+      "titel": "Schriftzug direkt auf der Torte",
+      "text": "Ohne Textblatt, frei auf die Oberfläche geschrieben.",
+      "preis": "€ 10,-"
+    },
+    {
+      "titel": "Zahl oder Name ausgestochen",
+      "text": "Aus Fondant, in Ihrer Farbe.",
+      "preis": "ab € 5,-"
+    },
+    {
+      "titel": "Schoko- oder Zuckerzahl",
+      "text": "Die Zahl als eigenes Schaustück auf der Torte.",
+      "preis": "klein € 20,- · groß € 35,-"
+    },
+    {
+      "titel": "Modellierte Figur",
+      "text": "Von Hand modelliert. Der Preis richtet sich nach dem Detailgrad.",
+      "preis": "einfach ab € 20,- · mit Detail ab € 35,-"
+    },
+    {
+      "titel": "Modellierte Blumen",
+      "text": "Je Blüte, aus Fondant oder Blütenpaste.",
+      "preis": "ab € 5,-"
+    },
+    {
+      "titel": "Echter Blumendekor",
+      "text": "Frische Blüten, lebensmittelecht abgesetzt.",
+      "preis": "ab € 15,-"
+    },
+    {
+      "titel": "Caketopper",
+      "text": "Fertige Topper in verschiedenen Ausführungen.",
+      "preis": "ab € 10,-"
+    },
+    {
+      "titel": "Essbarer Lebensmitteldruck",
+      "text": "Ihr Foto oder Motiv auf die Torte gedruckt, A4.",
+      "preis": "€ 20,-"
+    },
+    {
+      "titel": "Kleinigkeiten dazu",
+      "text": "In Schokolade getunkte Erdbeeren oder Macarons.",
+      "preis": "Erdbeeren € 2,- · Macarons € 2,50 je Stück"
+    }
+  ],
+  "wunschPreisSatz": "Laktosefrei oder glutenfrei: € 0,50 pro Portion, mindestens € 5. Sondergrößen wie Herz-, Buch- oder eckige Torten rechne ich Ihnen gerne aus.",
+  "wissenTitel": "Gut zu wissen",
+  "wissen": [
+    {
+      "titel": "Vorbestellung",
+      "text": "Klassiker aus dem Sortiment: 4 Tage vorher. Ihre Wunschtorte: am besten 2 Wochen vor dem Fest. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen."
+    },
+    {
+      "titel": "Abholung",
+      "text": "Hintere Liesingbachstraße 25, 1100 Wien-Oberlaa. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr, das Zeitfenster wählen Sie gleich in der Anfrage."
+    },
+    {
+      "titel": "Lieferung",
+      "text": "Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25. Auch zu Heurigen, Restaurants und zu Ihrer Location."
+    },
+    {
+      "titel": "Besonderheiten",
+      "text": "Allergien, vegane Wünsche, eigene Ideen? Schreiben Sie es gerne dazu, vieles lässt sich anpassen."
+    }
+  ],
+  "allergenLegende": "Allergene: A Gluten · C Eier · F Soja · G Milch · H Schalenfrüchte. Der essbare Lebensmitteldruck kann Azofarbstoffe enthalten, welche die Aktivität und Aufmerksamkeit von Kindern beeinträchtigen können.",
+  "faqTitel": "Häufige Fragen",
+  "faq": [
+    {
+      "frage": "Schmeckt eine Torte mit weniger Zucker wirklich?",
+      "antwort": "Darum geht es ja. Weniger Zucker heißt, der eigentliche Geschmack kommt durch. Schokolade schmeckt nach Schokolade, Himbeere nach Himbeere. Die Rückmeldung, die ich am öftesten höre: endlich eine Torte, die nicht zu süß ist."
+    },
+    {
+      "frage": "Wie weit im Voraus muss ich eine Torte bestellen?",
+      "antwort": "Klassiker aus dem Sortiment brauchen 4 Tage Vorlauf. Wunschtorten am besten 2 Wochen vor Ihrem Fest. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen."
+    },
+    {
+      "frage": "Was kostet eine Torte bei Süßer Fink?",
+      "antwort": "Torten kosten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen beginnen bei € 27, Linzertorte bei € 8,50, Bruchschokolade bei € 10,50."
+    },
+    {
+      "frage": "Was kostet eine Wunschtorte?",
+      "antwort": "Ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Der Preis setzt sich aus zwei Teilen zusammen: die Torte selbst, je nachdem ob klassisch, in Buttercreme oder in Fondant, und das Dekor als eigener Posten. Beides steht mit Preisen auf dieser Seite. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen."
+    },
+    {
+      "frage": "Für wie viele Personen reicht welche Tortengröße?",
+      "antwort": "Ich rechne in Portionen, nicht in Zentimetern. 6 Portionen passen für einen kleinen Kaffeetisch, 10 bis 16 für eine Familienfeier, 20 bis 35 für eine größere Feier. Ab 3 Portionen backe ich jede Größe auf Anfrage."
+    },
+    {
+      "frage": "Gibt es vegane Torten oder Rücksicht auf Allergien?",
+      "antwort": "Ja. Die Allergene stehen bei jedem Produkt, und viele Rezepte lassen sich anpassen. Schreiben Sie Ihre Besonderheiten einfach in die Anfrage."
+    },
+    {
+      "frage": "Wo kann ich abholen und liefern Sie auch?",
+      "antwort": "Abholung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa, von 9 bis 11 Uhr oder von 15 bis 18 Uhr. Lieferung bis 5 km € 10, bis 10 km € 20, bis 15 km € 25, darüber auf Anfrage. Auch direkt zum Heurigen oder zu Ihrer Location."
+    },
+    {
+      "frage": "Was ist der Unterschied zwischen Klassikern und Wunschtorten?",
+      "antwort": "Die Klassiker sind meine festen Sorten mit fixen Preisen, die Sie hier im Sortiment finden. Eine Wunschtorte planen wir gemeinsam: Füllung, Größe, Dekoration und Motiv für Ihren Anlass."
+    },
+    {
+      "frage": "Wer backt bei Süßer Fink?",
+      "antwort": "Anjuta Fink, gelernte Konditorin. Sie backt jede Torte selbst in ihrer Backstube in Wien-Oberlaa. Deshalb ist die Zahl der Torten pro Tag begrenzt."
+    }
+  ],
+  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50, Teebäckerei ab € 18,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "wunschFoto": "/assets/img/torten/wunschtorte.jpg",
+  "wunschFotoAlt": "Wunschtorte von Süßer Fink, Draufsicht",
+  "platzhalterHinweis": "Die Tortenfotos sind Platzhalter, bis die eigenen Aufnahmen da sind.",
+  "rasterHinweis": "Alle Preise gelten für die Größe mit 6 Portionen. Größere Torten stehen in der Preistabelle.",
+  "wunschAnkerTitel": "Was eine Wunschtorte kostet",
+  "wunschAnker": "ab € 6,50 pro Portion",
+  "wunschAnkerText": "Je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen.",
+  "wunschBasisTitel": "Die Basis",
+  "wunschBasis": [
+    {
+      "titel": "Klassisch",
+      "text": "Wie meine Sorten im Sortiment, mit Dekor nach Ihrem Anlass.",
+      "preis": "ab € 28,- für 6 Portionen"
+    },
+    {
+      "titel": "In Buttercreme eingestrichen",
+      "text": "Einfarbig glatt. Mehrfarbig gegen Aufpreis von € 0,50 pro Portion.",
+      "preis": "ab € 33,- für 6 Portionen"
+    },
+    {
+      "titel": "In Fondant eingedeckt",
+      "text": "Die glatte Oberfläche für Motiv- und Thementorten.",
+      "preis": "ab € 38,- für 6 Portionen"
+    },
+    {
+      "titel": "Mehrstöckig",
+      "text": "Ab 20 Portionen, inklusive Stützen und abgedecktem Transportkarton.",
+      "preis": "ab € 6,- pro Portion"
+    }
+  ],
+  "wunschDekorTitel": "Das Dekor kommt dazu"
+}

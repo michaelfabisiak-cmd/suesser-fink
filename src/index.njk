@@ -1,0 +1,162 @@
+---
+layout: base.njk
+permalink: /
+eleventyComputed:
+  seoTitel: "{{ startseite.seoTitel }}"
+  seoBeschreibung: "{{ startseite.seoBeschreibung }}"
+---
+
+<header class="hero hero--split">
+  <div class="wrap">
+    <div>
+      <span class="script">{{ startseite.heroKicker }}</span>
+      <h1>{{ startseite.heroTitel | safe }}</h1>
+      <div class="seal-line">{{ startseite.heroSiegel }}</div>
+      <p>{{ startseite.heroText }}</p>
+      <a href="/anfrage/" class="btn btn-primary">In 4 Schritten zu Ihrer Torte</a>
+      <a href="/sortiment/" class="btn btn-ghost">Sortiment ansehen</a>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ startseite.heroFoto }}" alt="{{ startseite.heroFotoAlt }}" width="420" height="378" fetchpriority="high">
+    </div>
+  </div>
+</header>
+
+<section class="antwort" aria-label="Kurz zusammengefasst">
+  <div class="wrap"><span class="mark" aria-hidden="true"></span>
+  <p>{{ startseite.antwortBlock }}</p></div>
+</section>
+
+{% if startseite.aktuellAn and startseite.aktuellText %}
+<section class="aktuell">
+  <div class="wrap">
+    <div class="aktuell-card">
+      <span class="script" style="font-size:1.7rem;color:var(--gold)">Aktuelles</span>
+      <p style="margin-top:10px">{{ startseite.aktuellText }} <span class="heart" style="color:var(--gold)">&#9829;</span></p>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if startseite.neuAn %}
+<section class="neu">
+  <div class="wrap">
+    <div>
+      <span class="tag">{{ startseite.neuKicker }}</span>
+      <h2><span class="script" style="font-size:2.2rem;display:block;color:var(--gold)">{{ startseite.neuTitel }}</span></h2>
+      <p>{{ startseite.neuText }}</p>
+      <div class="price">{{ startseite.neuPreis }} <small>· {{ startseite.neuPreisZusatz }}</small></div>
+      <a href="/anfrage/" class="btn btn-primary">Jetzt vorbestellen</a>
+    </div>
+    <div class="imgcol"><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="240" height="320"></div>
+  </div>
+</section>
+{% endif %}
+
+<section id="sortiment">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">Mein Sortiment</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="cards">
+      {% for k in startseite.vorschau %}
+      <div class="pcard">
+        <div class="imgbox">
+          {% if k.foto %}<img src="{{ k.foto }}" alt="{{ k.fotoAlt }}" loading="lazy">
+          {% else %}<div class="tortentile" role="img" aria-label="Wunschtorten von Süßer Fink"><img src="/assets/img/logo-suesser-fink.png" alt="" loading="lazy"><span>Jede Torte mit echter Goldmedaille</span></div>{% endif %}
+        </div>
+        <div class="body">
+          <span class="script">{{ k.kicker }}</span>
+          <h3>{{ k.titel }}</h3>
+          <p>{{ k.text }}</p>
+          <div class="price">{{ k.preis }}</div>
+          <div class="sizes">{{ k.groessen }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="center" style="margin-top:30px;font-size:.92rem;opacity:.85">{{ startseite.vorschauHinweis }}</p>
+    <div class="center" style="margin-top:22px"><a href="/sortiment/" class="btn btn-ghost" style="margin-left:0">Alle Sorten und Preise</a></div>
+  </div>
+</section>
+
+<section class="termine" id="termine">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ termine.titel }}</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="tgrid">
+      {% for ort in termine.orte %}
+      {% set kommende = ort.termine | kommend %}
+      {% if kommende.length %}
+      <div class="tcard">
+        <h3>{{ ort.name }}</h3>
+        <div class="sub">{{ ort.beschreibung }}</div>
+        <div class="dates">
+          {% for t in kommende %}{{ t.anzeige }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <p class="center" style="margin-top:26px;opacity:.85">{{ termine.schlusssatz }} <span class="heart">&#9829;</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote" id="quoteSlider" style="position:relative;min-height:180px">
+      {% for s in bewertungen.stimmen %}
+      <div class="qslide{% if loop.first %} on{% endif %}" data-i="{{ loop.index0 }}">
+        <p>&bdquo;{{ s.text }}&ldquo;</p>
+        <div class="who">{{ s.wer }}</div>
+      </div>
+      {% endfor %}
+      <div class="qdots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bestell" id="bestellen">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">Der süße Weg zu Ihrer Bestellung</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="steps">
+      {% for s in startseite.bestellSchritte %}
+      <div class="step"><div class="n">{{ loop.index }}</div><h3>{{ s.titel }}</h3><p>{{ s.text }}</p></div>
+      {% endfor %}
+    </div>
+    <div class="center">
+      <a href="/anfrage/" class="btn btn-primary">Anfrage starten</a>
+      <p style="margin-top:14px;font-size:.85rem;opacity:.75">{{ startseite.bestellHinweis }}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('#quoteSlider .qslide'));
+  if(slides.length<2)return;
+  var dotbox=document.querySelector('#quoteSlider .qdots'), i=0, timer;
+  slides.forEach(function(_,n){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','Bewertung '+(n+1)+' anzeigen');
+    if(n===0)b.classList.add('on');
+    b.onclick=function(){go(n);reset();};
+    dotbox.appendChild(b);
+  });
+  var dots=[].slice.call(dotbox.children);
+  function go(n){
+    slides[i].classList.remove('on');dots[i].classList.remove('on');
+    i=n;slides[i].classList.add('on');dots[i].classList.add('on');
+  }
+  function reset(){clearInterval(timer);start();}
+  function start(){timer=setInterval(function(){go((i+1)%slides.length);},7000);}
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)start();
+})();
+</script>

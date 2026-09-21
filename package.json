@@ -1,0 +1,23 @@
+{
+  "name": "suesser-fink",
+  "version": "1.0.0",
+  "description": "Website der Auftragskonditorei Süßer Fink, Wien-Oberlaa",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve --port=8080",
+    "clean": "rm -rf _site"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/great-vibes": "^5.3.0",
+    "@fontsource/jost": "^5.3.0"
+  },
+  "private": true
+}

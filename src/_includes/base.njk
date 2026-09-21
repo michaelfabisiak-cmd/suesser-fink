@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ seoTitel }}</title>
+<meta name="description" content="{{ seoBeschreibung | plain }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% else %}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">{% endif %}
+<meta name="author" content="Anjuta Fink">
+<meta name="geo.region" content="AT-9">
+<meta name="geo.placename" content="Wien-Oberlaa">
+<meta name="geo.position" content="{{ site.geoLat }};{{ site.geoLon }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Süßer Fink">
+<meta property="og:locale" content="de_AT">
+<meta property="og:title" content="{{ seoTitel }}">
+<meta property="og:description" content="{{ seoBeschreibung | plain }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/assets/img/anjuta-fink.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5C1A23">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/jost-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v={{ cssVersion }}">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Bakery",
+      "@id": "{{ site.url }}/#konditorei",
+      "name": "Süßer Fink",
+      "alternateName": ["Süßer Fink in Oberlaa", "Süßer Fink Auftragskonditorei"],
+      "description": "{{ site.kurzbeschreibung }}",
+      "slogan": "{{ site.claim }}",
+      "url": "{{ site.url }}",
+      "telephone": "{{ site.telefon }}",
+      "email": "{{ site.email }}",
+      "image": "{{ site.url }}/assets/img/anjuta-fink.png",
+      "logo": { "@type": "ImageObject", "url": "{{ site.url }}/icon-512.png", "width": 512, "height": 512 },
+      "foundingDate": "{{ site.gruendung }}",
+      "priceRange": "€€",
+      "currenciesAccepted": "EUR",
+      "paymentAccepted": "Bar, Überweisung",
+      "knowsLanguage": "de-AT",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ site.strasse }}",
+        "postalCode": "{{ site.plz }}",
+        "addressLocality": "{{ site.ort }}",
+        "addressRegion": "Wien",
+        "addressCountry": "{{ site.land }}"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": "{{ site.geoLat }}", "longitude": "{{ site.geoLon }}" },
+      "hasMap": "{{ site.googleMaps }}",
+      "areaServed": [
+        { "@type": "City", "name": "Wien" },
+        { "@type": "AdministrativeArea", "name": "Wien-Favoriten" },
+        { "@type": "Place", "name": "Oberlaa" },
+        { "@type": "Place", "name": "Unterlaa" },
+        { "@type": "Place", "name": "Rothneusiedl" }
+      ],
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "09:00", "closes": "18:00",
+        "description": "Abholung nach Vereinbarung, Bestellung online oder telefonisch"
+      }],
+      "founder": { "@id": "{{ site.url }}/ueber-mich/#anjuta" },
+      "employee": { "@id": "{{ site.url }}/ueber-mich/#anjuta" },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "Torte, 6 bis 25 Portionen",
+          "itemOffered": { "@type": "Product", "name": "Torte mit weniger Zucker", "category": "Torte" },
+          "priceCurrency": "EUR", "price": "28.00",
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "28.00", "maxPrice": "109.00", "priceCurrency": "EUR" },
+          "availability": "https://schema.org/PreOrder",
+          "url": "{{ site.url }}/sortiment/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Moussetörtchen, 6 bis 14 Portionen",
+          "itemOffered": { "@type": "Product", "name": "Moussetörtchen", "category": "Torte" },
+          "priceCurrency": "EUR", "price": "27.00",
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "27.00", "maxPrice": "58.00", "priceCurrency": "EUR" },
+          "availability": "https://schema.org/PreOrder",
+          "url": "{{ site.url }}/sortiment/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Wunschtorte für Geburtstag, Taufe oder Hochzeit",
+          "itemOffered": { "@type": "Product", "name": "Wunschtorte nach Anlass", "category": "Motivtorte" },
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/PreOrder",
+          "url": "{{ site.url }}/anfrage/"
+        }
+      ],
+      "potentialAction": {
+        "@type": "OrderAction",
+        "name": "Torte anfragen",
+        "target": { "@type": "EntryPoint", "urlTemplate": "{{ site.url }}/anfrage/", "inLanguage": "de-AT",
+                    "actionPlatform": ["https://schema.org/DesktopWebPlatform","https://schema.org/MobileWebPlatform"] }
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/ueber-mich/#anjuta",
+      "name": "Anjuta Fink",
+      "givenName": "Anjuta",
+      "familyName": "Fink",
+      "jobTitle": "Konditorin",
+      "description": "Gelernte Konditorin, führt seit November 2024 die Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+      "image": "{{ site.url }}/assets/img/anjuta-fink.png",
+      "url": "{{ site.url }}/ueber-mich/",
+      "worksFor": { "@id": "{{ site.url }}/#konditorei" },
+      "knowsAbout": ["Konditorei","Torten mit weniger Zucker","Hochzeitstorten","Motivtorten","Mehlspeisen"],
+      "award": [
+        "Staatsmeisterschaft Konditorei (Austrian Skills)",
+        "Teilnahme WorldSkills für Österreich",
+        "Zuckerbäcker Award",
+        "Bundeslehrlingswettbewerb"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}",
+      "name": "Süßer Fink",
+      "inLanguage": "de-AT",
+      "publisher": { "@id": "{{ site.url }}/#konditorei" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ site.url }}{{ page.url }}#seite",
+      "url": "{{ site.url }}{{ page.url }}",
+      "name": "{{ seoTitel }}",
+      "description": "{{ seoBeschreibung | plain }}",
+      "inLanguage": "de-AT",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "about": { "@id": "{{ site.url }}/#konditorei" }{% if page.url != '/' %},
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": "{{ seiteName or seoTitel }}", "item": "{{ site.url }}{{ page.url }}" }
+        ]
+      }{% endif %}
+    }
+  ]
+}
+</script>
+{% if extraSchema %}<script type="application/ld+json">{{ extraSchema | safe }}</script>{% endif %}
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Süßer Fink, zur Startseite">
+      <img src="/assets/img/logo-suesser-fink.png" alt="Logo Süßer Fink, Auftragskonditorei in Wien-Oberlaa" width="150" height="52">
+      <span class="brand-claim">{{ site.claim }}</span>
+    </a>
+    <ul id="hauptmenue">
+      <li><a href="/sortiment/"{% if page.url == '/sortiment/' %} class="active"{% endif %}>Sortiment</a></li>
+      <li><a href="/#termine">Termine</a></li>
+      <li><a href="/ueber-mich/"{% if page.url == '/ueber-mich/' %} class="active"{% endif %}>Über mich</a></li>
+      <li><a href="/anfrage/" class="nav-cta">Torte anfragen</a></li>
+    </ul>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"
+      onclick="var u=document.getElementById('hauptmenue');var o=u.classList.toggle('open');this.setAttribute('aria-expanded',o);this.classList.toggle('x',o)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="inhalt">
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="script">Süßer Fink</span>
+    Auftragskonditorei {{ site.inhaberin }} · {{ site.strasse }}, {{ site.plz }} {{ site.ort }}-{{ site.ortsteil }}<br>
+    <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <div class="small">
+      <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · © {{ '' | jahr }} Süßer Fink
+    </div>
+  </div>
+</footer>
+
+<a class="mcta" href="/anfrage/">Torte anfragen</a>
+
+</body>
+</html>

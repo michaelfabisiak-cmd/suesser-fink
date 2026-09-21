@@ -1,0 +1,364 @@
+# ===========================================================================
+#  Süßer Fink · Konfiguration des Redaktions-Portals
+#  Diese Datei legt fest, was Anjuta unter suesser-fink.at/admin bearbeiten kann.
+#  Funktioniert unverändert mit Sveltia CMS und mit Decap CMS.
+# ===========================================================================
+
+backend:
+  name: github
+  repo: PLATZHALTER_GITHUB_BENUTZER/suesser-fink   # z. B. mfabisiak/suesser-fink
+  branch: main
+  base_url: https://PLATZHALTER-AUTH.workers.dev   # Login-Dienst (Cloudflare Worker)
+  commit_messages:
+    update: 'Inhalt geändert: {{collection}}'
+    uploadMedia: 'Bild hochgeladen: {{path}}'
+    deleteMedia: 'Bild gelöscht: {{path}}'
+
+locale: de
+publish_mode: simple
+media_folder: src/assets/img
+public_folder: /assets/img
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # -------------------------------------------------------------------------
+  - name: startseite
+    label: Startseite
+    description: Der erste Eindruck: Begrüßung, Aktuelles-Kasten, Neuheit und die drei Vorschau-Karten.
+    files:
+      - name: start
+        label: Startseite
+        file: src/_data/startseite.json
+        fields:
+          - { name: heroKicker, label: Kleine Zeile über der Überschrift, widget: string }
+          - { name: heroTitel, label: Große Überschrift, widget: text, hint: "Ein <br> macht einen Zeilenumbruch." }
+          - { name: heroSiegel, label: Zeile mit den Auszeichnungen, widget: string }
+          - { name: heroText, label: Begrüßungstext, widget: text }
+          - { name: heroFoto, label: Foto oben rechts, widget: image, required: false }
+          - { name: heroFotoAlt, label: Bildbeschreibung für Blinde und Google, widget: string, required: false }
+
+          - { name: aktuellAn, label: Aktuelles-Kasten anzeigen, widget: boolean, default: true }
+          - { name: aktuellText, label: Text im Aktuelles-Kasten, widget: text, required: false }
+
+          - { name: neuAn, label: Neuheiten-Abschnitt anzeigen, widget: boolean, default: true }
+          - { name: neuKicker, label: Neuheit — kleine Zeile, widget: string, required: false }
+          - { name: neuTitel, label: Neuheit — Name, widget: string, required: false }
+          - { name: neuText, label: Neuheit — Beschreibung, widget: text, required: false }
+          - { name: neuPreis, label: Neuheit — Preis, widget: string, required: false, hint: "z. B. € 12,50" }
+          - { name: neuPreisZusatz, label: Neuheit — Zusatz zum Preis, widget: string, required: false, hint: "z. B. 150 g · Allergene A, F, G, H" }
+          - { name: neuFoto, label: Neuheit — Foto, widget: image, required: false }
+          - { name: neuFotoAlt, label: Neuheit — Bildbeschreibung, widget: string, required: false }
+
+          - name: vorschau
+            label: Die drei Vorschau-Karten
+            label_singular: Karte
+            widget: list
+            max: 3
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: kicker, label: Kleine Zeile in Schreibschrift, widget: string }
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: preis, label: Preis, widget: string }
+              - { name: groessen, label: Größen-Zeile, widget: string }
+              - { name: foto, label: Foto, widget: image }
+              - { name: fotoAlt, label: Bildbeschreibung, widget: string, required: false }
+          - { name: vorschauHinweis, label: Hinweis unter den Karten, widget: text }
+
+          - name: bestellSchritte
+            label: Die drei Bestell-Schritte
+            label_singular: Schritt
+            widget: list
+            max: 3
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+          - { name: bestellHinweis, label: Satz unter dem Anfrage-Knopf, widget: text }
+
+          - { name: seoTitel, label: "Google: Seitentitel", widget: string, hint: "Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis." }
+          - { name: seoBeschreibung, label: "Google: Beschreibung", widget: text, hint: "Etwa 155 Zeichen. Der graue Text darunter." }
+
+  # -------------------------------------------------------------------------
+  - name: sortiment
+    label: Sortiment
+    description: Alle Produkte, Preise und Allergene.
+    files:
+      - name: sortimentDatei
+        label: Sortiment
+        file: src/_data/sortiment.json
+        fields:
+          - { name: heroKicker, label: Kleine Zeile über der Überschrift, widget: string }
+          - { name: heroTitel, label: Große Überschrift, widget: text, hint: "Ein <br> macht einen Zeilenumbruch." }
+          - { name: heroText, label: Einleitungstext, widget: text }
+
+          - { name: moussetitel, label: "Abschnitt 1: Überschrift", widget: string }
+          - name: moussetoertchen
+            label: Moussetörtchen
+            label_singular: Moussetörtchen
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: allergene, label: Allergene, widget: string, hint: "Buchstaben mit Punkt trennen, z. B. A · C · G" }
+              - { name: foto, label: Foto, widget: image, required: false }
+              - { name: fotoAlt, label: Bildbeschreibung, widget: string, required: false }
+          - name: moussePreise
+            label: Preise Moussetörtchen
+            label_singular: Preis
+            widget: list
+            summary: '{{fields.groesse}} — {{fields.preis}}'
+            fields:
+              - { name: groesse, label: Größe, widget: string }
+              - { name: preis, label: Preis, widget: string }
+          - { name: mousseHinweis, label: Hinweis unter den Preisen, widget: string }
+
+          - { name: tortenTitel, label: "Abschnitt 2: Überschrift", widget: string }
+          - { name: tortenSub, label: "Abschnitt 2: Einleitung", widget: text }
+          - name: torten
+            label: Torten
+            label_singular: Torte
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: allergene, label: Allergene, widget: string }
+          - name: tortenPreise
+            label: Preise Torten
+            label_singular: Preis
+            widget: list
+            summary: '{{fields.groesse}} — {{fields.preis}}'
+            fields:
+              - { name: groesse, label: Größe, widget: string }
+              - { name: preis, label: Preis, widget: string }
+          - { name: tortenHinweis, label: Hinweis unter den Preisen, widget: string }
+
+          - { name: kleinTitel, label: "Abschnitt 3: Überschrift", widget: string }
+          - name: klein
+            label: Kleine Köstlichkeiten
+            label_singular: Köstlichkeit
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: neu, label: Mit Neu-Fähnchen zeigen, widget: boolean, default: false }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: preis, label: Preis, widget: string }
+              - { name: allergene, label: Allergene, widget: string }
+              - { name: foto, label: Foto, widget: image, required: false }
+              - { name: fotoAlt, label: Bildbeschreibung, widget: string, required: false }
+
+          - { name: wunschTitel, label: "Abschnitt 4: Überschrift", widget: string }
+          - { name: wunschText, label: "Abschnitt 4: Text", widget: text }
+          - name: wunschExtras
+            label: Extras für Wunschtorten
+            label_singular: Extra
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Beschreibung, widget: text }
+              - { name: preis, label: Preis, widget: string }
+          - { name: wunschPreisSatz, label: Satz zum Preisrahmen, widget: text }
+
+          - { name: wissenTitel, label: "Abschnitt 5: Überschrift", widget: string }
+          - name: wissen
+            label: Gut zu wissen
+            label_singular: Kachel
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: allergenLegende, label: Allergen-Erklärung ganz unten, widget: text }
+
+          - { name: faqTitel, label: "Abschnitt 6: Überschrift Häufige Fragen", widget: string }
+          - name: faq
+            label: Häufige Fragen
+            label_singular: Frage
+            widget: list
+            summary: '{{fields.frage}}'
+            hint: "Diese Fragen liest auch Google und die KI-Suche. Je konkreter die Antwort, desto eher wirst du gefunden."
+            fields:
+              - { name: frage, label: Frage, widget: string }
+              - { name: antwort, label: Antwort, widget: text }
+
+          - { name: seoTitel, label: "Google: Seitentitel", widget: string }
+          - { name: seoBeschreibung, label: "Google: Beschreibung", widget: text }
+
+  # -------------------------------------------------------------------------
+  - name: ueberMich
+    label: Über mich
+    description: Deine Geschichte, Auszeichnungen und Zutaten.
+    files:
+      - name: ueberMichDatei
+        label: Über mich
+        file: src/_data/ueberMich.json
+        fields:
+          - { name: heroKicker, label: Kleine Zeile über der Überschrift, widget: string }
+          - { name: heroTitel, label: Große Überschrift, widget: text }
+          - { name: heroSiegel, label: Zeile mit den Auszeichnungen, widget: string }
+          - { name: heroText1, label: Erster Absatz, widget: text }
+          - { name: heroText2, label: Zweiter Absatz, widget: text }
+          - { name: heroFoto, label: Foto oben, widget: image, required: false }
+          - { name: heroFotoAlt, label: Bildbeschreibung, widget: string, required: false }
+
+          - name: auszeichnungen
+            label: Auszeichnungen
+            label_singular: Auszeichnung
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: zeichen, label: Zeichen in der Medaille, widget: string, hint: "Ein Buchstabe, eine Ziffer oder ★" }
+              - { name: titel, label: Titel, widget: string }
+              - { name: text, label: Zusatz, widget: string }
+
+          - { name: wegTitel, label: "Abschnitt: Überschrift Mein Weg", widget: string }
+          - name: weg
+            label: Stationen auf deinem Weg
+            label_singular: Station
+            widget: list
+            summary: '{{fields.wann}} — {{fields.titel}}'
+            fields:
+              - { name: wann, label: Zeit oder Anlass, widget: string }
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Text, widget: text }
+
+          - { name: herzTitel, label: Herzensprojekt — Überschrift, widget: string }
+          - { name: herzZitat, label: Herzensprojekt — Zitat, widget: text }
+          - { name: herzText, label: Herzensprojekt — Text, widget: text }
+
+          - { name: zutatenTitel, label: Zutaten — Überschrift, widget: string }
+          - name: zutaten
+            label: Zutaten
+            label_singular: Zutat
+            widget: list
+            summary: '{{fields.titel}}'
+            fields:
+              - { name: zeichen, label: Symbol, widget: string, hint: "Ein Emoji, z. B. 🥚" }
+              - { name: titel, label: Überschrift, widget: string }
+              - { name: text, label: Beschreibung, widget: string }
+
+          - { name: schlussTitel, label: Abschluss — Überschrift, widget: string }
+          - { name: schlussText, label: Abschluss — Text, widget: text }
+          - { name: schlussFoto, label: Abschluss — Foto, widget: image, required: false }
+
+          - { name: seoTitel, label: "Google: Seitentitel", widget: string }
+          - { name: seoBeschreibung, label: "Google: Beschreibung", widget: text }
+
+  # -------------------------------------------------------------------------
+  - name: termine
+    label: Termine
+    description: Kaffee-Finkerl, Dorfmarkt und alles, wo du persönlich anzutreffen bist. Abgelaufene Termine verschwinden von selbst.
+    files:
+      - name: termineDatei
+        label: Termine
+        file: src/_data/termine.json
+        fields:
+          - { name: titel, label: Überschrift des Abschnitts, widget: string }
+          - { name: schlusssatz, label: Satz unter den Terminen, widget: string }
+          - name: orte
+            label: Orte
+            label_singular: Ort
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: beschreibung, label: Beschreibung, widget: string }
+              - name: termine
+                label: Einzeltermine
+                label_singular: Termin
+                widget: list
+                summary: '{{fields.anzeige}}'
+                fields:
+                  - { name: datum, label: Datum, widget: date, format: 'YYYY-MM-DD', hint: "Danach verschwindet der Termin automatisch von der Seite." }
+                  - { name: anzeige, label: So steht es auf der Seite, widget: string, hint: "z. B. So, 20. September" }
+
+  # -------------------------------------------------------------------------
+  - name: bewertungen
+    label: Kundenstimmen
+    description: Zitate aus Google-Bewertungen. Nur echte Zitate verwenden.
+    files:
+      - name: bewertungenDatei
+        label: Kundenstimmen
+        file: src/_data/bewertungen.json
+        fields:
+          - name: stimmen
+            label: Stimmen
+            label_singular: Stimme
+            widget: list
+            summary: '{{fields.wer}}'
+            fields:
+              - { name: text, label: Zitat, widget: text, hint: "Ohne Anführungszeichen, die setzt die Seite selbst." }
+              - { name: wer, label: Wer hat es gesagt, widget: string, hint: "z. B. Eva P. · Google-Bewertung" }
+
+  # -------------------------------------------------------------------------
+  - name: anfrage
+    label: Anfrage-Formular
+    description: Die Auswahlmöglichkeiten im Torten-Konfigurator.
+    files:
+      - name: anfrageDatei
+        label: Anfrage-Formular
+        file: src/_data/anfrage.json
+        fields:
+          - { name: heroKicker, label: Kleine Zeile über der Überschrift, widget: string }
+          - { name: heroTitel, label: Große Überschrift, widget: string }
+          - { name: heroText, label: Einleitungstext, widget: text }
+          - { name: anlaesse, label: Auswahl "Anlass", widget: list, field: { name: anlass, label: Anlass, widget: string } }
+          - name: sorten
+            label: Auswahl "Sorte"
+            label_singular: Sorte
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: zusatz, label: Kleiner Zusatz, widget: string, hint: "z. B. ab € 28,-" }
+          - { name: groessen, label: Auswahl "Portionen", widget: list, field: { name: groesse, label: Größe, widget: string } }
+          - { name: geschmaecker, label: Auswahl "Geschmack", widget: list, field: { name: geschmack, label: Geschmack, widget: string } }
+          - { name: extras, label: Auswahl "Extras", widget: list, field: { name: extra, label: Extra, widget: string } }
+          - { name: vorlaufKlassiker, label: Vorlauf Klassiker in Tagen, widget: number, value_type: int, min: 0, max: 60 }
+          - { name: vorlaufWunschtorte, label: Vorlauf Wunschtorten in Tagen, widget: number, value_type: int, min: 0, max: 120 }
+          - { name: terminHinweis, label: Hinweis beim Wunschtermin, widget: text }
+          - { name: abschlussHinweis, label: Hinweis unter dem Absende-Knopf, widget: text }
+          - { name: dankeTitel, label: Danke-Seite — Überschrift, widget: string }
+          - { name: dankeText, label: Danke-Seite — Text, widget: text }
+          - { name: seoTitel, label: "Google: Seitentitel", widget: string }
+          - { name: seoBeschreibung, label: "Google: Beschreibung", widget: text }
+
+  # -------------------------------------------------------------------------
+  - name: kontakt
+    label: Kontaktdaten
+    description: Adresse, Telefon und E-Mail. Diese Angaben erscheinen im Fuß jeder Seite, im Impressum und bei Google.
+    files:
+      - name: kontaktDatei
+        label: Kontaktdaten
+        file: src/_data/site.json
+        fields:
+          - { name: name, label: Name der Konditorei, widget: string }
+          - { name: claim, label: Leitsatz, widget: string }
+          - { name: inhaberin, label: Inhaberin, widget: string }
+          - { name: kategorie, label: Art des Betriebs, widget: string }
+          - { name: strasse, label: Straße und Hausnummer, widget: string }
+          - { name: plz, label: Postleitzahl, widget: string }
+          - { name: ort, label: Ort, widget: string }
+          - { name: ortsteil, label: Bezirksteil, widget: string }
+          - { name: land, label: Länderkürzel, widget: string, hint: "AT für Österreich" }
+          - { name: telefon, label: Telefon zum Anzeigen, widget: string }
+          - { name: telefonLink, label: Telefon zum Anklicken, widget: string, hint: "Internationale Schreibweise, z. B. +4367762084787" }
+          - { name: email, label: E-Mail, widget: string }
+          - { name: url, label: Adresse der Website, widget: string }
+          - { name: geoLat, label: Breitengrad, widget: string }
+          - { name: geoLon, label: Längengrad, widget: string }
+          - { name: googleMaps, label: Link zu Google Maps, widget: string, required: false }
+          - name: presse
+            label: Bekannt aus
+            label_singular: Medium
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name des Mediums, widget: string }
+              - { name: url, label: Link zum Artikel, widget: string, required: false }

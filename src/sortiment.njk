@@ -1,0 +1,193 @@
+---
+layout: base.njk
+seiteName: "Sortiment und Preise"
+permalink: /sortiment/
+eleventyComputed:
+  seoTitel: "{{ sortiment.seoTitel }}"
+  seoBeschreibung: "{{ sortiment.seoBeschreibung }}"
+  extraSchema: |
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+      {%- for f in sortiment.faq %}
+        {
+          "@type": "Question",
+          "name": {{ f.frage | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ f.antwort | dump | safe }} }
+        }{% if not loop.last %},{% endif %}
+      {%- endfor %}
+      ]
+    }
+---
+
+<header class="hero hero--center">
+  <div class="wrap">
+    <span class="script">{{ sortiment.heroKicker }}</span>
+    <h1>{{ sortiment.heroTitel | safe }}</h1>
+    <p>{{ sortiment.heroText }}</p>
+  </div>
+</header>
+
+<section class="antwort" aria-label="Kurz zusammengefasst">
+  <div class="wrap"><span class="mark" aria-hidden="true"></span>
+  <p>{{ sortiment.antwortBlock }}</p></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.moussetitel }}</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="pgrid" style="max-width:640px;margin:0 auto">
+      {% for m in sortiment.moussetoertchen %}
+      <a class="tk" href="/anfrage/?sorte=Moussetörtchen" style="grid-column:span 2">
+        <span class="ph"><img src="{{ m.foto }}" alt="{{ m.fotoAlt }}" width="560" height="560" loading="lazy"></span>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+        <span class="nm">Moussetörtchen {{ m.name }}</span>
+        <span class="pr">{{ m.abPreis }}</span>
+        <span class="gr">{{ m.groessen }}</span>
+        <span class="de">{{ m.text }}</span>
+        <span class="al">Allergene {{ m.allergene }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="prices">
+      {% for p in sortiment.moussePreise %}
+      <div class="pp"><div class="n">{{ p.groesse }}</div><div class="v">{{ p.preis }}</div></div>
+      {% endfor %}
+    </div>
+    <p class="note">{{ sortiment.mousseHinweis }}</p>
+  </div>
+</section>
+
+<section style="background:var(--porzellan);border-top:1px solid rgba(194,149,90,.3);border-bottom:1px solid rgba(194,149,90,.3)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.tortenTitel }}</span>
+      <div class="goldline"></div>
+      <p class="sub">{{ sortiment.tortenSub }}</p>
+    </div>
+    <div class="pgrid">
+      {% for t in sortiment.torten %}
+      <a class="tk" href="/anfrage/?sorte=Torte">
+        <span class="ph"><img src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="560" height="560" loading="lazy"></span>
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
+        <span class="nm">{{ t.name }}</span>
+        <span class="pr">{{ t.abPreis }}</span>
+        <span class="gr">{{ t.groessen }}</span>
+        <span class="de">{{ t.text }}</span>
+        <span class="al">Allergene {{ t.allergene }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="ph-note">{{ sortiment.platzhalterHinweis }}</p>
+    <div class="prices">
+      {% for p in sortiment.tortenPreise %}
+      <div class="pp"><div class="n">{{ p.groesse }}</div><div class="v">{{ p.preis }}</div></div>
+      {% endfor %}
+    </div>
+    <p class="note">{{ sortiment.tortenHinweis }}</p>
+    <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">In 4 Schritten zu Ihrer Torte</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.kleinTitel }}</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="duo">
+      {% for k in sortiment.klein %}
+      <div class="box">
+        <div>
+          {% if k.neu %}<span class="tagneu">Neu</span>{% endif %}
+          <h3>{{ k.name }}</h3>
+          <p>{{ k.text }}</p>
+          <div class="pr">{{ k.preis }}</div>
+          <div style="font-size:.7rem;letter-spacing:.1em;color:var(--gold);font-weight:600;margin-top:8px">Allergene {{ k.allergene }}</div>
+        </div>
+        {% if k.foto %}<img src="{{ k.foto }}" alt="{{ k.fotoAlt }}" loading="lazy">{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="anlass" id="wunschtorten">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.wunschTitel }}</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="inner">
+      {% if sortiment.wunschFoto %}<img src="{{ sortiment.wunschFoto }}" alt="{{ sortiment.wunschFotoAlt }}"
+        width="560" height="560" loading="lazy"
+        style="width:220px;height:220px;object-fit:contain;background:#fff;border:1px solid rgba(194,149,90,.28);display:block;margin:0 auto 22px">{% endif %}
+      <p>{{ sortiment.wunschText }}</p>
+
+      <div class="anker">
+        <span class="kicker">{{ sortiment.wunschAnkerTitel }}</span>
+        <div class="zahl">{{ sortiment.wunschAnker }}</div>
+        <p>{{ sortiment.wunschAnkerText }}</p>
+      </div>
+
+      <h3 class="blocktitel">{{ sortiment.wunschBasisTitel }}</h3>
+      <div class="extras">
+        {% for b in sortiment.wunschBasis %}
+        <div class="extra"><h3>{{ b.titel }}</h3><p>{{ b.text }}</p><div class="pr">{{ b.preis }}</div></div>
+        {% endfor %}
+      </div>
+
+      <h3 class="blocktitel">{{ sortiment.wunschDekorTitel }}</h3>
+      <div class="extras">
+        {% for e in sortiment.wunschExtras %}
+        <div class="extra"><h3>{{ e.titel }}</h3><p>{{ e.text }}</p><div class="pr">{{ e.preis }}</div></div>
+        {% endfor %}
+      </div>
+      <p style="font-size:.95rem">{{ sortiment.wunschPreisSatz }}</p>
+      <div style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Wunschtorte anfragen</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="wissen">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.wissenTitel }}</span>
+      <div class="goldline"></div>
+    </div>
+    <div class="grid">
+      {% for w in sortiment.wissen %}
+      <div class="wcard"><h3>{{ w.titel }}</h3><p>{{ w.text }}</p></div>
+      {% endfor %}
+    </div>
+    <p class="note" style="max-width:640px;margin:26px auto 0;font-size:.75rem;opacity:.65">{{ sortiment.allergenLegende }}</p>
+  </div>
+</section>
+
+
+<section class="faq">
+  <div class="wrap-narrow">
+    <div class="sec-head">
+      <span class="script">{{ sortiment.faqTitel }}</span>
+      <div class="goldline"></div>
+    </div>
+    {% for f in sortiment.faq %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ f.frage }}</summary>
+      <div class="a">{{ f.antwort }}</div>
+    </details>
+    {% endfor %}
+    <div class="center" style="margin-top:30px">
+      <a href="/anfrage/" class="btn btn-primary">Noch eine Frage? Schreiben Sie mir</a>
+    </div>
+  </div>
+</section>
+
+<div class="quote" style="padding:50px 0">
+  <p>&bdquo;{{ bewertungen.stimmen[1].text }}&ldquo;</p>
+  <div class="who">{{ bewertungen.stimmen[1].wer }}</div>
+</div>

@@ -1,0 +1,17 @@
+# Alte WordPress-Adressen auf die neuen Seiten umleiten (Rankings erhalten)
+/ueber-mich.html      /ueber-mich/     301!
+/sortiment.html       /sortiment/      301!
+/anfrage.html         /anfrage/        301!
+/index.html           /                301!
+/ueber-uns            /ueber-mich/     301
+/ueber-mich           /ueber-mich/     301
+/produkte             /sortiment/      301
+/produkte/*           /sortiment/      301
+/sortiment            /sortiment/      301
+/kontakt              /anfrage/        301
+/bestellung           /anfrage/        301
+/bestellen            /anfrage/        301
+/torten               /sortiment/      301
+/termine              /#termine        301
+/datenschutz          /datenschutz/    301
+/impressum            /impressum/      301

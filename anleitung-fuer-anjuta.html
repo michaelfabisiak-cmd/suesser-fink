@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Süßer Fink · So änderst du deine Website</title>
+<style>
+:root{--vanille:#FBF4E4;--porzellan:#FFFDF6;--bordeaux:#5C1A23;--gold:#C2955A;--gold-soft:#D9B98A;--schoko:#33201B;--ink:#3A2A24}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Jost',-apple-system,Segoe UI,sans-serif;background:var(--vanille);color:var(--ink);line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:var(--bordeaux);line-height:1.2}
+header{background:var(--bordeaux);color:var(--vanille);padding:52px 0 46px;text-align:center}
+header .script{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--gold-soft);display:block;margin-bottom:6px}
+header h1{color:var(--vanille);font-size:2.3rem;margin-bottom:12px}
+header p{opacity:.9;max-width:520px;margin:0 auto}
+.goldline{width:64px;height:2px;background:var(--gold);margin:16px auto 0;border-radius:2px}
+main{padding:44px 0 70px}
+.karte{background:var(--porzellan);border:1px solid rgba(194,149,90,.42);border-radius:18px;padding:28px 30px;margin-bottom:22px;box-shadow:0 8px 22px rgba(51,32,27,.06)}
+.karte h2{font-size:1.6rem;display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.nr{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 33% 28%,#E4C793,var(--gold) 58%,#A97B42);
+    color:var(--bordeaux);font-size:1.15rem;font-weight:700;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(169,123,66,.4),inset 0 2px 5px rgba(255,255,255,.5)}
+.karte h3{font-size:1.15rem;margin:20px 0 6px}
+p{margin-bottom:10px}
+ol,ul{margin:8px 0 12px 22px}
+li{margin-bottom:7px}
+.merk{background:rgba(194,149,90,.14);border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+.merk b{color:var(--bordeaux)}
+.warn{background:rgba(92,26,35,.07);border-left:4px solid var(--bordeaux);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+code{background:var(--vanille);border:1px solid rgba(194,149,90,.4);border-radius:6px;padding:2px 7px;font-size:.9em;font-family:ui-monospace,Menlo,monospace}
+.adr{display:block;text-align:center;background:var(--bordeaux);color:var(--vanille);border-radius:14px;
+     padding:18px;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;margin:18px 0}
+.regeln{background:var(--bordeaux);color:var(--vanille);border-radius:18px;padding:28px 30px}
+.regeln h2{color:var(--gold-soft);font-size:1.6rem;margin-bottom:14px}
+.regeln .ja{color:#bfe3bf;font-weight:600}
+.regeln .nein{color:#f0b8b8;font-weight:600;text-decoration:line-through}
+.regeln table{width:100%;border-collapse:collapse;margin-top:10px}
+.regeln td{padding:9px 0;border-bottom:1px solid rgba(217,185,138,.28);vertical-align:top;font-size:.95rem}
+.regeln td:first-child{padding-right:18px;width:46%}
+footer{background:var(--schoko);color:rgba(251,244,228,.75);text-align:center;padding:30px 0;font-size:.85rem}
+@media print{body{background:#fff}.karte{break-inside:avoid;box-shadow:none}header{background:#fff;color:var(--bordeaux)}header h1{color:var(--bordeaux)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="script">Süßer Fink</span>
+    <h1>So änderst du deine Website selbst</h1>
+    <p>Preise, Fotos, Termine und Texte. Ohne Technikkenntnisse, in wenigen Minuten.</p>
+    <div class="goldline"></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="karte">
+    <h2><span class="nr">1</span> Anmelden</h2>
+    <p>Öffne im Browser diese Adresse:</p>
+    <a class="adr" href="https://www.suesser-fink.at/admin">www.suesser-fink.at/admin</a>
+    <p>Klick auf <b>Anmelden</b> und gib deine Zugangsdaten ein. Beim ersten Mal fragt dich
+       die Seite, ob sie auf deine Inhalte zugreifen darf. Klick auf <b>Erlauben</b>.</p>
+    <div class="merk">
+      <b>Tipp:</b> Speichere die Adresse als Lesezeichen. Am Handy funktioniert alles genauso wie am Computer.
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">2</span> Was du wo findest</h2>
+    <p>Links siehst du eine Liste. Jeder Punkt ist ein Bereich deiner Website:</p>
+    <ul>
+      <li><b>Startseite</b> — Begrüßung, der Aktuelles-Kasten, Neuheiten, die drei Vorschau-Karten</li>
+      <li><b>Sortiment</b> — alle Torten, Preise und Allergene</li>
+      <li><b>Über mich</b> — deine Geschichte, Auszeichnungen, Zutaten</li>
+      <li><b>Termine</b> — Kaffee-Finkerl und Dorfmarkt</li>
+      <li><b>Kundenstimmen</b> — die Zitate aus deinen Google-Bewertungen</li>
+      <li><b>Anfrage-Formular</b> — was Kundinnen im Konfigurator auswählen können</li>
+      <li><b>Kontaktdaten</b> — Adresse, Telefon, E-Mail</li>
+    </ul>
+    <p>Klick einen Bereich an, dann siehst du rechts die Felder zum Ausfüllen.</p>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">3</span> Einen Preis ändern</h2>
+    <ol>
+      <li>Links auf <b>Sortiment</b> klicken</li>
+      <li>Runterscrollen zu <b>Preise Torten</b></li>
+      <li>Auf die Zeile klicken, die du ändern willst, zum Beispiel <code>10 Port. — € 45,-</code></li>
+      <li>Den neuen Preis eintippen</li>
+      <li>Oben rechts auf <b>Speichern</b> klicken</li>
+    </ol>
+    <div class="merk">
+      Nach etwa einer Minute ist die Änderung auf der Website zu sehen.
+      Wenn du sofort nachschaust und noch das Alte siehst: kurz warten und die Seite neu laden.
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">4</span> Eine neue Torte hinzufügen</h2>
+    <ol>
+      <li>Links auf <b>Sortiment</b>, dann runter zum Bereich <b>Torten</b></li>
+      <li>Ganz unten auf <b>Torte hinzufügen</b> klicken</li>
+      <li><b>Name</b>, <b>Beschreibung</b> und <b>Allergene</b> ausfüllen</li>
+      <li><b>Speichern</b></li>
+    </ol>
+    <h3>Allergene richtig eintragen</h3>
+    <p>Die Buchstaben mit einem Punkt trennen, so wie bei den anderen Torten:</p>
+    <p><code>A · C · F · G</code></p>
+    <p>A Gluten &nbsp;·&nbsp; C Eier &nbsp;·&nbsp; F Soja &nbsp;·&nbsp; G Milch &nbsp;·&nbsp; H Schalenfrüchte</p>
+    <div class="warn">
+      <b>Wichtig:</b> Allergene sind gesetzlich vorgeschrieben. Lieber einmal zu viel angeben als zu wenig.
+    </div>
+    <h3>Eine Torte vorübergehend ausblenden</h3>
+    <p>Klick rechts neben der Zeile auf das kleine Menü und wähle <b>Löschen</b>.
+       Du kannst sie später jederzeit wieder anlegen. Falls du dich vertust: das Portal merkt sich
+       jede Änderung, Michael kann alles wiederherstellen.</p>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">5</span> Ein Foto tauschen</h2>
+    <ol>
+      <li>Zum Feld <b>Foto</b> scrollen</li>
+      <li>Auf das aktuelle Bild klicken, dann auf <b>Bild auswählen</b></li>
+      <li><b>Hochladen</b> klicken und dein Foto vom Computer oder Handy wählen</li>
+      <li>Ins Feld <b>Bildbeschreibung</b> in einem kurzen Satz schreiben, was zu sehen ist.
+          Zum Beispiel: <i>Hochzeitstorte mit weißer Glasur und Goldmedaille</i></li>
+      <li><b>Speichern</b></li>
+    </ol>
+    <div class="merk">
+      <b>Warum die Bildbeschreibung wichtig ist:</b> Sie hilft blinden Menschen, die sich die Seite
+      vorlesen lassen. Und Google versteht dadurch, was auf dem Bild ist. Das bringt dir Besucher.
+    </div>
+    <h3>Was ein gutes Foto ausmacht</h3>
+    <ul>
+      <li>Tageslicht, am besten am Fenster, kein Blitz</li>
+      <li>Ruhiger Hintergrund, die Torte im Mittelpunkt</li>
+      <li>Quer oder quadratisch fotografieren</li>
+      <li>Die Goldmedaille soll zu sehen sein, das ist dein Erkennungszeichen</li>
+    </ul>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">6</span> Termine eintragen</h2>
+    <ol>
+      <li>Links auf <b>Termine</b></li>
+      <li>Den Ort öffnen, also <b>Kaffee-Finkerl</b> oder <b>Dorfmarkt Oberlaa</b></li>
+      <li>Unten auf <b>Termin hinzufügen</b></li>
+      <li>Beim Feld <b>Datum</b> den Tag im Kalender auswählen</li>
+      <li>Bei <b>So steht es auf der Seite</b> schreibst du es so, wie es die Kundin lesen soll:
+          <code>So, 20. September</code></li>
+      <li><b>Speichern</b></li>
+    </ol>
+    <div class="merk">
+      <b>Das musst du nicht aufräumen:</b> Ein Termin verschwindet von selbst von der Website,
+      sobald er vorbei ist. Du musst alte Termine nicht löschen.
+    </div>
+  </div>
+
+  <div class="karte">
+    <h2><span class="nr">7</span> Den Aktuelles-Kasten nutzen</h2>
+    <p>Der gelbe Kasten auf der Startseite ist dein Platz für kurze Nachrichten:
+       Sommerpause, ein neuer Termin, ein besonderes Angebot.</p>
+    <ol>
+      <li>Links auf <b>Startseite</b></li>
+      <li>Ins Feld <b>Text im Aktuelles-Kasten</b> schreiben</li>
+      <li>Willst du den Kasten ganz ausblenden, stell den Schalter
+          <b>Aktuelles-Kasten anzeigen</b> auf aus</li>
+      <li><b>Speichern</b></li>
+    </ol>
+    <div class="merk">
+      Kurz halten, zwei Sätze reichen. Und alle paar Wochen aktualisieren.
+      Ein Kasten, in dem seit einem halben Jahr dasselbe steht, wirkt wie eine vergessene Seite.
+    </div>
+  </div>
+
+  <div class="regeln">
+    <h2>So klingt Süßer Fink</h2>
+    <p style="opacity:.9">Zwei Wörter dürfen nie auf der Seite stehen. Beide haben einen guten Grund.</p>
+    <table>
+      <tr>
+        <td><span class="nein">zuckerreduziert</span></td>
+        <td><span class="ja">weniger Zucker</span><br>
+            <span style="opacity:.82;font-size:.88rem">„Zuckerreduziert" ist ein gesetzlich geregelter
+            Nährwert-Hinweis. Den darf man nur mit Nachweis verwenden.</span></td>
+      </tr>
+      <tr>
+        <td><span class="nein">jede Torte nur einmal gebacken</span></td>
+        <td><span class="ja">Klassiker aus dem Sortiment und Wunschtorten auf Bestellung</span><br>
+            <span style="opacity:.82;font-size:.88rem">Es stimmt einfach nicht. Deine Klassiker
+            backst du regelmäßig, nur die Wunschtorten entstehen extra.</span></td>
+      </tr>
+      <tr>
+        <td><span class="nein">Dekortorte</span></td>
+        <td><span class="ja">Wunschtorte</span><br>
+            <span style="opacity:.82;font-size:.88rem">Fachwort. Deine Kundinnen kennen es nicht.</span></td>
+      </tr>
+    </table>
+    <h2 style="margin-top:26px;font-size:1.3rem">Und sonst</h2>
+    <ul style="opacity:.92">
+      <li>Immer per Du, so wie du auch im Laden redest</li>
+      <li>Schreib in der Ich-Form: „Ich back dir", nicht „Wir bieten Ihnen"</li>
+      <li>Konkrete Zahlen statt schöner Wörter. Nicht „günstig", sondern „ab € 28,-"</li>
+      <li>Kurze Sätze. Wenn du ihn laut vorlesen kannst, ohne Luft zu holen, passt er</li>
+    </ul>
+  </div>
+
+  <div class="karte" style="margin-top:22px">
+    <h2><span class="nr">?</span> Wenn etwas nicht klappt</h2>
+    <p>Du kannst im Portal nichts kaputt machen. Jede Änderung wird gespeichert und lässt sich
+       zurückholen. Wenn also etwas komisch aussieht: kein Grund zur Sorge.</p>
+    <p>Ruf einfach Michael an: <b>+43 660 636 61 89</b></p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Süßer Fink · Auftragskonditorei Anjuta Fink · Hintere Liesingbachstraße 25, 1100 Wien-Oberlaa
+  </div>
+</footer>
+
+</body>
+</html>

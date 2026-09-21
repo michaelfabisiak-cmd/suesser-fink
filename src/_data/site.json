@@ -1,0 +1,38 @@
+{
+  "name": "Süßer Fink",
+  "claim": "Weniger Zucker, doppelter Geschmack.",
+  "inhaberin": "Anjuta Fink",
+  "kategorie": "Auftragskonditorei",
+  "strasse": "Hintere Liesingbachstraße 25",
+  "plz": "1100",
+  "ort": "Wien",
+  "ortsteil": "Oberlaa",
+  "land": "AT",
+  "telefon": "0677 / 620 84 787",
+  "telefonLink": "+4367762084787",
+  "email": "office@suesser-fink.at",
+  "url": "https://www.suesser-fink.at",
+  "geoLat": "48.1385",
+  "geoLon": "16.4009",
+  "googleMaps": "https://maps.google.com/?q=Hintere+Liesingbachstra%C3%9Fe+25,+1100+Wien",
+  "presse": [
+    {
+      "name": "meinbezirk.at",
+      "url": ""
+    },
+    {
+      "name": "Wiener Bezirksblatt",
+      "url": ""
+    },
+    {
+      "name": "wiens-favoriten.at",
+      "url": ""
+    }
+  ],
+  "kurzbeschreibung": "Auftragskonditorei in Wien-Oberlaa. Anjuta Fink backt Torten mit weniger Zucker, Klassiker aus dem Sortiment und Wunschtorten auf Bestellung.",
+  "gruendung": "2024-11-05",
+  "abholung": "Nach Vereinbarung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",
+  "lieferzonen": "bis 5 km € 10, bis 10 km € 20, bis 15 km € 25",
+  "vorlaufKlassiker": "4 Tage",
+  "vorlaufWunschtorte": "2 Wochen"
+}
