@@ -35,17 +35,12 @@
   var SORTEN = [];
   (SO.torten || []).forEach(function (t) { SORTEN.push({ name: t.name, typ: 'Torte', foto: t.foto, text: t.text, preise: groessenAus(t.groessen, tortenTabelle) }); });
   (SO.moussetoertchen || []).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
+  /* Sorten mit Foto zuerst, damit das Raster ruhig bleibt. Nach dem Fotoshooting ohne Wirkung. */
   SORTEN.sort(function (a, b) { return (b.foto ? 1 : 0) - (a.foto ? 1 : 0); });
   var BERATUNG = { name: 'Sorte noch offen, bitte beraten', typ: 'Torte', preise: tortenTabelle, beratung: true };
   function sorteNach(name) { for (var i = 0; i < SORTEN.length; i++) if (SORTEN[i].name === name) return SORTEN[i]; return name === BERATUNG.name ? BERATUNG : null; }
   var weihnachtenAn = !!(SO.weihnachten && SO.weihnachten.an);
   var KEKSSORTEN = (SO.weihnachten && SO.weihnachten.sorten) || [];
-  var FOTO = {
-    klassiker: (SO.torten || []).filter(function (t) { return t.foto; })[0],
-    wunsch: '/assets/img/torten/tauftorte.jpg',
-    kekse: SO.weihnachten ? SO.weihnachten.foto : '',
-    klein: '/assets/img/torten/gugelhupf-quartett.jpg'
-  };
 
   /* ---------- Zustand ---------- */
   function leer() {
@@ -152,17 +147,56 @@
     navPreis.innerHTML = p ? '<span>Richtpreis</span><strong>' + esc(p) + '</strong>' : '';
   }
 
+  /* ---------- Symbole (eigene Linienzeichnungen, 48 × 48) ---------- */
+  var IC = {
+    torte: '<ellipse cx="24" cy="19" rx="14" ry="4.5"/><path d="M10 19v12c0 2.5 6.3 4.5 14 4.5s14-2 14-4.5V19"/><path d="M10 25.5c0 2.5 6.3 4.5 14 4.5s14-2 14-4.5"/><ellipse cx="24" cy="37" rx="19" ry="4"/><circle cx="24" cy="18.5" r="2.2"/>',
+    mousse: '<ellipse cx="24" cy="20" rx="13" ry="4.2"/><path d="M11 20v11c0 2.3 5.8 4.2 13 4.2s13-1.9 13-4.2V20"/><path d="M15 17.6c3-1.3 8-1.6 12-.8" stroke-width="1.4"/><path d="M11 23c2 1.6 4 .2 5.5 1.8s3.4.4 5 1.6 3.2-.2 5 .9 3.6-.4 5.3.7 3.2.2 5.2-1"/><ellipse cx="24" cy="37" rx="18" ry="3.8"/>',
+    wunsch: '<path d="M11 28h26v8H11z"/><path d="M16 20h16v8H16z"/><path d="M24 20v-5"/><path d="M24 9.5l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z"/><path d="M11 32c3 1.5 5-1.5 8 0s5-1.5 8 0 5-1.5 8 0"/><path d="M7 39h34"/>',
+    stern: '<path d="M24 7l4.9 10 11 1.6-8 7.8 1.9 11L24 32.2l-9.8 5.2 1.9-11-8-7.8 11-1.6z"/><circle cx="24" cy="23" r="3.2"/>',
+    kekse: '<circle cx="17" cy="27" r="9.5"/><circle cx="17" cy="27" r="3"/><path d="M33 10l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/><circle cx="34" cy="34" r="5.5"/><path d="M31.5 33.5h.1M36 35h.1M34 31.8h.1"/>',
+    dose: '<ellipse cx="24" cy="16" rx="15" ry="4.5"/><path d="M9 16v16c0 2.5 6.7 4.5 15 4.5s15-2 15-4.5V16"/><path d="M9 20c0 2.5 6.7 4.5 15 4.5s15-2 15-4.5"/><path d="M20 30l4-3 4 3M24 27v5"/>',
+    karton: '<path d="M9 19h30v18H9z"/><path d="M7 14h34v5H7z"/><path d="M24 14v23"/><path d="M24 14c-3-5-9-6-9-2.5 0 2.5 5 2.5 9 2.5zM24 14c3-5 9-6 9-2.5 0 2.5-5 2.5-9 2.5z"/>',
+    gugelhupf: '<path d="M12 36l3.5-18h17L36 36z"/><ellipse cx="24" cy="18" rx="8.5" ry="2.6"/><ellipse cx="24" cy="18" rx="2.6" ry="1"/><path d="M18.5 20.5L17 36M24 20.8V36M29.5 20.5L31 36"/><path d="M8 38h32"/>',
+    linzer: '<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="11.5"/><path d="M15 17l18 14M13.5 24l12 9.5M22.5 14.5l12 9.5M33 17L15 31M34.5 24l-12 9.5M25.5 14.5l-12 9.5"/>',
+    schoko: '<path d="M10 14l14-4 14 4v20l-14 4-14-4z"/><path d="M10 14l14 4 14-4M24 18v20M10 21l14 4 14-4M10 28l14 4 14-4"/>',
+    stollen: '<path d="M7 30c0-7 7.5-12 17-12s17 5 17 12c0 3-7.5 5-17 5S7 33 7 30z"/><path d="M13 23c4 3 18 3 22 0"/><path d="M15 27h.1M20 29h.1M26 29h.1M31 27h.1M24 24h.1M18 24.5h.1"/>',
+    kerze: '<path d="M18 22h12v16H18z"/><path d="M24 22v-4"/><path d="M24 9c2.5 3 3 5 0 8-3-3-2.5-5 0-8z"/><path d="M12 38h24"/><path d="M18 27c3 2 9 2 12 0" stroke-width="1.4"/>',
+    tropfen: '<path d="M24 7c6 8 11 14 11 20a11 11 0 01-22 0c0-6 5-12 11-20z"/><path d="M24 22v10M20 26h8"/>',
+    kelch: '<path d="M14 9h20c0 9-4 15-10 15S14 18 14 9z"/><path d="M24 24v10M17 39h14M19 39c0-3 2-5 5-5s5 2 5 5"/><path d="M24 13v6M21 15.5h6" stroke-width="1.4"/>',
+    ringe: '<circle cx="19" cy="28" r="9"/><circle cx="30" cy="28" r="9"/><path d="M26 13l4-4 4 4-4 4z"/>',
+    glaeser: '<path d="M11 10h9l-1 11a3.5 3.5 0 01-7 0z"/><path d="M15.5 25v10M12 38h7"/><path d="M28 10h9l-1 11a3.5 3.5 0 01-7 0z"/><path d="M32.5 25v10M29 38h7"/><path d="M20 7l3 2M28 7l-3 2"/>',
+    herz: '<path d="M24 38S9 29 9 19a7.5 7.5 0 0115-2.5A7.5 7.5 0 0139 19c0 10-15 19-15 19z"/>',
+    klassisch: '<ellipse cx="24" cy="21" rx="14" ry="4.5"/><path d="M10 21v10c0 2.5 6.3 4.5 14 4.5s14-2 14-4.5V21"/><path d="M15 19.5c0-2 2.5-2 2.5 0M22.7 18c0-2 2.6-2 2.6 0M30.5 19.5c0-2 2.5-2 2.5 0"/><ellipse cx="24" cy="38" rx="18" ry="3.5"/>',
+    buttercreme: '<ellipse cx="22" cy="21" rx="13" ry="4.2"/><path d="M9 21v11c0 2.3 5.8 4.2 13 4.2s13-1.9 13-4.2V21"/><path d="M31 9l8 8-9 5-4-4z"/><path d="M13 27c4 1.5 14 1.5 18 0" stroke-width="1.4"/>',
+    fondant: '<ellipse cx="24" cy="21" rx="14" ry="4.5"/><path d="M10 21v10c0 2.5 6.3 4.5 14 4.5s14-2 14-4.5V21"/><path d="M24 29c-2-3-6-3-6 0s6 2 6 0zm0 0c2-3 6-3 6 0s-6 2-6 0z"/><ellipse cx="24" cy="38" rx="18" ry="3.5"/>',
+    etagen: '<path d="M10 31h28v7H10zM14 24h20v7H14zM18 17h12v7H18z"/><path d="M24 17v-5"/><circle cx="24" cy="10" r="2"/><path d="M7 40h34"/>',
+    frage: '<path d="M9 12h30v19H22l-8 7v-7H9z"/><path d="M20.5 18a3.5 3.5 0 117 .5c0 2.5-3.5 2.5-3.5 5M24 27h.1"/>',
+    haus: '<path d="M8 22L24 9l16 13"/><path d="M12 19v19h24V19"/><path d="M20 38V28h8v10"/>',
+    wagen: '<path d="M5 14h23v17H5z"/><path d="M28 20h8l6 6v5H28z"/><circle cx="13" cy="33" r="3.5"/><circle cx="35" cy="33" r="3.5"/>',
+    liste: '<path d="M11 10h26v30H11z"/><path d="M16 18l2 2 3-4M16 26l2 2 3-4M16 34l2 2 3-4M25 18h7M25 26h7M25 34h7"/>'
+  };
+  function ic(n, cls) { return IC[n] ? '<svg class="af-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>' : ''; }
+  var ANLASS_IC = { 'Geburtstag': 'kerze', 'Taufe': 'tropfen', 'Erstkommunion oder Firmung': 'kelch', 'Hochzeit': 'ringe', 'Firmenfeier': 'glaeser', 'Einfach so': 'herz' };
+  var STIL_IC = { klassisch: 'klassisch', buttercreme: 'buttercreme', fondant: 'fondant', mehrstoeckig: 'etagen' };
+  function gruppenIcon(name) { return /Goldkarton/.test(name) ? 'karton' : /Dose/.test(name) ? 'dose' : /Backstube/.test(name) ? 'stollen' : /Gugelhupf/.test(name) ? 'gugelhupf' : /Linzer/.test(name) ? 'linzer' : /schokolade/i.test(name) ? 'schoko' : /Teeb/.test(name) ? 'kekse' : 'torte'; }
+
   /* ---------- Bausteine ---------- */
   function kopf(titel, sub) { return '<h2 class="af-h" tabindex="-1">' + esc(titel) + '</h2>' + (sub ? '<p class="af-sub">' + sub + '</p>' : ''); }
-  function bild(src, alt) { return src ? '<img src="' + esc(src) + '" alt="' + esc(alt || '') + '" loading="lazy">' : '<span class="af-marke"><img src="/assets/img/logo-suesser-fink.png" alt=""></span>'; }
-  function karte(act, wert, gewaehlt, fotoSrc, titel, text, preisZ, extraCls) {
-    return '<button type="button" class="af-card' + (extraCls ? ' ' + extraCls : '') + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '">' +
-      (fotoSrc !== false ? '<span class="af-card-img">' + bild(fotoSrc, '') + '</span>' : '') +
+  function karte(act, wert, gewaehlt, icon, titel, text, preisZ, extraCls) {
+    return '<button type="button" class="af-card' + (extraCls ? ' ' + extraCls : '') + (icon ? ' af-card-ic' : ' af-card-text') + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '">' +
+      (icon ? '<span class="af-card-sym">' + ic(icon) + '</span>' : '') +
       '<span class="af-card-body"><span class="af-card-t">' + esc(titel) + '</span>' + (text ? '<span class="af-card-x">' + esc(text) + '</span>' : '') +
       (preisZ ? '<span class="af-card-p">' + esc(preisZ) + '</span>' : '') + '</span><span class="af-tick" aria-hidden="true"></span></button>';
   }
-  function pill(act, wert, gewaehlt, titel, klein) {
-    return '<button type="button" class="af-pill' + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '"><span>' + esc(titel) + '</span>' + (klein ? '<small>' + esc(klein) + '</small>' : '') + '</button>';
+  /* Produktkarte: Foto, sobald eines da ist, sonst das Symbol im selben Rahmen */
+  function produkt(act, wert, gewaehlt, foto, icon, titel, text, preisZ, extraCls) {
+    return '<button type="button" class="af-card af-card-prod' + (extraCls ? ' ' + extraCls : '') + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '">' +
+      '<span class="af-prod-bild">' + (foto ? '<img src="' + esc(foto) + '" alt="" loading="lazy">' : ic(icon)) + '</span>' +
+      '<span class="af-card-body"><span class="af-card-t">' + esc(titel) + '</span>' + (text ? '<span class="af-card-x">' + esc(text) + '</span>' : '') +
+      (preisZ ? '<span class="af-card-p">' + esc(preisZ) + '</span>' : '') + '</span><span class="af-tick" aria-hidden="true"></span></button>';
+  }
+  function pill(act, wert, gewaehlt, titel, klein, icon) {
+    return '<button type="button" class="af-pill' + (icon ? ' af-pill-ic' : '') + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '">' + (icon ? ic(icon) : '') + '<span>' + esc(titel) + '</span>' + (klein ? '<small>' + esc(klein) + '</small>' : '') + '</button>';
   }
   function feld(id, label, bind, wert, typ, ph, pflicht, extra) {
     var inp = typ === 'textarea'
@@ -181,19 +215,19 @@
     var kleinAb = ab((A.klein || []).reduce(function (a, g) { return a.concat(g.artikel.map(function (x) { return x.preis; })); }, []));
     var keksAb = ab((A.kekse || []).slice(0, 1).reduce(function (a, g) { return a.concat(g.artikel.map(function (x) { return x.preis; })); }, []));
     var h = kopf('Was darf ich für Sie backen?', 'Tippen Sie einfach an, was am besten passt.') + '<div class="af-grid af-grid-2">';
-    h += karte('weg', 'klassiker', S.weg === 'klassiker', FOTO.klassiker ? FOTO.klassiker.foto : '', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Sie wählen Sorte und Größe.', 'ab € 27,-');
-    h += karte('weg', 'wunsch', S.weg === 'wunsch', FOTO.wunsch, 'Ihre Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
-    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', FOTO.kekse, 'Weihnachtsbäckerei', 'Kekse im Goldkarton oder in der Dose, Stollen, Lebkuchen.', 'ab ' + eur(keksAb), 'af-card-saison');
-    h += karte('weg', 'klein', S.weg === 'klein', FOTO.klein, 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (weihnachtenAn ? '' : ', Teebäckerei') + '.', 'ab ' + eur(kleinAb));
+    h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Sie wählen Sorte und Größe.', 'ab € 27,-');
+    h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Ihre Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
+    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse im Goldkarton oder in der Dose, Stollen, Lebkuchen.', 'ab ' + eur(keksAb), 'af-card-saison');
+    h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (weihnachtenAn ? '' : ', Teebäckerei') + '.', 'ab ' + eur(kleinAb));
     return h + '</div>';
   };
   R.sorte = function () {
-    var h = kopf('Welche Torte darf es sein?', 'Tippen Sie auf Ihre Lieblingssorte. Alle Torten tragen meine Goldmedaille.') + '<div class="af-grid af-grid-3">';
+    var h = kopf('Welche Torte darf es sein?', 'Tippen Sie auf Ihre Lieblingssorte. Jede Torte trägt meine Goldmedaille.') + '<div class="af-grid af-grid-3">';
     SORTEN.forEach(function (s) {
       var ab = s.preise[0] ? 'ab ' + eur(s.preise[0].p) : '';
-      h += karte('sorte', s.name, S.sorte === s.name, s.foto || '', s.name, s.saison ? 'Wintersorte' : '', ab, 'af-card-s');
+      h += produkt('sorte', s.name, S.sorte === s.name, s.foto, s.typ === 'Moussetörtchen' ? 'mousse' : 'torte', s.name, s.saison ? 'Wintersorte' : '', ab, s.saison ? 'af-card-saison' : '');
     });
-    h += karte('sorte', BERATUNG.name, S.sorte === BERATUNG.name, false, 'Ich weiß es noch nicht', 'Beraten Sie mich gerne.', '', 'af-card-s af-card-text');
+    h += produkt('sorte', BERATUNG.name, S.sorte === BERATUNG.name, '', 'frage', 'Ich weiß es noch nicht', 'Ich berate Sie gerne.', '');
     return h + '</div>';
   };
   R.groesse = function () {
@@ -208,7 +242,7 @@
   };
   R.anlass = function () {
     var h = kopf('Wofür ist Ihre Torte?', 'Dann weiß ich, worauf es ankommt.') + '<div class="af-pills af-pills-grid">';
-    (A.anlaesse || []).forEach(function (a) { h += pill('anlass', a, S.anlass === a, a); });
+    (A.anlaesse || []).forEach(function (a) { h += pill('anlass', a, S.anlass === a, a, '', ANLASS_IC[a] || 'herz'); });
     return h + '</div>';
   };
   R.gaeste = function () {
@@ -223,9 +257,9 @@
     var h = kopf('Wie soll Ihre Torte aussehen?', 'Wählen Sie die Grundform. Alles Weitere besprechen wir gerne persönlich.') + '<div class="af-grid af-grid-2 af-grid-tight">';
     (A.wunschStile || []).forEach(function (s) {
       var gesperrt = s.abPersonen && n && n < s.abPersonen;
-      h += karte('stil', s.id, S.stil === s.id, false, s.titel, s.text + (gesperrt ? ' Erst ab ' + s.abPersonen + ' Personen.' : ''), 'ab ' + eur(s.abPreis), 'af-card-text' + (gesperrt ? ' af-dis' : ''));
+      h += karte('stil', s.id, S.stil === s.id, STIL_IC[s.id], s.titel, s.text + (gesperrt ? ' Erst ab ' + s.abPersonen + ' Personen.' : ''), 'ab ' + eur(s.abPreis), gesperrt ? 'af-dis' : '');
     });
-    h += karte('stil', 'beratung', S.stil === 'beratung', false, 'Weiß ich noch nicht', 'Beraten Sie mich gerne.', '', 'af-card-text');
+    h += karte('stil', 'beratung', S.stil === 'beratung', 'frage', 'Weiß ich noch nicht', 'Beraten Sie mich gerne.', '');
     h += '</div><h3 class="af-h3">Was darf dazukommen? <em>(freiwillig)</em></h3><div class="af-checks">';
     (A.wunschDekor || []).forEach(function (d) {
       h += '<label class="af-check"><input type="checkbox" data-dekor="' + esc(d.titel) + '"' + (S.dekor[d.titel] ? ' checked' : '') + '><span>' + esc(d.titel) +
@@ -250,7 +284,7 @@
     var kekse = S.weg === 'kekse';
     var h = kopf(kekse ? 'Was darf ich Ihnen backen?' : 'Was darf es sein?', 'Mit Plus und Minus stellen Sie die Stückzahl ein. Der Preis rechnet sich gleich mit.');
     artikelGruppen().forEach(function (g) {
-      h += '<div class="af-gruppe">' + (g.foto ? '<img class="af-gruppe-img" src="' + esc(g.foto) + '" alt="" loading="lazy">' : '') +
+      h += '<div class="af-gruppe"><span class="af-gruppe-sym' + (g.foto ? ' af-gruppe-foto' : '') + '">' + (g.foto ? '<img src="' + esc(g.foto) + '" alt="" loading="lazy">' : ic(gruppenIcon(g.gruppe))) + '</span>' +
         '<div class="af-gruppe-in"><h3 class="af-h3">' + esc(g.gruppe) + '</h3>' + (g.hinweis ? '<p class="af-hint">' + esc(g.hinweis) + '</p>' : '');
       g.artikel.forEach(function (a) {
         var q = S.menge[a.name] || 0;
@@ -265,8 +299,8 @@
   };
   R.kekssorten = function () {
     var h = kopf('Welche Kekse sollen hinein?', 'Die meisten nehmen die bunte Mischung.') + '<div class="af-grid af-grid-2 af-grid-tight">' +
-      karte('smodus', 'mix', S.sortenModus === 'mix', false, 'Bunte Mischung', 'Aus allen ' + KEKSSORTEN.length + ' Sorten, am beliebtesten.', '', 'af-card-text') +
-      karte('smodus', 'wahl', S.sortenModus === 'wahl', false, 'Meine Lieblingssorten', 'Sie wählen selbst aus.', '', 'af-card-text') + '</div>';
+      karte('smodus', 'mix', S.sortenModus === 'mix', 'kekse', 'Bunte Mischung', 'Aus allen ' + KEKSSORTEN.length + ' Sorten, am beliebtesten.', '') +
+      karte('smodus', 'wahl', S.sortenModus === 'wahl', 'liste', 'Meine Lieblingssorten', 'Sie wählen selbst aus.', '') + '</div>';
     if (S.sortenModus === 'wahl') {
       h += '<div class="af-checks af-checks-2">';
       KEKSSORTEN.forEach(function (k) { h += '<label class="af-check"><input type="checkbox" data-keks="' + esc(k) + '"' + (S.kekssorten[k] ? ' checked' : '') + '><span>' + esc(k) + '</span></label>'; });
@@ -279,8 +313,8 @@
     var h = kopf('Wann brauchen Sie es?', 'Für ' + (S.weg === 'wunsch' ? 'Wunschtorten plane ich am liebsten 2 Wochen' : 'meine Klassiker brauche ich ' + v + ' Tage') + ' Vorlauf.');
     h += '<div class="af-field"><label for="afDatum">Datum</label><input type="date" id="afDatum" data-bind="termin" value="' + esc(S.termin) + '" min="' + isoIn(1) + '"></div><div id="afDatumInfo">' + datumInfo() + '</div>';
     h += '<h3 class="af-h3">Abholen oder liefern lassen?</h3><div class="af-grid af-grid-2 af-grid-tight">' +
-      karte('uebergabe', 'abholen', S.uebergabe === 'abholen', false, 'Ich hole ab', D.site.strasse + ', 1100 Wien-Oberlaa. Kostenlos.', '', 'af-card-text') +
-      karte('uebergabe', 'liefern', S.uebergabe === 'liefern', false, 'Bitte liefern', 'Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25', '', 'af-card-text') + '</div>';
+      karte('uebergabe', 'abholen', S.uebergabe === 'abholen', 'haus', 'Ich hole ab', D.site.strasse + ', 1100 Wien-Oberlaa. Kostenlos.', '') +
+      karte('uebergabe', 'liefern', S.uebergabe === 'liefern', 'wagen', 'Bitte liefern', 'Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25', '') + '</div>';
     if (S.uebergabe === 'abholen') {
       h += '<h3 class="af-h3">Um wie viel Uhr holen Sie ab?</h3><div class="af-pills">';
       (A.abholzeiten || []).forEach(function (z) { h += pill('zeit', z, S.zeit === z, z); });
