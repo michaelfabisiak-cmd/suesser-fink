@@ -1,0 +1,12 @@
+<section class="fakten" aria-label="Auf einen Blick">
+  <div class="wrap">
+    <div class="fakten-in">
+      <h2 class="fakten-h">Auf einen Blick</h2>
+      {% if fakten %}
+      <dl>{% for f in fakten %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor %}</dl>
+      {% else %}
+      <p>{{ faktenText }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>

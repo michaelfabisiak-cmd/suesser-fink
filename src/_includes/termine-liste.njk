@@ -1,0 +1,16 @@
+{# Alle kommenden Termine aus termine.json, nach Datum sortiert #}
+{% set alle = [] %}
+{% for ort in termine.orte %}{% for t in ort.termine | kommend %}{% set alle = (alle.push({datum: t.datum, anzeige: t.anzeige, ort: ort.name, info: ort.beschreibung}), alle) %}{% endfor %}{% endfor %}
+{% set alle = alle | sort(false, false, "datum") %}
+{% if alle.length %}
+<ul class="tliste">
+  {% for t in alle | erste(tMax or 6) %}
+  <li>
+    <span class="tliste-d">{{ t.anzeige }}</span>
+    <span class="tliste-o"><b>{{ t.ort }}</b><small>{{ t.info }}</small></span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="tliste-leer">Neue Termine stehen bald hier. Bis dahin erreichen Sie mich jederzeit telefonisch.</p>
+{% endif %}

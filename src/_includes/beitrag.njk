@@ -1,0 +1,22 @@
+---
+layout: base.njk
+eleventyComputed:
+  seoTitel: "{{ titel }} · Aktuelles · Süßer Fink"
+  seoBeschreibung: "{{ kurz }}"
+---
+<article class="beitrag">
+  <header class="beitrag-kopf">
+    <div class="wrap-narrow">
+      <a class="zurueck" href="/aktuelles/">&larr; Alle Neuigkeiten</a>
+      <time datetime="{{ datum | isoDatum }}">{{ datum | datumDe }}</time>
+      <h1>{{ titel }}</h1>
+      <p class="beitrag-kurz">{{ kurz }}</p>
+    </div>
+  </header>
+  {% if bild %}<div class="wrap-narrow"><img class="beitrag-bild" src="{{ bild }}" alt="{{ bildAlt }}" loading="eager"></div>{% endif %}
+  <div class="wrap-narrow beitrag-text">
+    {{ content | safe }}
+    <div class="beitrag-gruss"><span class="script">Ihre Anjuta</span></div>
+  </div>
+</article>
+{% include "termine-block.njk" %}

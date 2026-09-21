@@ -1,0 +1,12 @@
+<section class="tblock" id="termine">
+  <div class="wrap">
+    <div class="tblock-in">
+      <div>
+        <span class="kicker">Persönlich kennenlernen</span>
+        <h2>{{ termine.titel }}</h2>
+        <p>{{ termine.schlusssatz }}</p>
+      </div>
+      <div>{% set tMax = 6 %}{% include "termine-liste.njk" %}</div>
+    </div>
+  </div>
+</section>

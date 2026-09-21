@@ -1,0 +1,28 @@
+---
+layout: base.njk
+permalink: /aktuelles/
+eleventyComputed:
+  seoTitel: "Aktuelles aus der Backstube · Süßer Fink Wien-Oberlaa"
+  seoBeschreibung: "Neuigkeiten, Saisonsorten und Termine von Süßer Fink, der Auftragskonditorei von Anjuta Fink in Wien-Oberlaa."
+---
+<header class="hero hero--plain">
+  <div class="wrap-narrow">
+    <span class="kicker">Aus der Backstube</span>
+    <h1>Aktuelles</h1>
+    <p>Was gerade aus dem Ofen kommt, neue Sorten und wo Sie mich persönlich treffen.</p>
+  </div>
+</header>
+<section class="aktuell-seite">
+  <div class="wrap">
+    <div class="aktuell-grid">
+      <div class="bliste">
+        {% for b in collections.beitraege %}{% include "beitrag-karte.njk" %}{% else %}<p>Bald gibt es hier Neuigkeiten.</p>{% endfor %}
+      </div>
+      <aside class="tseite">
+        <span class="kicker">Persönlich kennenlernen</span>
+        <h2>{{ termine.titel }}</h2>
+        {% set tMax = 10 %}{% include "termine-liste.njk" %}
+      </aside>
+    </div>
+  </div>
+</section>

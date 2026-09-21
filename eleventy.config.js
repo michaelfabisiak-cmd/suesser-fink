@@ -40,6 +40,27 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("jahr", () => new Date().getFullYear());
 
+  // Aktuelles: Beiträge aus src/aktuelles/*.md, neueste zuerst
+  eleventyConfig.addCollection("beitraege", (api) =>
+    api.getFilteredByGlob("src/aktuelles/*.md")
+      .filter((b) => !b.data.entwurf)
+      .sort((a, b) => new Date(b.data.datum) - new Date(a.data.datum))
+  );
+  const MONATE = ["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  eleventyConfig.addFilter("datumDe", (d) => {
+    if (!d) return "";
+    const x = new Date(d);
+    return x.getDate() + ". " + MONATE[x.getMonth()] + " " + x.getFullYear();
+  });
+  eleventyConfig.addFilter("isoDatum", (d) => (d ? new Date(d).toISOString().slice(0, 10) : ""));
+  eleventyConfig.addFilter("erste", (arr, n) => (Array.isArray(arr) ? arr.slice(0, n) : []));
+  // Symbole (gleiche Zeichnungen wie in der Anfrage), aus _data/icons.json
+  eleventyConfig.addShortcode("icon", function (name, cls) {
+    const icons = JSON.parse(fs.readFileSync("src/_data/icons.json", "utf8"));
+    const inner = icons && icons[name] ? icons[name] : "";
+    return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  });
+
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     markdownTemplateEngine: "njk",

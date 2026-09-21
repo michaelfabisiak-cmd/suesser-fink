@@ -29,10 +29,6 @@ eleventyComputed:
   </div>
 </header>
 
-<section class="antwort" aria-label="Kurz zusammengefasst">
-  <div class="wrap"><span class="mark" aria-hidden="true"></span>
-  <p>{{ sortiment.antwortBlock }}</p></div>
-</section>
 
 <section>
   <div class="wrap">
@@ -62,7 +58,7 @@ eleventyComputed:
   </div>
 </section>
 
-<section style="background:var(--porzellan);border-top:1px solid rgba(194,149,90,.3);border-bottom:1px solid rgba(194,149,90,.3)">
+<section id="torten" style="background:var(--porzellan);border-top:1px solid rgba(194,149,90,.3);border-bottom:1px solid rgba(194,149,90,.3)">
   <div class="wrap">
     <div class="sec-head">
       <span class="script">{{ sortiment.tortenTitel }}</span>
@@ -93,7 +89,7 @@ eleventyComputed:
   </div>
 </section>
 
-<section>
+<section id="klein">
   <div class="wrap">
     <div class="sec-head">
       <span class="script">{{ sortiment.kleinTitel }}</span>
@@ -133,12 +129,12 @@ eleventyComputed:
       {% for p in w.packungen %}
       <div class="box"><div>
         <h3>{{ p.titel }}</h3><p>{{ p.text }}</p>
-        <div class="wh-preise">{% for q in p.preise %}<div><span>{{ q[0] }}</span><strong>{{ q[1] }}</strong></div>{% endfor %}</div>
+        <div class="wh-preise">{% for q in p.preise %}<div><span>{{ q.menge }}</span><strong>{{ q.preis }}</strong></div>{% endfor %}</div>
       </div></div>
       {% endfor %}
     </div>
     <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
-    <ul class="wh-dazu">{% for d in w.dazu %}<li><span>{{ d[0] }}</span><span>{{ d[1] }}</span></li>{% endfor %}</ul>
+    <ul class="wh-dazu">{% for d in w.dazu %}<li><span>{{ d.name }}</span><span>{{ d.preis }}</span></li>{% endfor %}</ul>
     <p class="note">{{ w.hinweis }}</p>
     <div class="center" style="margin-top:22px"><a href="/anfrage/?weg=kekse" class="btn btn-primary">Weihnachtsbäckerei anfragen</a>
       <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>
@@ -221,3 +217,5 @@ eleventyComputed:
   <p>&bdquo;{{ bewertungen.stimmen[1].text }}&ldquo;</p>
   <div class="who">{{ bewertungen.stimmen[1].wer }}</div>
 </div>
+
+{% set faktenText = sortiment.antwortBlock %}{% include "fakten.njk" %}

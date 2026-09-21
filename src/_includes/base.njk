@@ -172,7 +172,7 @@
     </a>
     <ul id="hauptmenue">
       <li><a href="/sortiment/"{% if page.url == '/sortiment/' %} class="active"{% endif %}>Sortiment</a></li>
-      <li><a href="/#termine">Termine</a></li>
+      <li><a href="/aktuelles/"{% if "/aktuelles/" in page.url %} class="active"{% endif %}>Aktuelles</a></li>
       <li><a href="/ueber-mich/"{% if page.url == '/ueber-mich/' %} class="active"{% endif %}>Über mich</a></li>
       <li><a href="/anfrage/" class="nav-cta">Torte anfragen</a></li>
     </ul>
@@ -189,9 +189,26 @@
 
 <footer>
   <div class="wrap">
-    <span class="script">Süßer Fink</span>
-    Auftragskonditorei {{ site.inhaberin }} · {{ site.strasse }}, {{ site.plz }} {{ site.ort }}-{{ site.ortsteil }}<br>
-    <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <div class="fgrid">
+      <div class="f-marke">
+        <img src="/assets/img/logo-suesser-fink.png" alt="Süßer Fink" width="120" height="82" loading="lazy">
+        <p>{{ site.claim }}<br>Auftragskonditorei {{ site.inhaberin }} in Wien-Oberlaa.</p>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <p><a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p>{{ site.strasse }}<br>{{ site.plz }} {{ site.ort }}-{{ site.ortsteil }}</p>
+      </div>
+      <div>
+        <h4>Abholung</h4>
+        <p>9 bis 11 Uhr und 15 bis 18 Uhr<br>nach Vorbestellung</p>
+        <p><a href="/anfrage/">Torte anfragen &rarr;</a></p>
+      </div>
+      <div>
+        <h4>Seiten</h4>
+        <ul><li><a href="/sortiment/">Sortiment und Preise</a></li><li><a href="/aktuelles/">Aktuelles</a></li><li><a href="/ueber-mich/">Über mich</a></li><li><a href="/anfrage/">Anfrage</a></li></ul>
+      </div>
+    </div>
     <div class="small">
       <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · © {{ '' | jahr }} Süßer Fink
     </div>

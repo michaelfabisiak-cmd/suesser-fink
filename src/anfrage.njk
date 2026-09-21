@@ -68,10 +68,6 @@ eleventyComputed:
   </form>
 </div>
 
-<section class="antwort" aria-label="Kurz zusammengefasst" style="margin-top:40px">
-  <div class="wrap"><span class="mark" aria-hidden="true"></span>
-  <p>{{ anfrage.antwortBlock }}</p></div>
-</section>
 
 <script>
 window.AF_DATA = {
@@ -81,3 +77,5 @@ window.AF_DATA = {
 };
 </script>
 <script src="/assets/js/anfrage.js?v=2"></script>
+
+{% set faktenText = anfrage.antwortBlock %}{% include "fakten.njk" %}

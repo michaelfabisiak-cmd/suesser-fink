@@ -387,65 +387,65 @@
         "titel": "Kekse im Goldkarton",
         "text": "Mischung nach Wunsch oder einzelne Sorten.",
         "preise": [
-          [
-            "300 g",
-            "€ 18,50"
-          ],
-          [
-            "500 g",
-            "€ 29,50"
-          ],
-          [
-            "1000 g",
-            "€ 54,-"
-          ]
+          {
+            "menge": "300 g",
+            "preis": "€ 18,50"
+          },
+          {
+            "menge": "500 g",
+            "preis": "€ 29,50"
+          },
+          {
+            "menge": "1000 g",
+            "preis": "€ 54,-"
+          }
         ]
       },
       {
         "titel": "In der Keksdose, zum Verschenken",
         "text": "Die weihnachtlichen Dosen schützen die Kekse. So kommen sie heil zur Familie oder mit der Post zu Ihren Liebsten.",
         "preise": [
-          [
-            "250 g",
-            "€ 22,50"
-          ],
-          [
-            "450 g",
-            "€ 34,-"
-          ],
-          [
-            "900 g",
-            "€ 58,-"
-          ]
+          {
+            "menge": "250 g",
+            "preis": "€ 22,50"
+          },
+          {
+            "menge": "450 g",
+            "preis": "€ 34,-"
+          },
+          {
+            "menge": "900 g",
+            "preis": "€ 58,-"
+          }
         ]
       }
     ],
     "dazuTitel": "Dazu aus der Backstube",
     "dazu": [
-      [
-        "Christstollen",
-        "250 g € 10,50 · 500 g € 18,50"
-      ],
-      [
-        "Zimtsterne",
-        "200 g € 12,50"
-      ],
-      [
-        "Elisenlebkuchen",
-        "150 g € 9,50"
-      ],
-      [
-        "Aranzini-Honiglebkuchen",
-        "150 g € 9,50"
-      ],
-      [
-        "Linzertorte",
-        "klein € 8,50 · groß € 14,50"
-      ],
-      [
-        "Wintertorten",
-        "Zimt-Mousse mit Bratapfel oder Maroni-Mousse mit Kirsche, ab € 27,-"
-      ]
+      {
+        "name": "Christstollen",
+        "preis": "250 g € 10,50 · 500 g € 18,50"
+      },
+      {
+        "name": "Zimtsterne",
+        "preis": "200 g € 12,50"
+      },
+      {
+        "name": "Elisenlebkuchen",
+        "preis": "150 g € 9,50"
+      },
+      {
+        "name": "Aranzini-Honiglebkuchen",
+        "preis": "150 g € 9,50"
+      },
+      {
+        "name": "Linzertorte",
+        "preis": "klein € 8,50 · groß € 14,50"
+      },
+      {
+        "name": "Wintertorten",
+        "preis": "Zimt-Mousse mit Bratapfel oder Maroni-Mousse mit Kirsche, ab € 27,-"
+      }
     ],
     "hinweis": "Ich backe alles frisch auf Bestellung. Preise gültig für Weihnachten 2026."
   }

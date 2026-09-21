@@ -24,10 +24,6 @@ eleventyComputed:
   </div>
 </header>
 
-<section class="antwort" aria-label="Kurz zusammengefasst">
-  <div class="wrap"><span class="mark" aria-hidden="true"></span>
-  <p>{{ ueberMich.antwortBlock }}</p></div>
-</section>
 
 <div class="awards">
   <div class="wrap">
@@ -113,3 +109,5 @@ eleventyComputed:
     <a href="/anfrage/" class="btn btn-primary">Jetzt Torte anfragen</a>
   </div>
 </section>
+
+{% set faktenText = ueberMich.antwortBlock %}{% include "fakten.njk" %}

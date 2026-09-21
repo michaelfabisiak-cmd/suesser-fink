@@ -1,0 +1,9 @@
+<a class="bkarte" href="{{ b.url }}">
+  <span class="bkarte-bild">{% if b.data.bild %}<img src="{{ b.data.bild }}" alt="" loading="lazy">{% else %}{% icon "torte" %}{% endif %}</span>
+  <span class="bkarte-body">
+    <time datetime="{{ b.data.datum | isoDatum }}">{{ b.data.datum | datumDe }}</time>
+    <span class="bkarte-t">{{ b.data.titel }}</span>
+    <span class="bkarte-x">{{ b.data.kurz }}</span>
+    <span class="bkarte-mehr">Weiterlesen &rarr;</span>
+  </span>
+</a>
