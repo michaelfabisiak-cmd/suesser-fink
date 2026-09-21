@@ -7,286 +7,72 @@ eleventyComputed:
   seoBeschreibung: "{{ anfrage.seoBeschreibung }}"
 ---
 
-<noscript><style>.panel{display:block!important}.progress,.nav-btns{display:none!important}</style></noscript>
-
-<header class="hero hero--plain">
+<header class="hero hero--plain af-hero">
   <div class="wrap-narrow">
-    <span class="script">{{ anfrage.heroKicker }}</span>
     <h1>{{ anfrage.heroTitel }}</h1>
     <p>{{ anfrage.heroText }}</p>
   </div>
 </header>
 
-<section class="antwort" aria-label="Kurz zusammengefasst">
+<noscript>
+  <div class="wrap-narrow"><div class="af-noscript">
+    <p>Die Anfrage braucht JavaScript. Kein Problem: rufen Sie mich einfach an unter
+    <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a> oder schreiben Sie an
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div></div>
+</noscript>
+
+<div class="af-wrap">
+  <form id="anfrageForm" name="tortenanfrage" method="POST" action="/danke/"
+        enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="tortenanfrage">
+    <input type="hidden" name="subject" id="fsubject" value="Neue Anfrage über suesser-fink.at">
+    <p class="hp"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    {# Diese Felder füllt das Skript. Netlify erkennt sie beim Deploy. #}
+    <input type="hidden" name="Bestellart" id="hBestellart">
+    <input type="hidden" name="Auswahl" id="hAuswahl">
+    <input type="hidden" name="Anlass" id="hAnlass">
+    <input type="hidden" name="Personen" id="hPersonen">
+    <input type="hidden" name="Wunschtermin" id="hTermin">
+    <input type="hidden" name="Abholung oder Lieferung" id="hUebergabe">
+    <input type="hidden" name="Uhrzeit" id="hZeit">
+    <input type="hidden" name="Lieferadresse" id="hAdresse">
+    <input type="hidden" name="Richtpreis" id="hPreis">
+    <input type="hidden" name="Name" id="hName">
+    <input type="hidden" name="email" id="hMail">
+    <input type="hidden" name="Telefon" id="hTel">
+    <input type="hidden" name="Nachricht" id="hNachricht">
+    <input type="hidden" name="Zusammenfassung" id="hZusammenfassung">
+
+    <div class="af-layout">
+      <div class="af-main">
+        <div class="af-progress" aria-hidden="true"><div class="af-bar"><span id="afBar"></span></div><div class="af-steptxt" id="afStepTxt"></div></div>
+        <div id="afStage" aria-live="polite"></div>
+        <div class="af-file-home" id="afFileHome" hidden>
+          <input type="file" name="Beispielfoto" id="afFile" accept="image/*">
+        </div>
+        <div class="af-nav" id="afNav">
+          <button type="button" class="af-back" id="afBack">Zurück</button>
+          <div class="af-nav-preis" id="afNavPreis"></div>
+          <button type="button" class="btn btn-primary af-next" id="afNext">Weiter</button>
+        </div>
+      </div>
+      <aside class="af-side" id="afSide" aria-label="Ihre Anfrage"></aside>
+    </div>
+  </form>
+  <p class="af-help">Lieber persönlich? Rufen Sie mich an: <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a></p>
+</div>
+
+<section class="antwort" aria-label="Kurz zusammengefasst" style="margin-top:40px">
   <div class="wrap"><span class="mark" aria-hidden="true"></span>
   <p>{{ anfrage.antwortBlock }}</p></div>
 </section>
 
-<div class="wrap-narrow">
-  <div class="progress" aria-hidden="true">
-    <div class="pstep on" id="p1">1 · Anlass</div>
-    <div class="pstep" id="p2">2 · Ihre Torte</div>
-    <div class="pstep" id="p3">3 · Termin</div>
-    <div class="pstep" id="p4">4 · Abschicken</div>
-  </div>
-
-  <form class="box" id="anfrageForm" name="tortenanfrage" method="POST"
-        action="/danke/" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="tortenanfrage">
-    <input type="hidden" name="subject" id="fsubject" value="Neue Tortenanfrage über suesser-fink.at">
-    <p class="hp"><label>Bitte leer lassen: <input name="bot-field"></label></p>
-
-    <input type="hidden" name="Anlass" id="vAnlass">
-    <input type="hidden" name="Sorte" id="vSorte">
-    <input type="hidden" name="Portionen" id="vPortionen">
-    <input type="hidden" name="Geschmack" id="vGeschmack">
-    <input type="hidden" name="Extras" id="vExtras">
-
-    <!-- SCHRITT 1 -->
-    <div class="panel on" id="s1">
-      <h2>Wofür darf ich backen?</h2>
-      <div class="sub">Damit ich weiß, worauf es ankommt.</div>
-      <div class="chips" data-feld="Anlass" data-ziel="vAnlass">
-        {% for a in anfrage.anlaesse %}<button type="button" class="chip">{{ a }}</button>{% endfor %}
-      </div>
-      <div class="err" id="e1">Sagen Sie mir noch kurz den Anlass, dann geht es weiter.</div>
-      <div class="nav-btns"><span></span><button type="button" class="btn btn-primary" data-weiter="1">Weiter</button></div>
-    </div>
-
-    <!-- SCHRITT 2 -->
-    <div class="panel" id="s2">
-      <h2>Ihre Torte</h2>
-      <div class="sub">Was darf es sein, und für wie viele?</div>
-
-      <div class="klabel">Sorte</div>
-      <div class="chips" data-feld="Sorte" data-ziel="vSorte">
-        {% for s in anfrage.sorten %}<button type="button" class="chip">{{ s.name }}<small>{{ s.zusatz }}</small></button>{% endfor %}
-      </div>
-
-      <div class="ankerzeile" id="ankerWunsch" hidden>
-        <span class="k">{{ anfrage.preisAnkerTitel }}</span>
-        <p>{{ anfrage.preisAnker }}</p>
-      </div>
-
-      <div class="klabel">Portionen</div>
-      <div class="chips" data-feld="Portionen" data-ziel="vPortionen">
-        {% for g in anfrage.groessen %}<button type="button" class="chip">{{ g }}</button>{% endfor %}
-      </div>
-
-      <div class="klabel">Geschmack innen (optional)</div>
-      <div class="chips" data-feld="Geschmack" data-ziel="vGeschmack">
-        {% for g in anfrage.geschmaecker %}<button type="button" class="chip">{{ g }}</button>{% endfor %}
-      </div>
-
-      <div class="err" id="e2">Sorte und Portionen brauche ich noch.</div>
-      <div class="nav-btns">
-        <button type="button" class="btn btn-ghost" data-zurueck="2">Zurück</button>
-        <button type="button" class="btn btn-primary" data-weiter="2">Weiter</button>
-      </div>
-    </div>
-
-    <!-- SCHRITT 3 -->
-    <div class="panel" id="s3">
-      <h2>Ihr Wunschtermin</h2>
-      <div class="sub">Wann brauchen Sie die Torte?</div>
-      <label for="ftermin">Datum</label>
-      <input type="date" id="ftermin" name="Wunschtermin">
-      <div class="hint">{{ anfrage.terminHinweis }}</div>
-      <label for="fabholung">Abholung oder Lieferung</label>
-      <select id="fabholung" name="Abholung oder Lieferung">
-        <option>Ich hole selbst ab</option>
-        <option>Bitte liefern (die Adresse schreibe ich unten dazu)</option>
-        <option>Weiß ich noch nicht</option>
-      </select>
-
-      <div id="zeitBlock">
-        <label for="fzeit">{{ anfrage.abholzeitLabel }} *</label>
-        <select id="fzeit" name="Abholzeit">
-          <option value="">Bitte wählen</option>
-          {% for z in anfrage.abholzeiten %}<option>{{ z }}</option>{% endfor %}
-          <option>Eine andere Zeit, ich schreibe es unten dazu</option>
-        </select>
-        <div class="hint" id="zeitHint">{{ anfrage.abholzeitHinweis }}</div>
-      </div>
-
-      <div class="err" id="e3">Bitte wählen Sie noch einen Termin und eine Abholzeit.</div>
-      <div class="nav-btns">
-        <button type="button" class="btn btn-ghost" data-zurueck="3">Zurück</button>
-        <button type="button" class="btn btn-primary" data-weiter="3">Weiter</button>
-      </div>
-    </div>
-
-    <!-- SCHRITT 4 -->
-    <div class="panel" id="s4">
-      <h2>Fast fertig</h2>
-      <div class="sub">Noch Ihre Daten, dann ist die Anfrage bei mir.</div>
-
-      <div class="klabel">Extras (optional)</div>
-      <div class="checks" id="extraBox">
-        {% for e in anfrage.extras %}
-        <label><input type="checkbox" value="{{ e }}"> {{ e }}</label>
-        {% endfor %}
-      </div>
-
-      <div class="frow">
-        <div>
-          <label for="fname">Ihr Name *</label>
-          <input type="text" id="fname" name="Name" placeholder="Vor- und Nachname" required autocomplete="name">
-        </div>
-        <div>
-          <label for="fmail">Ihre E-Mail *</label>
-          <input type="email" id="fmail" name="email" placeholder="name@beispiel.at" required autocomplete="email">
-        </div>
-      </div>
-      <div class="frow">
-        <div>
-          <label for="ftel">Telefon (optional)</label>
-          <input type="tel" id="ftel" name="Telefon" placeholder="+43 ..." autocomplete="tel">
-        </div>
-        <div>
-          <label for="fall">Allergien / Besonderheiten (optional)</label>
-          <input type="text" id="fall" name="Allergien" placeholder="z. B. ohne Nüsse, vegan">
-        </div>
-      </div>
-
-      <label for="fmsg">Möchten Sie mir noch etwas mitgeben? (optional)</label>
-      <textarea id="fmsg" name="Nachricht" rows="3" placeholder="Farben, Thema, Lieferadresse. Ein Foto Ihrer Wunschtorte können Sie mir später schicken."></textarea>
-
-      <div class="summary" id="summary"></div>
-
-      <div class="checks" style="margin-top:18px">
-        <label>
-          <input type="checkbox" id="fdsgvo" required>
-          <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden.
-          Details in der <a href="/datenschutz/">Datenschutzerklärung</a>. *</span>
-        </label>
-      </div>
-
-      <div class="err" id="e4">Name, E-Mail und Ihr Einverständnis brauche ich, damit ich Ihnen antworten kann.</div>
-      <div class="nav-btns">
-        <button type="button" class="btn btn-ghost" data-zurueck="4">Zurück</button>
-        <button type="submit" class="btn btn-primary">Anfrage absenden</button>
-      </div>
-      <div class="hint" style="margin-top:16px">{{ anfrage.abschlussHinweis }}</div>
-    </div>
-  </form>
-</div>
-
 <script>
-(function(){
-  var form=document.getElementById('anfrageForm');
-  if(!form)return;
-  var werte={Anlass:'',Sorte:'',Portionen:'',Geschmack:''};
-
-  /* Auswahl-Buttons */
-  [].forEach.call(document.querySelectorAll('.chips'),function(box){
-    var feld=box.dataset.feld, ziel=document.getElementById(box.dataset.ziel);
-    [].forEach.call(box.querySelectorAll('.chip'),function(chip){
-      chip.addEventListener('click',function(){
-        [].forEach.call(box.querySelectorAll('.chip'),function(c){c.classList.remove('sel');c.removeAttribute('aria-pressed');});
-        chip.classList.add('sel');chip.setAttribute('aria-pressed','true');
-        werte[feld]=chip.childNodes[0].textContent.trim();
-        ziel.value=werte[feld];
-      });
-    });
-  });
-
-  /* Vorlaufzeit: Wunschtorte 14 Tage, Klassiker 4 Tage */
-  var termin=document.getElementById('ftermin');
-  function minDatum(){
-    var tage=(werte.Sorte==='Wunschtorte')?{{ anfrage.vorlaufWunschtorte }}:{{ anfrage.vorlaufKlassiker }};
-    var d=new Date();d.setDate(d.getDate()+tage);
-    return d.toISOString().slice(0,10);
-  }
-  function setMin(){termin.min=minDatum();}
-  setMin();
-
-  /* Preisanker nur bei Wunschtorte zeigen */
-  var anker=document.getElementById('ankerWunsch');
-  function ankerPruefen(){ if(anker) anker.hidden=(werte.Sorte!=='Wunschtorte'); }
-  document.querySelector('[data-feld="Sorte"]').addEventListener('click',function(){
-    setMin(); ankerPruefen();
-  });
-
-  /* Abholzeit: bei Lieferung wird das Feld zur Wunschzeit, nicht zum Abholfenster */
-  var abh=document.getElementById('fabholung');
-  var zeit=document.getElementById('fzeit');
-  var zeitHint=document.getElementById('zeitHint');
-  var zeitLabel=document.querySelector('label[for="fzeit"]');
-  function zeitPruefen(){
-    var liefern=(abh.value.indexOf('liefern')>-1);
-    if(liefern){
-      zeitLabel.textContent='Wunschzeit für die Lieferung (optional)';
-      zeitHint.textContent={{ anfrage.lieferzeitHinweis | dump | safe }};
-    }else{
-      zeitLabel.textContent={{ anfrage.abholzeitLabel | dump | safe }}+' *';
-      zeitHint.textContent={{ anfrage.abholzeitHinweis | dump | safe }};
-    }
-  }
-  abh.addEventListener('change',function(){zeitPruefen();meldungWeg();});
-  zeit.addEventListener('change',meldungWeg);
-  termin.addEventListener('change',meldungWeg);
-  function meldungWeg(){var e=document.getElementById('e3');if(e)e.classList.remove('on');}
-  zeitPruefen();
-  function zeitFehlt(){
-    if(abh.value.indexOf('liefern')>-1) return false;
-    return !zeit.value;
-  }
-
-  /* Extras einsammeln */
-  var extraZiel=document.getElementById('vExtras');
-  [].forEach.call(document.querySelectorAll('#extraBox input'),function(cb){
-    cb.addEventListener('change',function(){
-      var gewaehlt=[].filter.call(document.querySelectorAll('#extraBox input'),function(x){return x.checked;})
-                     .map(function(x){return x.value;});
-      extraZiel.value=gewaehlt.join(' | ');
-    });
-  });
-
-  function zeige(n){
-    for(var i=1;i<=4;i++){
-      var p=document.getElementById('s'+i);if(p)p.classList.toggle('on',i===n);
-      var ps=document.getElementById('p'+i);
-      ps.classList.toggle('on',i===n);ps.classList.toggle('done',i<n);
-    }
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  function fehler(n,an){document.getElementById('e'+n).classList.toggle('on',an);}
-
-  [].forEach.call(document.querySelectorAll('[data-weiter]'),function(b){
-    b.addEventListener('click',function(){
-      var von=parseInt(b.dataset.weiter,10);
-      fehler(von,false);
-      if(von===1&&!werte.Anlass){fehler(1,true);return;}
-      if(von===2&&(!werte.Sorte||!werte.Portionen)){fehler(2,true);return;}
-      if(von===3&&(!termin.value||zeitFehlt())){fehler(3,true);return;}
-      if(von===3)zusammenfassung();
-      zeige(von+1);
-    });
-  });
-  [].forEach.call(document.querySelectorAll('[data-zurueck]'),function(b){
-    b.addEventListener('click',function(){zeige(parseInt(b.dataset.zurueck,10)-1);});
-  });
-
-  function zusammenfassung(){
-    var d=termin.value?termin.value.split('-').reverse().join('.'):'';
-    var html='<b>Ihre Anfrage im Überblick</b>'
-      +zeile('Anlass',werte.Anlass)+zeile('Sorte',werte.Sorte)
-      +zeile('Portionen',werte.Portionen)+zeile('Geschmack',werte.Geschmack)
-      +zeile('Wunschtermin',d)
-      +zeile('Abholung oder Lieferung',abh.value)
-      +zeile(abh.value.indexOf('liefern')>-1?'Wunschzeit':'Abholzeit',zeit.value);
-    document.getElementById('summary').innerHTML=html;
-    document.getElementById('fsubject').value='Tortenanfrage: '+(werte.Anlass||'Torte')+' am '+d;
-  }
-  function zeile(k,v){return v?'<div class="row"><span>'+k+'</span><b>'+v+'</b></div>':'';}
-
-  form.addEventListener('submit',function(ev){
-    var ok=document.getElementById('fname').value.trim()
-        && document.getElementById('fmail').value.trim()
-        && document.getElementById('fdsgvo').checked;
-    if(!ok){ev.preventDefault();fehler(4,true);return;}
-    fehler(4,false);
-  });
-})();
+window.AF_DATA = {
+  sortiment: {{ sortiment | dump | safe }},
+  anfrage: {{ anfrage | dump | safe }},
+  site: {telefon: {{ site.telefon | dump | safe }}, telefonLink: {{ site.telefonLink | dump | safe }}, strasse: {{ site.strasse | dump | safe }}}
+};
 </script>
+<script src="/assets/js/anfrage.js?v=2"></script>

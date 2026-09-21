@@ -2,13 +2,13 @@
   "seoTitel": "Torte anfragen in 4 Schritten · Süßer Fink Wien-Oberlaa",
   "seoBeschreibung": "Torte online anfragen: Anlass, Sorte und Größe, Wunschtermin mit Abholzeit, Kontaktdaten. Antwort spätestens am nächsten Werktag von Anjuta Fink aus Wien-Oberlaa.",
   "heroKicker": "Torte anfragen",
-  "heroTitel": "In 4 Schritten zu Ihrer Torte",
-  "heroText": "Sie klicken sich durch, ich bekomme alles Wichtige auf einen Blick. Dauert keine 2 Minuten.",
+  "heroTitel": "Torte anfragen",
+  "heroText": "In wenigen Schritten, ganz ohne Risiko: das ist noch keine verbindliche Bestellung. Ich melde mich persönlich mit Preis und Bestätigung.",
   "anlaesse": [
     "Geburtstag",
-    "Taufe & Kommunion",
+    "Taufe",
+    "Erstkommunion oder Firmung",
     "Hochzeit",
-    "Baby-Shower",
     "Firmenfeier",
     "Einfach so"
   ],
@@ -69,5 +69,232 @@
   "abholzeitHinweis": "Das sind meine üblichen Zeiten. Passt Ihnen beides nicht, schreiben Sie es gerne unten dazu, dann finden wir etwas.",
   "lieferzeitHinweis": "Bei Lieferung stimmen wir die Uhrzeit persönlich ab.",
   "preisAnkerTitel": "Was eine Wunschtorte kostet",
-  "preisAnker": "ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen."
+  "preisAnker": "ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen.",
+  "gaeste": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    40,
+    50
+  ],
+  "wunschStile": [
+    {
+      "id": "klassisch",
+      "titel": "Klassisch",
+      "text": "Wie meine Sorten, mit Dekor passend zum Anlass.",
+      "abPreis": 28,
+      "proPortion": 6.5
+    },
+    {
+      "id": "buttercreme",
+      "titel": "Glatt in Buttercreme",
+      "text": "Einfarbig eingestrichen, schlicht und elegant.",
+      "abPreis": 33,
+      "proPortion": 6.5
+    },
+    {
+      "id": "fondant",
+      "titel": "In Fondant",
+      "text": "Für Motive, Figuren und Thementorten.",
+      "abPreis": 38,
+      "proPortion": 7
+    },
+    {
+      "id": "mehrstoeckig",
+      "titel": "Mehrstöckig",
+      "text": "Die große Torte für Hochzeiten, ab 20 Personen.",
+      "abPreis": 120,
+      "proPortion": 6,
+      "abPersonen": 20
+    }
+  ],
+  "wunschDekor": [
+    {
+      "titel": "Schriftzug oder Botschaft",
+      "preis": 7.5,
+      "ab": false,
+      "hinweis": "Text geben Sie unten ein"
+    },
+    {
+      "titel": "Zahl oder Name ausgestochen",
+      "preis": 5,
+      "ab": true
+    },
+    {
+      "titel": "Modellierte Figur",
+      "preis": 20,
+      "ab": true
+    },
+    {
+      "titel": "Blumen (modelliert oder echt)",
+      "preis": 5,
+      "ab": true
+    },
+    {
+      "titel": "Caketopper",
+      "preis": 10,
+      "ab": true
+    },
+    {
+      "titel": "Foto auf der Torte (essbar)",
+      "preis": 20,
+      "ab": false
+    },
+    {
+      "titel": "Schoko-Erdbeeren dazu",
+      "preis": 2,
+      "ab": false,
+      "hinweis": "pro Stück"
+    },
+    {
+      "titel": "Macarons dazu",
+      "preis": 2.5,
+      "ab": false,
+      "hinweis": "pro Stück"
+    }
+  ],
+  "kekse": [
+    {
+      "gruppe": "Kekse im Goldkarton",
+      "hinweis": "Mischung nach Wunsch oder einzelne Sorten",
+      "artikel": [
+        {
+          "name": "Goldkarton 300 g",
+          "preis": 18.5
+        },
+        {
+          "name": "Goldkarton 500 g",
+          "preis": 29.5
+        },
+        {
+          "name": "Goldkarton 1000 g",
+          "preis": 54
+        }
+      ]
+    },
+    {
+      "gruppe": "In der Keksdose, zum Verschenken",
+      "hinweis": "Weihnachtliche Dose, schützt die Kekse auch beim Versand",
+      "foto": "/assets/img/weihnachtsdose.jpg",
+      "artikel": [
+        {
+          "name": "Keksdose 250 g",
+          "preis": 22.5
+        },
+        {
+          "name": "Keksdose 450 g",
+          "preis": 34
+        },
+        {
+          "name": "Keksdose 900 g",
+          "preis": 58
+        }
+      ]
+    },
+    {
+      "gruppe": "Dazu aus der Backstube",
+      "artikel": [
+        {
+          "name": "Christstollen 250 g",
+          "preis": 10.5
+        },
+        {
+          "name": "Christstollen 500 g",
+          "preis": 18.5
+        },
+        {
+          "name": "Zimtsterne 200 g",
+          "preis": 12.5
+        },
+        {
+          "name": "Elisenlebkuchen 150 g",
+          "preis": 9.5
+        },
+        {
+          "name": "Aranzini-Honiglebkuchen 150 g",
+          "preis": 9.5
+        },
+        {
+          "name": "Linzertorte klein",
+          "preis": 8.5
+        },
+        {
+          "name": "Linzertorte groß",
+          "preis": 14.5
+        }
+      ]
+    }
+  ],
+  "klein": [
+    {
+      "gruppe": "Gugelhupf",
+      "hinweis": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Die Sorte schreiben Sie gerne unten dazu.",
+      "foto": "/assets/img/torten/gugelhupf-quartett.jpg",
+      "artikel": [
+        {
+          "name": "Gugelhupf 450 g",
+          "preis": 12.5
+        },
+        {
+          "name": "Mini-Gugelhupf",
+          "preis": 3
+        },
+        {
+          "name": "Mini-Gugelhupf-Quartett",
+          "preis": 9
+        }
+      ]
+    },
+    {
+      "gruppe": "Linzertorte",
+      "artikel": [
+        {
+          "name": "Linzertorte klein (3 Portionen)",
+          "preis": 8.5
+        },
+        {
+          "name": "Linzertorte groß (6 Portionen)",
+          "preis": 14.5
+        }
+      ]
+    },
+    {
+      "gruppe": "Bruchschokolade, 150 g",
+      "foto": "/assets/img/krokantschokolade.jpg",
+      "artikel": [
+        {
+          "name": "Bruchschokolade Krokant",
+          "preis": 12.5
+        },
+        {
+          "name": "Bruchschokolade Ruby-Himbeere",
+          "preis": 10.5
+        },
+        {
+          "name": "Bruchschokolade Orange",
+          "preis": 10.5
+        }
+      ]
+    },
+    {
+      "gruppe": "Teebäckerei",
+      "artikel": [
+        {
+          "name": "Teebäckerei 300 g",
+          "preis": 18.5
+        },
+        {
+          "name": "Teebäckerei 500 g",
+          "preis": 29.5
+        },
+        {
+          "name": "Teebäckerei 1000 g",
+          "preis": 54
+        }
+      ]
+    }
+  ],
+  "vorlaufKekse": 4
 }

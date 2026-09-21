@@ -42,7 +42,7 @@ eleventyComputed:
     </div>
     <div class="pgrid">
       {% for m in sortiment.moussetoertchen %}
-      <a class="tk" href="/anfrage/?sorte=Moussetörtchen">
+      <a class="tk" href="/anfrage/?torte={{ ("Moussetörtchen " + m.name) | urlencode }}">
         <span class="ph"><img src="{{ m.foto }}" alt="{{ m.fotoAlt }}" width="560" height="560" loading="lazy">{% if m.saison %}<span class="saison">Winter</span>{% endif %}</span>
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
         <span class="nm">Moussetörtchen {{ m.name }}</span>
@@ -71,7 +71,7 @@ eleventyComputed:
     </div>
     <div class="pgrid">
       {% for t in sortiment.torten %}
-      <a class="tk" href="/anfrage/?sorte=Torte">
+      <a class="tk" href="/anfrage/?torte={{ t.name | urlencode }}">
         <span class="ph">{% if t.foto %}<img src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="560" height="560" loading="lazy">{% else %}<span class="ph-marke" aria-hidden="true"><img src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span>Foto folgt</span></span>{% endif %}</span>
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
         <span class="nm">{{ t.name }}</span>
@@ -89,7 +89,7 @@ eleventyComputed:
       {% endfor %}
     </div>
     <p class="note">{{ sortiment.tortenHinweis }}</p>
-    <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">In 4 Schritten zu Ihrer Torte</a></div>
+    <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Jetzt Torte anfragen</a></div>
   </div>
 </section>
 
@@ -140,7 +140,7 @@ eleventyComputed:
     <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
     <ul class="wh-dazu">{% for d in w.dazu %}<li><span>{{ d[0] }}</span><span>{{ d[1] }}</span></li>{% endfor %}</ul>
     <p class="note">{{ w.hinweis }}</p>
-    <div class="center" style="margin-top:22px"><a href="mailto:{{ site.email }}?subject=Weihnachtsb%C3%A4ckerei%20bestellen" class="btn btn-primary">Per E-Mail bestellen</a>
+    <div class="center" style="margin-top:22px"><a href="/anfrage/?weg=kekse" class="btn btn-primary">Weihnachtsbäckerei anfragen</a>
       <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>
   </div>
 </section>
@@ -178,7 +178,7 @@ eleventyComputed:
         {% endfor %}
       </div>
       <p style="font-size:.95rem">{{ sortiment.wunschPreisSatz }}</p>
-      <div style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Wunschtorte anfragen</a></div>
+      <div style="margin-top:22px"><a href="/anfrage/?weg=wunsch" class="btn btn-primary">Wunschtorte anfragen</a></div>
     </div>
   </div>
 </section>
