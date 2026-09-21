@@ -33,7 +33,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--bordeaux);font-weigh
 .script{font-family:'Great Vibes',cursive;font-weight:400;color:var(--bordeaux)}
 .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
 .wrap-narrow{max-width:840px;margin:0 auto;padding:0 22px}
-img{max-width:100%}
+img{max-width:100%;height:auto}
 a{color:var(--bordeaux)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .skip{position:absolute;left:-9999px}
@@ -360,7 +360,7 @@ footer .small a{color:inherit;text-decoration:underline}
     text-decoration:none;font-size:.95rem;letter-spacing:.06em;
     padding:15px 16px calc(15px + env(safe-area-inset-bottom));
     box-shadow:0 -6px 20px rgba(51,32,27,.18)}
-  body{padding-bottom:62px}
+  body{padding-bottom:0}
 }
 @media(max-width:700px){
   .box{padding:24px 18px}
