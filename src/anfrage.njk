@@ -51,16 +51,21 @@ eleventyComputed:
         <div class="af-file-home" id="afFileHome" hidden>
           <input type="file" name="Beispielfoto" id="afFile" accept="image/*">
         </div>
+        <p class="af-help af-help-m">Lieber persönlich? <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a></p>
         <div class="af-nav" id="afNav">
           <button type="button" class="af-back" id="afBack">Zurück</button>
           <div class="af-nav-preis" id="afNavPreis"></div>
           <button type="button" class="btn btn-primary af-next" id="afNext">Weiter</button>
         </div>
       </div>
-      <aside class="af-side" id="afSide" aria-label="Ihre Anfrage"></aside>
+      <aside class="af-side-col">
+        <div class="af-side" id="afSide" aria-label="Ihre Anfrage"></div>
+        <div class="af-tel"><span class="af-tel-k">Lieber persönlich?</span>
+          <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a>
+          <span class="af-tel-x">Ich nehme mir gerne Zeit für Sie.</span></div>
+      </aside>
     </div>
   </form>
-  <p class="af-help">Lieber persönlich? Rufen Sie mich an: <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a></p>
 </div>
 
 <section class="antwort" aria-label="Kurz zusammengefasst" style="margin-top:40px">

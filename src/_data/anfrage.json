@@ -59,7 +59,7 @@
   "terminHinweis": "Für Klassiker aus dem Sortiment brauche ich 4 Tage Vorlauf, für Wunschtorten am besten 2 Wochen. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen. Ob Ihr Termin wirklich frei ist, bestätige ich Ihnen persönlich.",
   "abschlussHinweis": "Sobald ich Ihre Anfrage gelesen habe, melde ich mich mit allen Details und Ihrem Preis. Spätestens am nächsten Werktag.",
   "dankeTitel": "Ihre Anfrage ist bei mir.",
-  "dankeText": "Vielen Dank. Ich schaue mir Ihre Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und Ihrem Preis.",
+  "dankeText": "Ich schaue mir Ihre Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und Ihrem Preis.",
   "antwortBlock": "So bestellen Sie bei Süßer Fink: Anfrage online über dieses Formular, telefonisch unter 0677 620 84 787 oder per Mail an office@suesser-fink.at. Anjuta Fink antwortet spätestens am nächsten Werktag mit Preis und Terminbestätigung. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",
   "abholzeitLabel": "Wann möchten Sie abholen?",
   "abholzeiten": [
@@ -177,7 +177,6 @@
     {
       "gruppe": "In der Keksdose, zum Verschenken",
       "hinweis": "Weihnachtliche Dose, schützt die Kekse auch beim Versand",
-      "foto": "/assets/img/weihnachtsdose.jpg",
       "artikel": [
         {
           "name": "Keksdose 250 g",
@@ -231,7 +230,6 @@
     {
       "gruppe": "Gugelhupf",
       "hinweis": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Die Sorte schreiben Sie gerne unten dazu.",
-      "foto": "/assets/img/torten/gugelhupf-quartett.jpg",
       "artikel": [
         {
           "name": "Gugelhupf 450 g",
@@ -262,7 +260,6 @@
     },
     {
       "gruppe": "Bruchschokolade, 150 g",
-      "foto": "/assets/img/krokantschokolade.jpg",
       "artikel": [
         {
           "name": "Bruchschokolade Krokant",

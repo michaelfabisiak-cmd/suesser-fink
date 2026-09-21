@@ -34,7 +34,7 @@
   }
   var SORTEN = [];
   (SO.torten || []).forEach(function (t) { SORTEN.push({ name: t.name, typ: 'Torte', foto: t.foto, text: t.text, preise: groessenAus(t.groessen, tortenTabelle) }); });
-  (SO.moussetoertchen || []).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
+  (SO.moussetoertchen || []).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, kurz: m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
   /* Sorten mit Foto zuerst, damit das Raster ruhig bleibt. Nach dem Fotoshooting ohne Wirkung. */
   SORTEN.sort(function (a, b) { return (b.foto ? 1 : 0) - (a.foto ? 1 : 0); });
   var BERATUNG = { name: 'Sorte noch offen, bitte beraten', typ: 'Torte', preise: tortenTabelle, beratung: true };
@@ -105,7 +105,7 @@
   function preisText() { var p = preis(); if (p.summe != null) return (p.ab ? 'ab ca. ' : '') + eur(p.summe); return p.text; }
 
   /* ---------- Zusammenfassung ---------- */
-  function auswahlZeilen() {
+  function auswahlZeilen(kurz) {
     var z = [];
     if (S.weg === 'klassiker') {
       if (S.sorte) z.push(['Sorte', S.sorte]);
@@ -124,28 +124,28 @@
       var b = []; if (S.laktose) b.push('laktosefrei'); if (S.gluten) b.push('ohne glutenhaltige Zutaten'); if (S.allergien) b.push(S.allergien);
       if (b.length) z.push(['Besonderheiten', b.join(', ')]);
     } else if (S.weg === 'kekse' || S.weg === 'klein') {
-      artikelGruppen().forEach(function (g) { g.artikel.forEach(function (a) { var q = S.menge[a.name] || 0; if (q) z.push(['Artikel', q + ' × ' + a.name + ' (' + eur(q * a.preis) + ')']); }); });
+      artikelGruppen().forEach(function (g) { g.artikel.forEach(function (a) { var q = S.menge[a.name] || 0; if (q) z.push(['Artikel', q + ' × ' + a.name + (kurz ? '' : ' (' + eur(q * a.preis) + ')')]); }); });
       if (S.weg === 'kekse' && hatKekse() && S.sortenModus) {
         var ks = Object.keys(S.kekssorten).filter(function (k) { return S.kekssorten[k]; });
         z.push(['Sorten', S.sortenModus === 'mix' ? 'bunte Mischung' : (ks.join(', ') || 'selbst gewählt')]);
       }
     }
     if (S.termin) z.push(['Termin', datumLang(S.termin)]);
-    if (S.uebergabe === 'abholen') z.push(['Übergabe', 'Abholung ' + (S.zeit === 'anders' ? (S.zeitAnders || 'andere Zeit') : S.zeit)]);
+    if (S.uebergabe === 'abholen') z.push(['Übergabe', 'Abholung' + (S.zeit === 'anders' ? (S.zeitAnders ? ' ' + S.zeitAnders : ', Uhrzeit folgt') : (S.zeit ? ' ' + S.zeit : ''))]);
     if (S.uebergabe === 'liefern') z.push(['Übergabe', 'Lieferung' + (S.lieferzeit ? ', ' + S.lieferzeit : '')]);
     return z;
   }
   var WEGNAME = { klassiker: 'Torte aus dem Sortiment', wunsch: 'Wunschtorte', kekse: 'Weihnachtsbäckerei', klein: 'Etwas Kleines' };
 
   function seite() {
-    var z = auswahlZeilen(), p = preisText();
+    var z = auswahlZeilen(true), p = preisText();
     var h = '<div class="af-side-in"><div class="af-side-t">Ihre Anfrage</div>';
     if (!S.weg) h += '<p class="af-side-leer">Hier sehen Sie gleich Ihre Auswahl und den Preis.</p>';
     else {
       h += '<div class="af-side-weg">' + esc(WEGNAME[S.weg]) + '</div><dl>';
       z.forEach(function (r) { h += '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; });
       h += '</dl>';
-      if (p) h += '<div class="af-side-preis"><span class="k">Richtpreis' + (S.uebergabe === 'liefern' ? ' · zzgl. Lieferung ab € 10' : '') + '</span><span class="v">' + preisHtml() + '</span></div>';
+      if (p) h += '<div class="af-side-preis"><span class="k">Richtpreis</span><span class="v">' + preisHtml() + '</span>' + (S.uebergabe === 'liefern' ? '<span class="n">zzgl. Lieferung ab € 10</span>' : '') + '</div>';
     }
     h += '<p class="af-side-klein">Noch unverbindlich. Den Preis bestätige ich Ihnen persönlich.</p></div>';
     side.innerHTML = h;
@@ -194,10 +194,11 @@
       (preisZ ? '<span class="af-card-p">' + esc(preisZ) + '</span>' : '') + '</span><span class="af-tick" aria-hidden="true"></span></button>';
   }
   /* Produktkarte: Foto, sobald eines da ist, sonst das Symbol im selben Rahmen */
-  function produkt(act, wert, gewaehlt, foto, icon, titel, text, preisZ, extraCls) {
+  function produkt(act, wert, gewaehlt, foto, icon, titel, text, preisZ, extraCls, kicker) {
+    titel = String(titel).replace('Schokoladenhimmel', 'Schokoladen\u00adhimmel');
     return '<button type="button" class="af-card af-card-prod' + (extraCls ? ' ' + extraCls : '') + (gewaehlt ? ' sel' : '') + '" data-act="' + act + '" data-val="' + esc(wert) + '" aria-pressed="' + (gewaehlt ? 'true' : 'false') + '">' +
       '<span class="af-prod-bild">' + (foto ? '<img src="' + esc(foto) + '" alt="" loading="lazy">' : ic(icon)) + '</span>' +
-      '<span class="af-card-body"><span class="af-card-t">' + esc(titel) + '</span>' + (text ? '<span class="af-card-x">' + esc(text) + '</span>' : '') +
+      '<span class="af-card-body">' + (kicker ? '<span class="af-card-k">' + esc(kicker) + '</span>' : '') + '<span class="af-card-t">' + esc(titel) + '</span>' + (text ? '<span class="af-card-x">' + esc(text) + '</span>' : '') +
       (preisZ ? '<span class="af-card-p">' + esc(preisZ) + '</span>' : '') + '</span><span class="af-tick" aria-hidden="true"></span></button>';
   }
   function pill(act, wert, gewaehlt, titel, klein, icon) {
@@ -222,7 +223,7 @@
     var h = kopf('Was darf ich für Sie backen?', 'Tippen Sie einfach an, was am besten passt.') + '<div class="af-grid af-grid-2">';
     h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Sie wählen Sorte und Größe.', 'ab € 27,-');
     h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Ihre Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
-    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse im Goldkarton oder in der Dose, Stollen, Lebkuchen.', 'ab ' + eur(keksAb), 'af-card-saison');
+    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse im Goldkarton oder in der Dose, Stollen, Lebkuchen.', 'ab ' + eur(keksAb));
     h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (weihnachtenAn ? '' : ', Teebäckerei') + '.', 'ab ' + eur(kleinAb));
     return h + '</div>';
   };
@@ -230,7 +231,7 @@
     var h = kopf('Welche Torte darf es sein?', 'Tippen Sie auf Ihre Lieblingssorte. Jede Torte trägt meine Goldmedaille.') + '<div class="af-grid af-grid-3">';
     SORTEN.forEach(function (s) {
       var ab = s.preise[0] ? 'ab ' + eur(s.preise[0].p) : '';
-      h += produkt('sorte', s.name, S.sorte === s.name, s.foto, s.typ === 'Moussetörtchen' ? 'mousse' : 'torte', s.name, s.saison ? 'Wintersorte' : '', ab, s.saison ? 'af-card-saison' : '');
+      h += produkt('sorte', s.name, S.sorte === s.name, s.foto, s.typ === 'Moussetörtchen' ? 'mousse' : 'torte', s.kurz || s.name, '', ab, s.saison ? 'af-card-saison' : '', s.kurz ? 'Moussetörtchen' : '');
     });
     h += produkt('sorte', BERATUNG.name, S.sorte === BERATUNG.name, '', 'frage', 'Ich weiß es noch nicht', 'Ich berate Sie gerne.', '');
     return h + '</div>';
@@ -240,7 +241,7 @@
     var h = kopf('Für wie viele Personen?', 'Ich rechne mit einer Portion pro Gast. Der Preis steht gleich dabei.') + '<div class="af-pills af-pills-grid">';
     so.preise.forEach(function (r) { h += pill('personen', String(r.n), String(S.personen) === String(r.n), r.n + ' Personen', eur(r.p)); });
     h += pill('personen', 'frei', S.personen === 'frei', 'Andere Größe', 'z. B. für 3 Personen') + '</div>';
-    if (S.personen === 'frei') h += feld('afFrei', 'Für wie viele Personen?', 'personenFrei', S.personenFrei, 'text', 'z. B. 3 Personen oder 50 Personen', true);
+    if (S.personen === 'frei') h += feld('afFrei', 'Wie viele Personen genau?', 'personenFrei', S.personenFrei, 'text', 'z. B. 3 Personen oder 50 Personen', true);
     h += '<div class="af-extra">' + check('aufschrift', S.aufschrift, 'Soll etwas auf der Torte stehen?', '+ € 7,50, handgeschrieben in Schokolade') +
       (S.aufschrift ? feld('afAufschrift', 'Was soll draufstehen?', 'aufschriftText', S.aufschriftText, 'text', 'z. B. Alles Gute, Maria!', true, ' maxlength="60"') : '') + '</div>';
     return h;
@@ -262,10 +263,14 @@
     var h = kopf('Wie soll Ihre Torte aussehen?', 'Wählen Sie die Grundform. Alles Weitere besprechen wir gerne persönlich.') + '<div class="af-grid af-grid-2 af-grid-tight">';
     (A.wunschStile || []).forEach(function (s) {
       var gesperrt = s.abPersonen && n && n < s.abPersonen;
-      h += karte('stil', s.id, S.stil === s.id, STIL_IC[s.id], s.titel, s.text + (gesperrt ? ' Erst ab ' + s.abPersonen + ' Personen.' : ''), 'ab ' + eur(s.abPreis), gesperrt ? 'af-dis' : '');
+      h += karte('stil', s.id, S.stil === s.id, STIL_IC[s.id], s.titel, s.text, 'ab ' + eur(s.abPreis), gesperrt ? 'af-dis' : '');
     });
     h += karte('stil', 'beratung', S.stil === 'beratung', 'frage', 'Weiß ich noch nicht', 'Beraten Sie mich gerne.', '');
-    h += '</div><h3 class="af-h3">Was darf dazukommen? <em>(freiwillig)</em></h3><div class="af-checks">';
+    var dekorOffen = S.dekorOffen || Object.keys(S.dekor).some(function (k) { return S.dekor[k]; });
+    h += '</div>';
+    if (!dekorOffen) h += '<button type="button" class="af-more" data-act="dekorAuf">+ Dekor dazu wählen <em>(freiwillig, z. B. Schriftzug, Figur, Blumen)</em></button>';
+    else h += '<h3 class="af-h3">Was darf dazukommen? <em>(freiwillig)</em></h3>';
+    h += '<div class="af-checks"' + (dekorOffen ? '' : ' hidden') + '>';
     (A.wunschDekor || []).forEach(function (d) {
       h += '<label class="af-check"><input type="checkbox" data-dekor="' + esc(d.titel) + '"' + (S.dekor[d.titel] ? ' checked' : '') + '><span>' + esc(d.titel) +
         ' <small>' + (d.ab ? 'ab ' : '') + eur(d.preis) + (d.hinweis ? ' · ' + esc(d.hinweis) : '') + '</small></span></label>';
@@ -416,6 +421,7 @@
     btnBack.style.visibility = idx === 0 ? 'hidden' : 'visible';
     btnNext.textContent = step === 'pruefen' ? 'Anfrage absenden' : 'Weiter';
     btnNext.classList.toggle('af-send', step === 'pruefen');
+    navPreis.classList.toggle('af-hide-m', step === 'pruefen');
     seite(); speichern();
     if (fokus) { var hd = stage.querySelector('.af-h'); var top = form.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); if (hd) hd.focus({ preventScroll: true }); }
   }
@@ -453,10 +459,12 @@
       case 'plus': S.menge[val] = (S.menge[val] || 0) + 1; render(false); return;
       case 'minus': S.menge[val] = Math.max(0, (S.menge[val] || 0) - 1); render(false); return;
       case 'goto': geh(+val); return;
+      case 'dekorAuf': S.dekorOffen = true; render(false); return;
     }
   });
+  function fehlerWeg() { if (fehlerText) { fehlerText = ''; var e = stage.querySelector('.af-err'); if (e) e.remove(); } }
   stage.addEventListener('input', function (ev) {
-    var t = ev.target;
+    var t = ev.target; fehlerWeg();
     if (t.dataset.bind) {
       S[t.dataset.bind] = t.type === 'checkbox' ? t.checked : t.value;
       if (t.dataset.bind === 'termin') { var inf = document.getElementById('afDatumInfo'); if (inf) inf.innerHTML = datumInfo(); }

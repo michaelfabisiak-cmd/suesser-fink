@@ -623,3 +623,41 @@ footer .small a{color:inherit;text-decoration:underline}
 .af-side-preis .v{font-size:1rem}
 @media (max-width:560px){.af-pills-grid{grid-template-columns:1fr 1fr}}
 .af-side-preis .v b,.af-rv-preis strong,.af-card-p,.af-pill small{font-variant-numeric:lining-nums tabular-nums}
+/* Feinschliff nach Durchklick-Prüfung (21.09.2026) */
+.af-side{position:static}
+.af-side-col{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px}
+.af-side-preis .n{display:block;font-size:.76rem;color:var(--ink);opacity:.7;margin-top:4px}
+.af-tel{background:transparent;border:1px dashed rgba(194,149,90,.6);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:2px}
+.af-tel-k{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6534;font-weight:600}
+.af-tel a{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.35rem;color:var(--bordeaux);text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums}
+.af-tel a:hover{text-decoration:underline}
+.af-tel-x{font-size:.8rem;opacity:.7}
+.af-help-m{display:none}
+.af-card-t,.af-card-x{hyphens:auto;overflow-wrap:break-word}
+.af-more{display:block;width:100%;margin-top:22px;padding:14px 16px;text-align:left;background:#fff;border:1.5px dashed rgba(194,149,90,.7);border-radius:12px;
+  font:inherit;font-weight:500;color:var(--bordeaux);cursor:pointer}
+.af-more em{font-style:normal;font-weight:400;font-size:.82rem;color:var(--ink);opacity:.65}
+.af-more:hover{border-style:solid}
+.medal-ic{display:flex;align-items:center;justify-content:center;color:#fff}
+.medal-ic svg{width:34px;height:34px}
+.danke-btns{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.danke-btns .btn{margin:0}
+@media (max-width:900px){
+  .af-side-col{display:none}
+  .af-help-m{display:block;margin:22px 0 0;font-size:.88rem;opacity:.85}
+  .af-help-m a{white-space:nowrap;font-weight:500}
+  .af-nav-preis.af-hide-m{visibility:hidden}
+}
+@media (max-width:560px){
+  .af-pill-ic{gap:8px;padding:12px 10px}
+  .af-pill-ic .af-ic{width:26px;height:26px}
+  .af-card-prod .af-card-t{font-size:1rem}
+}
+.af-checks[hidden]{display:none}
+.af-card-saison{border-color:rgba(194,149,90,.35)}
+.af-card-saison.sel{border-color:var(--bordeaux)}
+.medal-ic svg{width:42px;height:42px;stroke-width:2.6}
+.af-card-k{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6534;font-weight:600}
+a[href^="tel:"]{white-space:nowrap}
+@media (max-width:900px){.af-help-m{text-align:left}}
+@media (max-width:560px){.af-card-prod .af-card-body{padding:10px 10px 12px}.af-card-prod .af-card-t{font-size:.95rem;hyphens:manual}}
