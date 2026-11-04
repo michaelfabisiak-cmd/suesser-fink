@@ -79,21 +79,29 @@
       "makesOffer": [
         {
           "@type": "Offer",
-          "name": "Torte, 6 bis 25 Portionen",
+          "name": "Torte, 6 bis 35 Portionen, größer auf Anfrage",
           "itemOffered": { "@type": "Product", "name": "Torte mit weniger Zucker", "category": "Torte" },
           "priceCurrency": "EUR", "price": "28.00",
-          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "28.00", "maxPrice": "109.00", "priceCurrency": "EUR" },
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "28.00", "maxPrice": "150.00", "priceCurrency": "EUR" },
           "availability": "https://schema.org/PreOrder",
           "url": "{{ site.url }}/sortiment/"
         },
         {
           "@type": "Offer",
-          "name": "Moussetörtchen, 6 bis 14 Portionen",
+          "name": "Moussetörtchen, 6 bis 20 Portionen",
           "itemOffered": { "@type": "Product", "name": "Moussetörtchen", "category": "Torte" },
           "priceCurrency": "EUR", "price": "27.00",
-          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "27.00", "maxPrice": "58.00", "priceCurrency": "EUR" },
+          "priceSpecification": { "@type": "PriceSpecification", "minPrice": "27.00", "maxPrice": "82.00", "priceCurrency": "EUR" },
           "availability": "https://schema.org/PreOrder",
           "url": "{{ site.url }}/sortiment/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Weihnachtsbäckerei, zehn Sorten Kekse",
+          "itemOffered": { "@type": "Product", "name": "Weihnachtskekse im Goldkarton oder in der Keksdose", "category": "Kekse" },
+          "priceCurrency": "EUR", "price": "18.50",
+          "availability": "https://schema.org/PreOrder",
+          "url": "{{ site.url }}/sortiment/#weihnachten"
         },
         {
           "@type": "Offer",
@@ -117,17 +125,18 @@
       "name": "Anjuta Fink",
       "givenName": "Anjuta",
       "familyName": "Fink",
-      "jobTitle": "Konditorin",
-      "description": "Gelernte Konditorin, führt seit November 2024 die Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+      "jobTitle": "Konditormeisterin",
+      "hasCredential": [{ "@type": "EducationalOccupationalCredential", "credentialCategory": "Meisterprüfung", "name": "Konditormeisterin (2020)" }],
+      "description": "Konditormeisterin und Österreichische Staatsmeisterin der Konditoren 2018, führt seit November 2024 den Meisterbetrieb Süßer Fink in Wien-Oberlaa.",
       "image": "{{ site.url }}/assets/img/anjuta-fink.png",
       "url": "{{ site.url }}/ueber-mich/",
       "worksFor": { "@id": "{{ site.url }}/#konditorei" },
-      "knowsAbout": ["Konditorei","Torten mit weniger Zucker","Hochzeitstorten","Motivtorten","Mehlspeisen"],
+      "knowsAbout": ["Konditorei","Torten mit weniger Zucker","Hochzeitstorten","Motivtorten","Weihnachtsbäckerei","Essbarer Fotodruck","Mehlspeisen"],
       "award": [
-        "Staatsmeisterschaft Konditorei (Austrian Skills)",
-        "Teilnahme WorldSkills für Österreich",
-        "Zuckerbäcker Award",
-        "Bundeslehrlingswettbewerb"
+        "Österreichische Staatsmeisterin der Konditoren 2018 (Austrian Skills)",
+        "Medallion for Excellence, WorldSkills 2019",
+        "2. Platz Zuckerbäcker Award Junior Cake Master 2018",
+        "3. Platz Bundeslehrlingswettbewerb 2018"
       ]
     },
     {
@@ -171,10 +180,12 @@
       <span class="brand-claim">{{ site.claim }}</span>
     </a>
     <ul id="hauptmenue">
-      <li><a href="/sortiment/"{% if page.url == '/sortiment/' %} class="active"{% endif %}>Sortiment</a></li>
+      <li><a href="/sortiment/"{% if page.url == '/sortiment/' %} class="active"{% endif %}>Sortiment{% if sortiment.weihnachten.an %}<span class="nav-stern" aria-hidden="true">✦</span>{% endif %}</a></li>
+      <li><a href="/galerie/"{% if page.url == '/galerie/' %} class="active"{% endif %}>Galerie</a></li>
       <li><a href="/aktuelles/"{% if "/aktuelles/" in page.url %} class="active"{% endif %}>Aktuelles</a></li>
       <li><a href="/ueber-mich/"{% if page.url == '/ueber-mich/' %} class="active"{% endif %}>Über mich</a></li>
-      <li><a href="/anfrage/" class="nav-cta">Torte anfragen</a></li>
+      <li><a href="/kontakt/"{% if "/kontakt/" in page.url %} class="active"{% endif %}>Kontakt</a></li>
+      <li><a href="/anfrage/" class="nav-cta" id="navKorb"><span class="nav-cta-t">Anfrage</span><span class="korb-zahl" hidden aria-label="Dinge in deiner Anfrage"></span></a></li>
     </ul>
     <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"
       onclick="var u=document.getElementById('hauptmenue');var o=u.classList.toggle('open');this.setAttribute('aria-expanded',o);this.classList.toggle('x',o)">
@@ -192,7 +203,7 @@
     <div class="fgrid">
       <div class="f-marke">
         <img src="/assets/img/logo-suesser-fink.png" alt="Süßer Fink" width="120" height="82" loading="lazy">
-        <p>{{ site.claim }}<br>Auftragskonditorei {{ site.inhaberin }} in Wien-Oberlaa.</p>
+        <p>{{ site.claim }}<br>Meisterbetrieb von Konditormeisterin {{ site.inhaberin }} in Wien-Oberlaa.</p>
       </div>
       <div>
         <h4>Kontakt</h4>
@@ -202,11 +213,11 @@
       <div>
         <h4>Abholung</h4>
         <p>9 bis 11 Uhr und 15 bis 18 Uhr<br>nach Vorbestellung</p>
-        <p><a href="/anfrage/">Torte anfragen &rarr;</a></p>
+        <p><a href="/anfrage/">Anfrage starten &rarr;</a><br><a href="/kontakt/">Nachricht schreiben &rarr;</a></p>
       </div>
       <div>
         <h4>Seiten</h4>
-        <ul><li><a href="/sortiment/">Sortiment und Preise</a></li><li><a href="/aktuelles/">Aktuelles</a></li><li><a href="/ueber-mich/">Über mich</a></li><li><a href="/anfrage/">Anfrage</a></li></ul>
+        <ul><li><a href="/sortiment/">Sortiment und Preise</a></li><li><a href="/galerie/">Galerie</a></li><li><a href="/aktuelles/">Aktuelles</a></li><li><a href="/ueber-mich/">Über mich</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/anfrage/">Anfrage</a></li></ul>
       </div>
     </div>
     <div class="small">
@@ -214,6 +225,7 @@
     </div>
   </div>
 </footer>
+<script src="/assets/js/korb.js?v={{ jsVersion }}" defer></script>
 
 
 </body>

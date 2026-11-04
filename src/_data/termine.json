@@ -1,33 +1,39 @@
 {
-  "titel": "Wo Sie mich treffen",
+  "titel": "Wo du mich triffst",
   "schlusssatz": "Ich freue mich auf diese süßen Sonntagnachmittage.",
   "orte": [
     {
       "name": "Kaffee-Finkerl",
-      "beschreibung": "Pop-up-Konditorei beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
+      "beschreibung": "Mit meiner Kuchenvitrine beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
       "termine": [
         {
-          "datum": "2026-09-20",
-          "anzeige": "So, 20. September"
+          "datum": "2026-11-01",
+          "anzeige": "So, 1. November"
         },
         {
-          "datum": "2026-10-04",
-          "anzeige": "So, 4. Oktober"
+          "datum": "2026-11-15",
+          "anzeige": "So, 15. November"
+        }
+      ]
+    },
+    {
+      "name": "Adventmarkt beim Oberlaaer Dorf-Wirt",
+      "beschreibung": "Sa 11 bis 20 Uhr · So 10 bis 19 Uhr",
+      "termine": [
+        {
+          "datum": "2026-11-21",
+          "anzeige": "Sa, 21. November"
         },
         {
-          "datum": "2026-10-18",
-          "anzeige": "So, 18. Oktober"
+          "datum": "2026-11-22",
+          "anzeige": "So, 22. November"
         }
       ]
     },
     {
       "name": "Dorfmarkt Oberlaa",
-      "beschreibung": "Mit Köstlichkeiten vor Ort · jeweils 9 bis 13 Uhr",
+      "beschreibung": "Mit Köstlichkeiten vor Ort · 9 bis 14 Uhr",
       "termine": [
-        {
-          "datum": "2026-09-26",
-          "anzeige": "Sa, 26. September"
-        },
         {
           "datum": "2026-12-05",
           "anzeige": "Sa, 5. Dezember"

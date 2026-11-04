@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-seiteName: "Torte anfragen"
+seiteName: "Anfrage"
 permalink: /anfrage/
 eleventyComputed:
   seoTitel: "{{ anfrage.seoTitel }}"
@@ -16,8 +16,8 @@ eleventyComputed:
 
 <noscript>
   <div class="wrap-narrow"><div class="af-noscript">
-    <p>Die Anfrage braucht JavaScript. Kein Problem: rufen Sie mich einfach an unter
-    <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a> oder schreiben Sie an
+    <p>Die Anfrage braucht JavaScript. Kein Problem: ruf mich einfach an unter
+    <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a> oder schreib an
     <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
   </div></div>
 </noscript>
@@ -59,10 +59,10 @@ eleventyComputed:
         </div>
       </div>
       <aside class="af-side-col">
-        <div class="af-side" id="afSide" aria-label="Ihre Anfrage"></div>
+        <div class="af-side" id="afSide" aria-label="Deine Anfrage"></div>
         <div class="af-tel"><span class="af-tel-k">Lieber persönlich?</span>
           <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a>
-          <span class="af-tel-x">Ich nehme mir gerne Zeit für Sie.</span></div>
+          <span class="af-tel-x">Ich nehme mir gerne Zeit für dich.</span></div>
       </aside>
     </div>
   </form>
@@ -76,6 +76,7 @@ window.AF_DATA = {
   site: {telefon: {{ site.telefon | dump | safe }}, telefonLink: {{ site.telefonLink | dump | safe }}, strasse: {{ site.strasse | dump | safe }}}
 };
 </script>
-<script src="/assets/js/anfrage.js?v=2"></script>
+<script src="/assets/js/korb.js?v={{ jsVersion }}"></script>
+<script src="/assets/js/anfrage.js?v={{ jsVersion }}"></script>
 
 {% set faktenText = anfrage.antwortBlock %}{% include "fakten.njk" %}

@@ -8,10 +8,15 @@
 /produkte             /sortiment/      301
 /produkte/*           /sortiment/      301
 /sortiment            /sortiment/      301
-/kontakt              /anfrage/        301
 /bestellung           /anfrage/        301
 /bestellen            /anfrage/        301
 /torten               /sortiment/      301
 /termine              /#termine        301
 /datenschutz          /datenschutz/    301
 /impressum            /impressum/      301
+# Echte Adressen der alten WordPress-Seite (Stand November 2026)
+/mein-sortiment       /sortiment/      301
+/mein-sortiment/*     /sortiment/      301
+/meine-philosophie    /ueber-mich/     301
+/meine-philosophie/*  /ueber-mich/     301
+/wp-content/*         /                301

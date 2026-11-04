@@ -1,9 +1,9 @@
 {
-  "seoTitel": "Torte anfragen in 4 Schritten · Süßer Fink Wien-Oberlaa",
-  "seoBeschreibung": "Torte online anfragen: Anlass, Sorte und Größe, Wunschtermin mit Abholzeit, Kontaktdaten. Antwort spätestens am nächsten Werktag von Anjuta Fink aus Wien-Oberlaa.",
-  "heroKicker": "Torte anfragen",
-  "heroTitel": "Torte anfragen",
-  "heroText": "In wenigen Schritten, ganz ohne Risiko: das ist noch keine verbindliche Bestellung. Ich melde mich persönlich mit Preis und Bestätigung.",
+  "seoTitel": "Anfrage für Torte, Kekse und mehr · Süßer Fink Wien-Oberlaa",
+  "seoBeschreibung": "Torte, Wunschtorte, Weihnachtsbäckerei oder Gugelhupf online anfragen, alles in einer Anfrage. Antwort spätestens am nächsten Werktag von Anjuta Fink aus Wien-Oberlaa.",
+  "heroKicker": "Anfrage",
+  "heroTitel": "Deine Anfrage",
+  "heroText": "Leg alles hinein, was du möchtest: eine oder mehrere Torten, Kekse, Gugelhupf. Das ist noch keine verbindliche Bestellung. Ich melde mich persönlich mit Preis und Bestätigung.",
   "anlaesse": [
     "Geburtstag",
     "Taufe",
@@ -42,7 +42,7 @@
     "Schokolade",
     "Frucht",
     "Topfen und Obers",
-    "Überraschen Sie mich"
+    "Überrasch mich"
   ],
   "extras": [
     "Botschaft auf der Torte, handgeschrieben in Schokolade (ab € 7,50)",
@@ -50,26 +50,26 @@
     "Modellierte Figur (ab € 20,-)",
     "Modellierte oder echte Blumen (ab € 5,-)",
     "Caketopper (ab € 10,-)",
-    "Essbarer Lebensmitteldruck, Foto oder Motiv (€ 20,-)",
+    "Essbarer Lebensmitteldruck, Foto oder Motiv (€ 12,-)",
     "Laktosefrei oder ohne glutenhaltige Zutaten (€ 0,50 pro Portion, mindestens € 5)",
     "Lieferung statt Abholung (ab € 10 je nach Zone)"
   ],
   "vorlaufKlassiker": 4,
   "vorlaufWunschtorte": 14,
-  "terminHinweis": "Für Klassiker aus dem Sortiment brauche ich 4 Tage Vorlauf, für Wunschtorten am besten 2 Wochen. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen. Ob Ihr Termin wirklich frei ist, bestätige ich Ihnen persönlich.",
-  "abschlussHinweis": "Sobald ich Ihre Anfrage gelesen habe, melde ich mich mit allen Details und Ihrem Preis. Spätestens am nächsten Werktag.",
-  "dankeTitel": "Ihre Anfrage ist bei mir.",
-  "dankeText": "Ich schaue mir Ihre Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und Ihrem Preis.",
-  "antwortBlock": "So bestellen Sie bei Süßer Fink: Anfrage online über dieses Formular, telefonisch unter 0677 620 84 787 oder per Mail an office@suesser-fink.at. Anjuta Fink antwortet spätestens am nächsten Werktag mit Preis und Terminbestätigung. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",
-  "abholzeitLabel": "Wann möchten Sie abholen?",
+  "terminHinweis": "Für Klassiker aus dem Sortiment brauche ich 4 Tage Vorlauf, für Wunschtorten am besten 2 Wochen. Es wird knapper? Frag gerne trotzdem, oft kann ich deinen Wunsch noch erfüllen. Ob dein Termin wirklich frei ist, bestätige ich dir persönlich.",
+  "abschlussHinweis": "Sobald ich deine Anfrage gelesen habe, melde ich mich mit allen Details und deinem Preis. Spätestens am nächsten Werktag.",
+  "dankeTitel": "Deine Anfrage ist bei mir.",
+  "dankeText": "Ich schaue mir deine Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und deinem Preis.",
+  "antwortBlock": "So bestellst du bei Süßer Fink: Anfrage online über dieses Formular, telefonisch unter 0677 620 84 787 oder per Mail an office@suesser-fink.at. In eine Anfrage passen mehrere Dinge, zum Beispiel Torte und Kekse. Anjuta Fink antwortet spätestens am nächsten Werktag mit Preis und Terminbestätigung. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",
+  "abholzeitLabel": "Wann möchtest du abholen?",
   "abholzeiten": [
     "9 bis 11 Uhr",
     "15 bis 18 Uhr"
   ],
-  "abholzeitHinweis": "Das sind meine üblichen Zeiten. Passt Ihnen beides nicht, schreiben Sie es gerne unten dazu, dann finden wir etwas.",
+  "abholzeitHinweis": "Das sind meine üblichen Zeiten. Passt dir beides nicht, schreib es gerne dazu, dann finden wir etwas.",
   "lieferzeitHinweis": "Bei Lieferung stimmen wir die Uhrzeit persönlich ab.",
   "preisAnkerTitel": "Was eine Wunschtorte kostet",
-  "preisAnker": "ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen.",
+  "preisAnker": "ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen.",
   "gaeste": [
     10,
     15,
@@ -77,7 +77,9 @@
     25,
     30,
     40,
-    50
+    50,
+    75,
+    100
   ],
   "wunschStile": [
     {
@@ -104,7 +106,7 @@
     {
       "id": "mehrstoeckig",
       "titel": "Mehrstöckig",
-      "text": "Die große Torte für Hochzeiten, ab 20 Personen.",
+      "text": "Die große Torte für Hochzeiten und Feste, ab 20 bis über 100 Gäste.",
       "abPreis": 120,
       "proPortion": 6,
       "abPersonen": 20
@@ -115,7 +117,7 @@
       "titel": "Schriftzug oder Botschaft",
       "preis": 7.5,
       "ab": false,
-      "hinweis": "Text geben Sie unten ein"
+      "hinweis": "Text gibst du unten ein"
     },
     {
       "titel": "Zahl oder Name ausgestochen",
@@ -138,9 +140,10 @@
       "ab": true
     },
     {
-      "titel": "Foto auf der Torte (essbar)",
-      "preis": 20,
-      "ab": false
+      "titel": "Essbarer Fotodruck (Foto oder Motiv)",
+      "preis": 12,
+      "ab": false,
+      "hinweis": "Vorlage kannst du am Ende anhängen"
     },
     {
       "titel": "Schoko-Erdbeeren dazu",
@@ -158,7 +161,7 @@
   "kekse": [
     {
       "gruppe": "Kekse im Goldkarton",
-      "hinweis": "Mischung nach Wunsch oder einzelne Sorten",
+      "hinweis": "Bunte Mischung aus allen zehn Sorten",
       "artikel": [
         {
           "name": "Goldkarton 300 g",
@@ -172,7 +175,8 @@
           "name": "Goldkarton 1000 g",
           "preis": 54
         }
-      ]
+      ],
+      "foto": "/assets/img/weihnachten/goldkarton-offen.jpg"
     },
     {
       "gruppe": "In der Keksdose, zum Verschenken",
@@ -190,7 +194,8 @@
           "name": "Keksdose 900 g",
           "preis": 58
         }
-      ]
+      ],
+      "foto": "/assets/img/weihnachten/keksdosen-drei.jpg"
     },
     {
       "gruppe": "Dazu aus der Backstube",
@@ -214,22 +219,15 @@
         {
           "name": "Aranzini-Honiglebkuchen 150 g",
           "preis": 9.5
-        },
-        {
-          "name": "Linzertorte klein",
-          "preis": 8.5
-        },
-        {
-          "name": "Linzertorte groß",
-          "preis": 14.5
         }
-      ]
+      ],
+      "foto": "/assets/img/weihnachten/stollen.jpg"
     }
   ],
   "klein": [
     {
       "gruppe": "Gugelhupf",
-      "hinweis": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Die Sorte schreiben Sie gerne unten dazu.",
+      "hinweis": "Marmor, Schokolade, Kaiser oder Apfel-Zimt. Welche Sorte, wählst du gleich darunter.",
       "artikel": [
         {
           "name": "Gugelhupf 450 g",
@@ -243,7 +241,15 @@
           "name": "Mini-Gugelhupf-Quartett",
           "preis": 9
         }
-      ]
+      ],
+      "sortenwahl": [
+        "Marmor",
+        "Schokolade",
+        "Kaiser",
+        "Apfel-Zimt",
+        "gemischt"
+      ],
+      "foto": "/assets/img/torten/gugelhupf-quartett.jpg"
     },
     {
       "gruppe": "Linzertorte",
@@ -256,27 +262,34 @@
           "name": "Linzertorte groß (6 Portionen)",
           "preis": 14.5
         }
-      ]
+      ],
+      "foto": "/assets/img/klein/linzertorte.jpg"
     },
     {
-      "gruppe": "Bruchschokolade, 150 g",
+      "gruppe": "Bruchschokolade",
       "artikel": [
         {
-          "name": "Bruchschokolade Krokant",
-          "preis": 12.5
+          "name": "Krokantschokolade",
+          "preis": 12.5,
+          "foto": "/assets/img/schoko/krokant.jpg"
         },
         {
-          "name": "Bruchschokolade Ruby-Himbeere",
-          "preis": 10.5
+          "name": "Orangenschokolade mit Aranzini",
+          "preis": 10.5,
+          "foto": "/assets/img/schoko/orange.jpg"
         },
         {
-          "name": "Bruchschokolade Orange",
-          "preis": 10.5
+          "name": "Rubyschokolade mit Himbeere",
+          "preis": 10.5,
+          "foto": "/assets/img/schoko/ruby.jpg"
         }
-      ]
+      ],
+      "hinweis": "150 g, von Hand gebrochen und verpackt"
     },
     {
       "gruppe": "Teebäckerei",
+      "hinweis": "Gemischte Teebäckerei, auch außerhalb der Weihnachtszeit",
+      "nurOhneWeihnachten": true,
       "artikel": [
         {
           "name": "Teebäckerei 300 g",
@@ -293,5 +306,12 @@
       ]
     }
   ],
-  "vorlaufKekse": 4
+  "vorlaufKekse": 4,
+  "keksSchritt": 100,
+  "keksHinweisSorten": "Bei deiner eigenen Auswahl nenne ich dir den genauen Preis in meiner Antwort. Als Richtwert: 300 g kosten € 18,50, 500 g € 29,50, 1000 g € 54,-.",
+  "verpackungen": [
+    "Goldkarton",
+    "Keksdose",
+    "egal, bitte beraten"
+  ]
 }

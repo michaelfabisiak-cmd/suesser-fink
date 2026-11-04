@@ -1,0 +1,256 @@
+{
+  "seoTitel": "Galerie: Torten für Geburtstag, Taufe und Hochzeit · Süßer Fink Wien-Oberlaa",
+  "seoBeschreibung": "Wunschtorten von Konditormeisterin Anjuta Fink: Geburtstagstorten, Tauftorten, Kommuniontorten, Verlobungs- und Anschnitttorten. Lass dich inspirieren und frag deine Torte an.",
+  "heroKicker": "Galerie",
+  "heroTitel": "Torten, die schon gefeiert wurden",
+  "heroText": "Jede dieser Torten ist für einen ganz bestimmten Anlass entstanden. Lass dich inspirieren, und wenn dir eine gefällt, backe ich dir deine eigene Version.",
+  "kategorien": [
+    {
+      "id": "geburtstag",
+      "titel": "Geburtstag",
+      "anlass": "Geburtstag"
+    },
+    {
+      "id": "taufe",
+      "titel": "Taufe, Erstkommunion & Firmung",
+      "anlass": "Erstkommunion oder Firmung"
+    },
+    {
+      "id": "feste",
+      "titel": "Baby-Shower, Verlobung & Junggesellinnenabschied",
+      "kurz": "Verlobung & Feste",
+      "anlass": "Einfach so"
+    },
+    {
+      "id": "anschnitt",
+      "titel": "Anschnitttorten",
+      "anlass": ""
+    }
+  ],
+  "ctaTitel": "Deine Idee fehlt noch?",
+  "ctaText": "Erzähl mir von deinem Anlass. Gemeinsam planen wir deine Wunschtorte, von der Füllung bis zum Fotodruck.",
+  "bilder": [
+    {
+      "datei": "/assets/img/galerie/01-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Geburtstagstorte zum 90er mit Noten und Gartenmotiv",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/02-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Buchtorte zum 40er Geburtstag",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/03-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Rosa Geburtstagstorte Happy Birthday mit Blüten",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/04-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Rosa Geburtstagstorte mit Pinguin",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/05-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Geburtstagstorte mit Rosen aus Fondant",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/06-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Grüne Geburtstagstorte mit Katzen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/07-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Trommeltorte zum 60er mit Hasenfigur",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/08-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Hawaii-Torte zum 80er mit essbarem Fotodruck",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/09-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Weiße Torte Hello my 40 mit Blüten",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/10-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Drip-Cake zum 80er mit Blumen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/11-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Torte zum 90er mit rosa Blumen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/12-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Darts-Torte zum Geburtstag",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/13-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Volleyball-Torte zum Geburtstag",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/14-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Geburtstagstorte mit modellierter Hundefigur",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/15-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Drip-Cake zum Kindergeburtstag mit Wimpelkette",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/16-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Prinzessinnentorte mit Puppe",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/17-geburtstag.jpg",
+      "kat": "geburtstag",
+      "alt": "Geburtstagstorte mit Farbmotiv",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/18-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Tauftorte mit Regenbogen",
+      "anlass": "Taufe"
+    },
+    {
+      "datei": "/assets/img/galerie/19-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Buchtorte zur Taufe",
+      "anlass": "Taufe"
+    },
+    {
+      "datei": "/assets/img/galerie/20-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Tauftorte mit Babyschuhen aus Fondant",
+      "anlass": "Taufe"
+    },
+    {
+      "datei": "/assets/img/galerie/21-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Tauftorte mit Kirschblütenbaum",
+      "anlass": "Taufe"
+    },
+    {
+      "datei": "/assets/img/galerie/22-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Erstkommunionstorte mit Regenbogen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/23-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Erstkommunionstorte mit Kreuz",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/24-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Kleine Tauftorte mit Kreuz und Blüten",
+      "anlass": "Taufe"
+    },
+    {
+      "datei": "/assets/img/galerie/25-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Erstkommunionstorte mit Pferdemotiv",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/26-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Buchtorte zur Erstkommunion mit Taube",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/27-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Kommuniontorte mit Weinreben",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/28-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Firmungstorte mit Taube",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/29-taufe.jpg",
+      "kat": "taufe",
+      "alt": "Sachertorte zur Erstkommunion mit Schoko-Erdbeeren",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/30-feste.jpg",
+      "kat": "feste",
+      "alt": "Rosa Torte zur Baby-Shower mit Herzen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/31-feste.jpg",
+      "kat": "feste",
+      "alt": "Verlobungstorte mit Herzen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/32-feste.jpg",
+      "kat": "feste",
+      "alt": "Torte zum Junggesellinnenabschied mit Blumen",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/33-anschnitt.jpg",
+      "kat": "anschnitt",
+      "alt": "Schokoladentorte mit frischen Früchten",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/34-anschnitt.jpg",
+      "kat": "anschnitt",
+      "alt": "Anschnitttorte mit Nüssen und Schriftzug",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/35-anschnitt.jpg",
+      "kat": "anschnitt",
+      "alt": "Mango-Moussetorte",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/36-anschnitt.jpg",
+      "kat": "anschnitt",
+      "alt": "Schokoladen-Moussetorte mit Himbeeren",
+      "anlass": ""
+    },
+    {
+      "datei": "/assets/img/galerie/37-anschnitt.jpg",
+      "kat": "anschnitt",
+      "alt": "Fruchttorte mit Himbeeren",
+      "anlass": ""
+    }
+  ]
+}

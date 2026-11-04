@@ -38,6 +38,17 @@ module.exports = function (eleventyConfig) {
       .trim()
   );
 
+  // "€ 10,50" -> 10.5 (für die Plus-Knöpfe im Sortiment)
+  eleventyConfig.addFilter("euro", (s) => {
+    const m = String(s || "").replace(/\./g, "").match(/(\d+)(?:,(\d+))?/);
+    return m ? parseFloat(m[1] + "." + (m[2] && m[2] !== "-" ? m[2] : "0")) : 0;
+  });
+  // Versionsstempel für Skripte
+  eleventyConfig.addGlobalData("jsVersion", () =>
+    crypto.createHash("md5").update(fs.readFileSync("src/assets/js/korb.js")).update(fs.readFileSync("src/assets/js/anfrage.js")).digest("hex").slice(0, 8)
+  );
+
+  eleventyConfig.addFilter("zaehle", (arr, key, val) => (Array.isArray(arr) ? arr.filter((x) => x[key] === val).length : 0));
   eleventyConfig.addFilter("jahr", () => new Date().getFullYear());
 
   // Aktuelles: Beiträge aus src/aktuelles/*.md, neueste zuerst

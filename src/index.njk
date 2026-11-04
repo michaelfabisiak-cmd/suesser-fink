@@ -15,7 +15,7 @@ eleventyComputed:
       <div class="seal-line">{{ startseite.heroSiegel }}</div>
       <p>{{ startseite.heroText }}</p>
       <div class="hero-btns">
-        <a href="/anfrage/" class="btn btn-primary">Jetzt Torte anfragen</a>
+        <a href="/anfrage/" class="btn btn-primary">Jetzt anfragen</a>
         <a href="/sortiment/" class="btn btn-ghost">Sortiment ansehen</a>
       </div>
     </div>
@@ -24,6 +24,27 @@ eleventyComputed:
     </div>
   </div>
 </header>
+
+{# 2 · Saison-Highlight, steht in der Weihnachtszeit ganz oben #}
+{% if startseite.neuAn and sortiment.weihnachten.an %}
+<section class="highlight hl-weihnachten" id="weihnachten">
+  <div class="wrap">
+    <div class="hl-in">
+      <div class="hl-bild"><span class="hl-stern" aria-hidden="true">✦</span><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="720" height="720"></div>
+      <div class="hl-text">
+        <span class="kicker">{{ startseite.neuKicker }}</span>
+        <h2>{{ startseite.neuTitel }}</h2>
+        <p>{{ startseite.neuText }}</p>
+        <div class="hl-preis">{{ startseite.neuPreis }} <small>{{ startseite.neuPreisZusatz }}</small></div>
+        <div class="hl-btns">
+          <a href="{{ startseite.neuLink or '/sortiment/' }}" class="btn btn-primary">{{ startseite.neuButton or 'Mehr erfahren' }}</a>
+          <a href="/anfrage/?weg=kekse" class="btn btn-ghost">Gleich vorbestellen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
 {# 2 · Vorteile als ruhiges Band #}
 <section class="vorteile" aria-label="Das zeichnet Süßer Fink aus">
@@ -36,7 +57,7 @@ eleventyComputed:
   </div>
 </section>
 
-{# 3 · Was darf ich für Sie backen? #}
+{# 3 · Was darf ich für dich backen? #}
 <section class="start-sek" id="sortiment">
   <div class="wrap">
     <div class="kopf">
@@ -61,27 +82,6 @@ eleventyComputed:
   </div>
 </section>
 
-{# 4 · Saison-Highlight #}
-{% if startseite.neuAn %}
-<section class="highlight">
-  <div class="wrap">
-    <div class="hl-in">
-      <div class="hl-bild"><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="720" height="720"></div>
-      <div class="hl-text">
-        <span class="kicker">{{ startseite.neuKicker }}</span>
-        <h2>{{ startseite.neuTitel }}</h2>
-        <p>{{ startseite.neuText }}</p>
-        <div class="hl-preis">{{ startseite.neuPreis }} <small>{{ startseite.neuPreisZusatz }}</small></div>
-        <div class="hl-btns">
-          <a href="/anfrage/?weg=kekse" class="btn btn-primary">Jetzt vorbestellen</a>
-          <a href="{{ startseite.neuLink or '/sortiment/' }}" class="btn btn-ghost">{{ startseite.neuButton or 'Mehr erfahren' }}</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
-
 {# 5 · Über Anjuta #}
 <section class="start-sek ueber-teaser">
   <div class="wrap">
@@ -95,6 +95,25 @@ eleventyComputed:
         <span class="script ut-sign">Anjuta Fink</span>
         <a href="/ueber-mich/" class="ut-link">Mehr über mich &rarr;</a>
       </div>
+    </div>
+  </div>
+</section>
+
+{# 6a · Galerie-Ausschnitt #}
+<section class="start-sek gal-teaser">
+  <div class="wrap">
+    <div class="kopf kopf-zeile">
+      <div>
+        <span class="kicker">Galerie</span>
+        <h2>{{ startseite.galerieTitel }}</h2>
+        <p>{{ startseite.galerieText }}</p>
+      </div>
+      <a href="/galerie/" class="kopf-link">Ganze Galerie &rarr;</a>
+    </div>
+    <div class="gal-teaser-grid">
+      {% for b in galerie.bilder %}{% for g in startseite.galerieAuswahl %}{% if g in b.datei %}
+      <a href="/galerie/" class="gal-item gal-item-link"><img src="{{ b.datei }}" alt="{{ b.alt }}" width="640" height="640" loading="lazy"><span class="gal-cap">{{ b.alt }}</span></a>
+      {% endif %}{% endfor %}{% endfor %}
     </div>
   </div>
 </section>
@@ -146,7 +165,7 @@ eleventyComputed:
   <div class="wrap">
     <div class="kopf">
       <span class="kicker">In drei Schritten</span>
-      <h2>So einfach bestellen Sie</h2>
+      <h2>So einfach bestellst du</h2>
     </div>
     <ol class="steps">
       {% for s in startseite.bestellSchritte %}
@@ -154,7 +173,7 @@ eleventyComputed:
       {% endfor %}
     </ol>
     <div class="center">
-      <a href="/anfrage/" class="btn btn-primary">Jetzt Torte anfragen</a>
+      <a href="/anfrage/" class="btn btn-primary">Jetzt anfragen</a>
       <p class="bestell-hinweis">{{ startseite.bestellHinweis }}</p>
     </div>
   </div>

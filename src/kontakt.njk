@@ -1,0 +1,78 @@
+---
+layout: base.njk
+seiteName: "Kontakt"
+permalink: /kontakt/
+eleventyComputed:
+  seoTitel: "{{ kontakt.seoTitel }}"
+  seoBeschreibung: "{{ kontakt.seoBeschreibung }}"
+---
+
+<header class="hero hero--plain">
+  <div class="wrap-narrow">
+    <span class="script">{{ kontakt.heroKicker }}</span>
+    <h1>{{ kontakt.heroTitel }}</h1>
+    <p>{{ kontakt.heroText }}</p>
+  </div>
+</header>
+
+<section class="kontakt-sek">
+  <div class="wrap">
+    <div class="kontakt-grid">
+      <form class="box kontakt-form" name="kontakt" method="POST" action="/kontakt/danke/" data-netlify="true" netlify-honeypot="bot-field" id="kontaktForm">
+        <input type="hidden" name="form-name" value="kontakt">
+        <input type="hidden" name="subject" id="kSubject" value="Neue Nachricht über suesser-fink.at">
+        <p class="hp"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="kName">Dein Name</label>
+        <input id="kName" name="Name" required autocomplete="name" placeholder="Vor- und Nachname">
+        <div class="kontakt-2">
+          <div><label for="kMail">E-Mail</label><input id="kMail" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="name@beispiel.at"></div>
+          <div><label for="kTel">Telefon <em>(freiwillig)</em></label><input id="kTel" type="tel" name="Telefon" autocomplete="tel" inputmode="tel" placeholder="0660 123 45 67"></div>
+        </div>
+        <label for="kBetreff">Worum geht es?</label>
+        <select id="kBetreff" name="Betreff">{% for b in kontakt.betreffe %}<option>{{ b }}</option>{% endfor %}</select>
+        <label for="kMsg">Deine Nachricht</label>
+        <textarea id="kMsg" name="Nachricht" rows="6" required placeholder="Schreib mir einfach, was du auf dem Herzen hast."></textarea>
+        <label class="af-check kontakt-dsgvo"><input type="checkbox" name="Datenschutz" value="ja" required><span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>.</span></label>
+        <button type="submit" class="btn btn-primary kontakt-btn">Nachricht senden</button>
+        <p class="kontakt-fehler" id="kFehler" role="alert" hidden></p>
+      </form>
+
+      <aside class="kontakt-info">
+        <div class="ki-block">
+          <span class="kicker">Direkt</span>
+          <p><a href="tel:{{ site.telefonLink }}" class="ki-gross">{{ site.telefon }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </div>
+        <div class="ki-block">
+          <span class="kicker">Backstube</span>
+          <p>{{ site.strasse }}<br>{{ site.plz }} {{ site.ort }}-{{ site.ortsteil }}<br><a href="{{ site.googleMaps }}" rel="noopener" target="_blank">Auf der Karte ansehen &rarr;</a></p>
+        </div>
+        <div class="ki-block">
+          <span class="kicker">Abholung</span>
+          <p>9 bis 11 Uhr und 15 bis 18 Uhr<br>nach Vorbestellung</p>
+        </div>
+        <div class="ki-block">
+          <span class="kicker">Instagram</span>
+          <p><a href="{{ kontakt.instagram }}" rel="noopener" target="_blank">@suesser_fink</a></p>
+        </div>
+        <div class="ki-anfrage">
+          <p>{{ kontakt.anfrageHinweis }}</p>
+          <a href="/anfrage/" class="btn btn-ghost">Zur Anfrage</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), b = q.get('betreff'), sel = document.getElementById('kBetreff');
+  if (b) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].text.indexOf(b) > -1) sel.selectedIndex = i; }
+  var f = document.getElementById('kontaktForm'), err = document.getElementById('kFehler');
+  f.addEventListener('submit', function(e){
+    var n = f.Name.value.trim(), m = f.email.value.trim(), t = f.Nachricht.value.trim();
+    var fehler = !n ? 'Bitte gib deinen Namen an.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? 'Bitte prüf deine E-Mail-Adresse.' : !t ? 'Bitte schreib mir deine Nachricht.' : !f.Datenschutz.checked ? 'Bitte bestätige noch den Haken zum Datenschutz.' : '';
+    if (fehler) { e.preventDefault(); err.textContent = fehler; err.hidden = false; return; }
+    document.getElementById('kSubject').value = 'Nachricht · ' + sel.value + ' · ' + n;
+  });
+})();
+</script>

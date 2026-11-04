@@ -1,5 +1,5 @@
 # Süßer Fink · Redaktions-Portal (Sveltia CMS / Decap CMS)
-# Automatisch erzeugt am 21.09.2026 aus den Inhaltsdateien, damit jedes Feld bearbeitbar ist.
+# Automatisch erzeugt am 04.11.2026 aus den Inhaltsdateien, damit jedes Feld bearbeitbar ist.
 # Vor dem Livegang: repo und base_url eintragen (siehe liesmich-technik.md).
 
 backend:
@@ -76,73 +76,57 @@ collections:
     fields:
     - name: seoTitel
       label: 'Google: Seitentitel'
-      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
       widget: string
-      required: false
+      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
     - name: seoBeschreibung
       label: 'Google: Beschreibung'
-      hint: Etwa 155 Zeichen. Der graue Text darunter.
       widget: text
-      required: false
+      hint: Etwa 155 Zeichen. Der graue Text darunter.
     - name: heroKicker
       label: Kleine Zeile über der Überschrift
       widget: string
-      required: false
     - name: heroTitel
       label: Große Überschrift
+      widget: string
       hint: Ein <br> macht einen Zeilenumbruch.
-      widget: text
-      required: false
     - name: heroSiegel
       label: Zeile mit den Auszeichnungen
       widget: string
-      required: false
     - name: heroText
       label: Begrüßungstext
       widget: text
-      required: false
     - name: heroFoto
       label: Foto oben rechts
       widget: image
-      required: false
     - name: heroFotoAlt
       label: Bildbeschreibung für Blinde und Google
-      widget: text
-      required: false
+      widget: string
     - name: neuAn
       label: Highlight-Abschnitt anzeigen (z. B. Weihnachten)
       widget: boolean
-      required: false
     - name: neuKicker
       label: Highlight — kleine Zeile
       widget: string
-      required: false
     - name: neuTitel
       label: Highlight — Überschrift
       widget: string
-      required: false
     - name: neuText
       label: Highlight — Text
       widget: text
-      required: false
     - name: neuPreis
       label: Highlight — Preis
-      hint: z. B. € 12,50
       widget: string
-      required: false
+      hint: z. B. € 12,50
     - name: neuPreisZusatz
       label: Highlight — Zusatz zum Preis
-      hint: z. B. 150 g · Allergene A, F, G, H
       widget: string
-      required: false
+      hint: z. B. 150 g · Allergene A, F, G, H
     - name: neuFoto
       label: Highlight — Foto
       widget: image
-      required: false
     - name: neuFotoAlt
       label: Highlight — Bildbeschreibung
       widget: string
-      required: false
     - name: bestellSchritte
       label: Die drei Bestell-Schritte
       widget: list
@@ -150,112 +134,86 @@ collections:
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
       summary: '{{fields.titel}}'
-      required: false
     - name: bestellHinweis
       label: Satz unter dem Anfrage-Knopf
       widget: string
-      required: false
     - name: antwortBlock
       label: Text „Auf einen Blick“ (für Google und KI-Suchen)
       widget: text
-      required: false
     - name: neuLink
       label: Highlight — Link des zweiten Knopfs
       widget: string
-      required: false
     - name: neuButton
       label: Highlight — Text des zweiten Knopfs
       widget: string
-      required: false
     - name: vorteile
       label: Die vier Punkte unter der Begrüßung
       widget: list
       fields:
       - name: icon
         label: Symbol
-        hint: 'Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch,
-          ringe, glaeser, herz, haus, wagen, liste, frage'
         widget: string
-        required: false
+        hint: 'Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch, ringe, glaeser, herz, haus, wagen, liste, frage'
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
-      summary: '{{fields.icon}}'
-      required: false
+      summary: '{{fields.titel}}'
     - name: sortimentTitel
       label: Sortiment — Überschrift
       widget: string
-      required: false
     - name: sortimentText
       label: Sortiment — Einleitung
       widget: text
-      required: false
     - name: kategorien
       label: Die vier Sortiment-Karten
       widget: list
       fields:
       - name: icon
         label: Symbol
-        hint: 'Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch,
-          ringe, glaeser, herz, haus, wagen, liste, frage'
         widget: string
-        required: false
+        hint: 'Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch, ringe, glaeser, herz, haus, wagen, liste, frage'
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
       - name: preis
         label: Preis
         widget: string
-        required: false
       - name: link
         label: Link
         widget: string
-        required: false
       - name: saison
         label: Nur zur Saison zeigen (Weihnachten)
         widget: boolean
         required: false
-      summary: '{{fields.icon}}'
-      required: false
+      summary: '{{fields.titel}}'
     - name: ueberTitel
       label: Über mich — Überschrift
       widget: string
-      required: false
     - name: ueberFoto
       label: Über mich — Foto
       widget: image
-      required: false
     - name: ueberFotoAlt
       label: Über mich — Bildbeschreibung
       widget: string
-      required: false
     - name: bewertungTitel
       label: Bewertungen — Überschrift
       widget: string
-      required: false
     - name: aktuellTitel
       label: Aktuelles — Überschrift
       widget: string
-      required: false
     - name: fakten
       label: Auf einen Blick (Fakten)
       widget: list
@@ -263,16 +221,26 @@ collections:
       - name: k
         label: Begriff
         widget: string
-        required: false
       - name: v
         label: Angabe
         widget: string
-        required: false
-      summary: '{{fields.k}}'
-      required: false
+    - name: galerieTitel
+      label: 'Galerie-Ausschnitt: Überschrift'
+      widget: string
+    - name: galerieText
+      label: 'Galerie-Ausschnitt: Text'
+      widget: string
+    - name: galerieAuswahl
+      label: 'Galerie-Ausschnitt: Bildnummern'
+      widget: list
+      field:
+        name: wert
+        label: Eintrag
+        widget: string
+      hint: z. B. 09-geburtstag
 - name: termine
   label: Termine
-  description: Kaffee-Finkerl, Dorfmarkt und alles, wo Sie persönlich anzutreffen sind. Abgelaufene Termine verschwinden von selbst.
+  description: Kaffee-Finkerl, Dorfmarkt und alles, wo du persönlich anzutreffen bist. Abgelaufene Termine verschwinden von selbst.
   files:
   - name: termineDatei
     label: Termine
@@ -281,11 +249,9 @@ collections:
     - name: titel
       label: Überschrift
       widget: string
-      required: false
     - name: schlusssatz
       label: Satz unter den Terminen
       widget: string
-      required: false
     - name: orte
       label: Orte
       widget: list
@@ -293,31 +259,22 @@ collections:
       - name: name
         label: Name
         widget: string
-        required: false
       - name: beschreibung
         label: Beschreibung
         widget: string
-        required: false
       - name: termine
         label: Termine
         widget: list
         fields:
         - name: datum
           label: Datum
+          widget: string
           hint: Danach verschwindet der Termin automatisch von der Seite.
-          widget: datetime
-          date_format: DD.MM.YYYY
-          time_format: false
-          format: YYYY-MM-DD
         - name: anzeige
           label: So steht es auf der Seite
-          hint: So steht es auf der Seite, z. B. So, 20. September
           widget: string
-          required: false
-        summary: '{{fields.datum}}'
-        required: false
+          hint: So steht es auf der Seite, z. B. So, 20. September
       summary: '{{fields.name}}'
-      required: false
 - name: sortiment
   label: Sortiment und Preise
   description: Alle Produkte, Preise, Allergene und die Weihnachtsbäckerei.
@@ -328,31 +285,25 @@ collections:
     fields:
     - name: seoTitel
       label: 'Google: Seitentitel'
-      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
       widget: string
-      required: false
+      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
     - name: seoBeschreibung
       label: 'Google: Beschreibung'
-      hint: Etwa 155 Zeichen. Der graue Text darunter.
       widget: text
-      required: false
+      hint: Etwa 155 Zeichen. Der graue Text darunter.
     - name: heroKicker
       label: Kleine Zeile über der Überschrift
       widget: string
-      required: false
     - name: heroTitel
       label: Große Überschrift
+      widget: string
       hint: Ein <br> macht einen Zeilenumbruch.
-      widget: text
-      required: false
     - name: heroText
       label: Begrüßungstext
       widget: text
-      required: false
     - name: moussetitel
       label: 'Abschnitt 1: Überschrift'
       widget: string
-      required: false
     - name: moussetoertchen
       label: Moussetörtchen
       widget: list
@@ -360,39 +311,39 @@ collections:
       - name: name
         label: Name
         widget: string
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
       - name: allergene
         label: Allergene
-        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
         widget: string
-        required: false
+        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
       - name: foto
         label: Foto
         widget: image
-        required: false
       - name: fotoAlt
         label: Bildbeschreibung
         widget: string
-        required: false
       - name: abPreis
         label: Ab-Preis (Zahl)
         widget: string
-        required: false
       - name: groessen
         label: Größen-Zeile
         widget: string
-        required: false
+      - name: fotoSchnitt
+        label: Foto angeschnitten
+        widget: image
+        hint: Erscheint beim Drüberfahren oder Antippen.
       - name: saison
         label: Nur zur Saison zeigen (Weihnachten)
         widget: boolean
         required: false
+      - name: beiname
+        label: Beiname (z. B. Winterwunder I)
+        widget: string
+        required: false
       summary: '{{fields.name}}'
-      required: false
     - name: moussePreise
       label: Preise Moussetörtchen
       widget: list
@@ -400,25 +351,18 @@ collections:
       - name: groesse
         label: Größe
         widget: string
-        required: false
       - name: preis
         label: Preis
         widget: string
-        required: false
-      summary: '{{fields.groesse}}'
-      required: false
     - name: mousseHinweis
       label: Hinweis unter den Preisen
       widget: text
-      required: false
     - name: tortenTitel
       label: 'Abschnitt 2: Überschrift'
       widget: string
-      required: false
     - name: tortenSub
       label: 'Abschnitt 2: Einleitung'
-      widget: text
-      required: false
+      widget: string
     - name: torten
       label: Torten
       widget: list
@@ -426,35 +370,38 @@ collections:
       - name: name
         label: Name
         widget: string
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
       - name: allergene
         label: Allergene
-        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
         widget: string
-        required: false
+        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
       - name: foto
         label: Foto
         widget: image
-        required: false
       - name: fotoAlt
         label: Bildbeschreibung
         widget: string
-        required: false
-      - name: abPreis
-        label: Ab-Preis (Zahl)
-        widget: string
-        required: false
       - name: groessen
         label: Größen-Zeile
         widget: string
+      - name: fotoSchnitt
+        label: Foto angeschnitten
+        widget: image
+        hint: Erscheint beim Drüberfahren oder Antippen.
+      - name: abPreis
+        label: Ab-Preis (Zahl)
+        widget: string
+      - name: groessenText
+        label: Größen, Text auf der Karte
+        widget: string
+      - name: fotoVariante
+        label: Weiteres Foto (Variante)
+        widget: image
         required: false
       summary: '{{fields.name}}'
-      required: false
     - name: tortenPreise
       label: Preise Torten
       widget: list
@@ -462,65 +409,109 @@ collections:
       - name: groesse
         label: Größe
         widget: string
-        required: false
       - name: preis
         label: Preis
         widget: string
-        required: false
-      summary: '{{fields.groesse}}'
-      required: false
     - name: tortenHinweis
       label: Hinweis unter den Preisen
       widget: text
-      required: false
     - name: kleinTitel
       label: 'Abschnitt 3: Überschrift'
       widget: string
-      required: false
     - name: klein
       label: Kleines zum Bestellen
       widget: list
       fields:
+      - name: id
+        label: Kennung (nicht ändern)
+        widget: string
       - name: name
         label: Name
         widget: string
-        required: false
       - name: neu
         label: Als „Neu“ markieren
         widget: boolean
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
-      - name: preis
-        label: Preis
-        widget: string
-        required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
       - name: allergene
         label: Allergene
-        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
         widget: string
-        required: false
+        hint: Buchstaben mit Punkt trennen, z. B. A · C · G
+      - name: preise
+        label: Preise
+        widget: list
+        fields:
+        - name: groesse
+          label: Groesse
+          widget: string
+        - name: zusatz
+          label: Zusatz (z. B. ∅ 12 cm)
+          widget: string
+        - name: preis
+          label: Preis
+          widget: string
       - name: foto
         label: Foto
         widget: image
+      - name: fotoSchnitt
+        label: Foto angeschnitten
+        widget: image
+        hint: Erscheint beim Drüberfahren oder Antippen.
         required: false
       - name: fotoAlt
         label: Bildbeschreibung
         widget: string
+      - name: sorten
+        label: Sorten
+        widget: list
+        fields:
+        - name: name
+          label: Name
+          widget: string
+        - name: text
+          label: Text
+          widget: text
+        - name: allergene
+          label: Allergene
+          widget: string
+        summary: '{{fields.name}}'
+        required: false
+      - name: varianten
+        label: Sorten im Fenster
+        widget: list
+        fields:
+        - name: name
+          label: Name
+          widget: string
+        - name: text
+          label: Text
+          widget: text
+        - name: allergene
+          label: Allergene
+          widget: string
+        - name: menge
+          label: Menge
+          widget: string
+        - name: preis
+          label: Preis
+          widget: string
+        - name: foto
+          label: Foto
+          widget: image
+        - name: fotoOffen
+          label: Foto offen / ausgepackt
+          widget: image
+        summary: '{{fields.name}}'
         required: false
       summary: '{{fields.name}}'
-      required: false
     - name: wunschTitel
       label: 'Abschnitt 4: Überschrift'
       widget: string
-      required: false
     - name: wunschText
       label: 'Abschnitt 4: Text'
       widget: text
-      required: false
     - name: wunschExtras
       label: Extras für Wunschtorten
       widget: list
@@ -528,26 +519,20 @@ collections:
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
       - name: preis
         label: Preis
         widget: string
-        required: false
       summary: '{{fields.titel}}'
-      required: false
     - name: wunschPreisSatz
       label: Satz zum Preisrahmen
       widget: text
-      required: false
     - name: wissenTitel
       label: 'Abschnitt 5: Überschrift'
       widget: string
-      required: false
     - name: wissen
       label: Gut zu wissen
       widget: list
@@ -555,22 +540,17 @@ collections:
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
       summary: '{{fields.titel}}'
-      required: false
     - name: allergenLegende
       label: Allergen-Erklärung ganz unten
       widget: text
-      required: false
     - name: faqTitel
       label: 'Abschnitt 6: Überschrift Häufige Fragen'
       widget: string
-      required: false
     - name: faq
       label: Häufige Fragen
       widget: list
@@ -578,50 +558,38 @@ collections:
       - name: frage
         label: Frage
         widget: string
-        required: false
       - name: antwort
         label: Antwort
         widget: text
-        required: false
-      summary: '{{fields.frage}}'
-      required: false
     - name: antwortBlock
       label: Text „Auf einen Blick“ (für Google und KI-Suchen)
       widget: text
-      required: false
     - name: wunschFoto
       label: Wunschtorte — Foto
       widget: image
-      required: false
     - name: wunschFotoAlt
       label: Wunschtorte — Bildbeschreibung
       widget: string
-      required: false
     - name: platzhalterHinweis
       label: Hinweis unter den Torten (leer lassen)
-      hint: Leer lassen, sobald eigene Fotos da sind.
       widget: string
       required: false
+      hint: Leer lassen, sobald eigene Fotos da sind.
     - name: rasterHinweis
       label: Hinweis zum Preisraster
       widget: text
-      required: false
     - name: wunschAnkerTitel
       label: Wunschtorte — Preis-Überschrift
       widget: string
-      required: false
     - name: wunschAnker
       label: Wunschtorte — Preis groß
       widget: string
-      required: false
     - name: wunschAnkerText
       label: Wunschtorte — Preis-Erklärung
       widget: text
-      required: false
     - name: wunschBasisTitel
       label: Wunschtorte — Überschrift Basis
       widget: string
-      required: false
     - name: wunschBasis
       label: Wunschtorte — Basis-Varianten
       widget: list
@@ -629,22 +597,17 @@ collections:
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
       - name: preis
         label: Preis
         widget: string
-        required: false
       summary: '{{fields.titel}}'
-      required: false
     - name: wunschDekorTitel
       label: Wunschtorte — Überschrift Dekor
       widget: string
-      required: false
     - name: weihnachten
       label: Weihnachtsbäckerei
       widget: object
@@ -652,31 +615,18 @@ collections:
       - name: an
         label: Anzeigen
         widget: boolean
-        required: false
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: intro
         label: Einleitung
         widget: text
-        required: false
-      - name: sorten
-        label: Sorten
-        widget: list
-        field:
-          name: eintrag
-          label: Eintrag
-          widget: string
-        required: false
       - name: foto
         label: Foto
         widget: image
-        required: false
       - name: fotoAlt
         label: Bildbeschreibung
         widget: string
-        required: false
       - name: packungen
         label: Verpackungen
         widget: list
@@ -684,12 +634,10 @@ collections:
         - name: titel
           label: Überschrift
           widget: string
-          required: false
         - name: text
           label: Beschreibung
+          widget: text
           hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-          widget: string
-          required: false
         - name: preise
           label: Preise
           widget: list
@@ -697,19 +645,19 @@ collections:
           - name: menge
             label: Menge
             widget: string
-            required: false
           - name: preis
             label: Preis
             widget: string
-            required: false
-          summary: '{{fields.menge}}'
-          required: false
+        - name: foto
+          label: Foto
+          widget: image
+        - name: kurz
+          label: Kurzname
+          widget: string
         summary: '{{fields.titel}}'
-        required: false
       - name: dazuTitel
         label: Überschrift „Dazu“
         widget: string
-        required: false
       - name: dazu
         label: Dazu aus der Backstube
         widget: list
@@ -717,18 +665,175 @@ collections:
         - name: name
           label: Name
           widget: string
-          required: false
-        - name: preis
-          label: Preis
+        - name: preise
+          label: Preise
+          widget: list
+          fields:
+          - name: menge
+            label: Menge
+            widget: string
+          - name: preis
+            label: Preis
+            widget: string
+        - name: foto
+          label: Foto
+          widget: image
+        - name: fotoSchnitt
+          label: Foto angeschnitten
+          widget: image
+          hint: Erscheint beim Drüberfahren oder Antippen.
+        - name: zweitesFoto
+          label: Bezeichnung zweites Foto
           widget: string
-          required: false
         summary: '{{fields.name}}'
-        required: false
+      - name: hinweis
+        label: Hinweis
+        widget: string
+      - name: kicker
+        label: Kleine Dachzeile
+        widget: string
+      - name: highlightTitel
+        label: 'Hervorhebung: Überschrift'
+        widget: string
+      - name: highlightText
+        label: 'Hervorhebung: Text'
+        widget: text
+      - name: kekse
+        label: Kekssorten
+        widget: list
+        fields:
+        - name: name
+          label: Name
+          widget: string
+        - name: text
+          label: Text
+          widget: text
+        - name: foto
+          label: Foto
+          widget: image
+        - name: fotoAlt
+          label: Was ist auf dem Foto zu sehen?
+          widget: string
+        summary: '{{fields.name}}'
+      - name: kekseAllergene
+        label: Allergene Weihnachtsbäckerei
+        widget: string
+      - name: keksdoseTitel
+        label: 'Keksdose: Überschrift'
+        widget: string
+      - name: keksdoseText
+        label: 'Keksdose: Text'
+        widget: text
+      - name: dazuHinweis
+        label: Hinweis unter „Dazu“
+        widget: string
+      collapsed: true
+    - name: tortenGroesseKurz
+      label: Größen kurz
+      widget: string
+    - name: druck
+      label: Essbarer Fotodruck (Hervorhebung)
+      widget: object
+      fields:
+      - name: an
+        label: Anzeigen
+        widget: boolean
+      - name: kicker
+        label: Kleine Dachzeile
+        widget: string
+      - name: titel
+        label: Titel
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+      - name: preis
+        label: Preis
+        widget: string
+      - name: preisZusatz
+        label: Zusatz zum Preis
+        widget: string
+      - name: punkte
+        label: Aufzählung
+        widget: list
+        field:
+          name: wert
+          label: Eintrag
+          widget: string
       - name: hinweis
         label: Hinweis
         widget: text
+      - name: foto
+        label: Foto
+        widget: image
+      - name: fotoAlt
+        label: Was ist auf dem Foto zu sehen?
+        widget: string
+      collapsed: true
+- name: galerie
+  label: Galerie
+  description: 'Fotos der Galerie mit Kategorie. Neues Foto: unten bei „Bilder“ hinzufügen, Kategorie-Kennung wie bei den anderen eintragen (geburtstag, taufe, feste, anschnitt).'
+  files:
+  - name: galerieDatei
+    label: Galerie
+    file: src/_data/galerie.json
+    fields:
+    - name: seoTitel
+      label: Seo Titel
+      widget: string
+    - name: seoBeschreibung
+      label: Seo Beschreibung
+      widget: text
+    - name: heroKicker
+      label: Hero Kicker
+      widget: string
+    - name: heroTitel
+      label: Hero Titel
+      widget: string
+    - name: heroText
+      label: Hero Text
+      widget: text
+    - name: kategorien
+      label: Kategorien
+      widget: list
+      fields:
+      - name: id
+        label: Kennung (nicht ändern)
+        widget: string
+      - name: titel
+        label: Titel
+        widget: string
+      - name: anlass
+        label: Anlass für die Anfrage
+        widget: string
+      - name: kurz
+        label: Kurzname
+        widget: string
         required: false
-      required: false
+      summary: '{{fields.titel}}'
+    - name: ctaTitel
+      label: 'Aufruf: Dachzeile'
+      widget: string
+    - name: ctaText
+      label: 'Aufruf: Text'
+      widget: text
+    - name: bilder
+      label: Bilder
+      widget: list
+      fields:
+      - name: datei
+        label: Foto
+        widget: image
+      - name: kat
+        label: Kategorie (Kennung)
+        widget: string
+      - name: alt
+        label: Bildbeschreibung
+        widget: string
+      - name: anlass
+        label: Anlass für die Anfrage
+        widget: string
+        required: false
 - name: ueberMich
   label: Über mich
   description: Die Seite über Anjuta.
@@ -739,67 +844,53 @@ collections:
     fields:
     - name: seoTitel
       label: 'Google: Seitentitel'
-      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
       widget: string
-      required: false
+      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
     - name: seoBeschreibung
       label: 'Google: Beschreibung'
-      hint: Etwa 155 Zeichen. Der graue Text darunter.
       widget: text
-      required: false
+      hint: Etwa 155 Zeichen. Der graue Text darunter.
     - name: heroKicker
       label: Kleine Zeile über der Überschrift
       widget: string
-      required: false
     - name: heroTitel
       label: Große Überschrift
+      widget: string
       hint: Ein <br> macht einen Zeilenumbruch.
-      widget: text
-      required: false
     - name: heroSiegel
       label: Zeile mit den Auszeichnungen
       widget: string
-      required: false
     - name: heroText1
       label: Erster Absatz
       widget: text
-      required: false
     - name: heroText2
       label: Zweiter Absatz
       widget: text
-      required: false
     - name: heroFoto
       label: Foto oben rechts
       widget: image
-      required: false
     - name: heroFotoAlt
       label: Bildbeschreibung für Blinde und Google
       widget: string
-      required: false
     - name: auszeichnungen
       label: Auszeichnungen
       widget: list
       fields:
       - name: zeichen
         label: Zeichen in der Medaille
-        hint: Ein Buchstabe, eine Ziffer oder ★
         widget: string
-        required: false
+        hint: Ein Buchstabe, eine Ziffer oder ★
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
-      summary: '{{fields.zeichen}}'
-      required: false
+      summary: '{{fields.titel}}'
     - name: wegTitel
       label: 'Abschnitt: Überschrift Mein Weg'
       widget: string
-      required: false
     - name: weg
       label: Stationen auf deinem Weg
       widget: list
@@ -807,82 +898,83 @@ collections:
       - name: wann
         label: Zeit oder Anlass
         widget: string
-        required: false
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
-      summary: '{{fields.wann}}'
-      required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
+      summary: '{{fields.titel}}'
     - name: herzTitel
       label: Herzensprojekt — Überschrift
       widget: string
-      required: false
     - name: herzZitat
       label: Herzensprojekt — Zitat
-      widget: text
-      required: false
+      widget: string
     - name: herzText
       label: Herzensprojekt — Text
       widget: text
-      required: false
     - name: zutatenTitel
       label: Zutaten — Überschrift
       widget: string
-      required: false
     - name: zutaten
       label: Zutaten
       widget: list
       fields:
       - name: zeichen
         label: Zeichen in der Medaille
-        hint: Ein Buchstabe, eine Ziffer oder ★
         widget: string
-        required: false
+        hint: Ein Buchstabe, eine Ziffer oder ★
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
-      summary: '{{fields.zeichen}}'
-      required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
+      summary: '{{fields.titel}}'
     - name: schlussTitel
       label: Abschluss — Überschrift
       widget: string
-      required: false
     - name: schlussText
       label: Abschluss — Text
       widget: text
-      required: false
     - name: schlussFoto
       label: Abschluss — Foto
       widget: image
-      required: false
     - name: schlussFotoAlt
       label: Schlussfoto — Bildbeschreibung
       widget: string
-      required: false
     - name: antwortBlock
       label: Text „Auf einen Blick“ (für Google und KI-Suchen)
       widget: text
-      required: false
     - name: auszeichnungTitel
       label: Wettbewerbe — Überschrift
       widget: string
-      required: false
     - name: auszeichnungIntro
       label: Wettbewerbe — Einleitung
       widget: text
-      required: false
+    - name: ballett
+      label: Ballett-Abschnitt
+      widget: object
+      fields:
+      - name: an
+        label: Anzeigen
+        widget: boolean
+      - name: kicker
+        label: Kleine Dachzeile
+        widget: string
+      - name: titel
+        label: Titel
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+      - name: zitat
+        label: Zitat
+        widget: string
+      collapsed: true
 - name: bewertungen
   label: Bewertungen
   description: Die Google-Bewertungen auf der Startseite. Bitte wörtlich übernehmen.
@@ -891,22 +983,62 @@ collections:
     label: Bewertungen
     file: src/_data/bewertungen.json
     fields:
+    - name: hinweis
+      label: Hinweis
+      widget: string
     - name: stimmen
       label: Stimmen
       widget: list
       fields:
       - name: text
         label: Beschreibung
-        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
         widget: text
-        required: false
+        hint: Ohne Anführungszeichen, die setzt die Seite selbst.
       - name: wer
         label: Wer hat es gesagt
-        hint: z. B. Eva P. · Google-Bewertung
         widget: string
-        required: false
-      summary: '{{fields.text}}'
-      required: false
+        hint: z. B. Eva P. · Google-Bewertung
+- name: kontaktseite
+  label: Kontakt-Seite
+  files:
+  - name: kontaktseiteDatei
+    label: Kontakt-Seite
+    file: src/_data/kontakt.json
+    fields:
+    - name: seoTitel
+      label: Seo Titel
+      widget: string
+    - name: seoBeschreibung
+      label: Seo Beschreibung
+      widget: text
+    - name: heroKicker
+      label: Hero Kicker
+      widget: string
+    - name: heroTitel
+      label: Hero Titel
+      widget: string
+    - name: heroText
+      label: Hero Text
+      widget: text
+    - name: betreffe
+      label: Betreffe zur Auswahl
+      widget: list
+      field:
+        name: wert
+        label: Eintrag
+        widget: string
+    - name: anfrageHinweis
+      label: Hinweis auf die Anfrage
+      widget: text
+    - name: dankeTitel
+      label: 'Danke-Seite: Überschrift'
+      widget: string
+    - name: dankeText
+      label: 'Danke-Seite: Text'
+      widget: string
+    - name: instagram
+      label: Instagram-Link
+      widget: string
 - name: anfrage
   label: Anfrage-Formular
   description: Auswahlmöglichkeiten und Preise in der Anfrage.
@@ -917,35 +1049,29 @@ collections:
     fields:
     - name: seoTitel
       label: 'Google: Seitentitel'
-      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
       widget: string
-      required: false
+      hint: Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis.
     - name: seoBeschreibung
       label: 'Google: Beschreibung'
-      hint: Etwa 155 Zeichen. Der graue Text darunter.
       widget: text
-      required: false
+      hint: Etwa 155 Zeichen. Der graue Text darunter.
     - name: heroKicker
       label: Kleine Zeile über der Überschrift
       widget: string
-      required: false
     - name: heroTitel
       label: Große Überschrift
-      hint: Ein <br> macht einen Zeilenumbruch.
       widget: string
-      required: false
+      hint: Ein <br> macht einen Zeilenumbruch.
     - name: heroText
       label: Begrüßungstext
       widget: text
-      required: false
     - name: anlaesse
       label: Auswahl "Anlass
       widget: list
       field:
-        name: eintrag
+        name: wert
         label: Eintrag
         widget: string
-      required: false
     - name: sorten
       label: Sorten
       widget: list
@@ -953,96 +1079,77 @@ collections:
       - name: name
         label: Name
         widget: string
-        required: false
       - name: zusatz
         label: Kleiner Zusatz
-        hint: z. B. ab € 28,-
         widget: string
-        required: false
+        hint: z. B. ab € 28,-
       summary: '{{fields.name}}'
-      required: false
     - name: groessen
       label: Größen-Zeile
       widget: list
       field:
-        name: eintrag
+        name: wert
         label: Eintrag
         widget: string
-      required: false
     - name: geschmaecker
       label: Auswahl "Geschmack
       widget: list
       field:
-        name: eintrag
+        name: wert
         label: Eintrag
         widget: string
-      required: false
     - name: extras
       label: Auswahl "Extras
       widget: list
       field:
-        name: eintrag
+        name: wert
         label: Eintrag
         widget: string
-      required: false
     - name: vorlaufKlassiker
       label: Vorlauf Klassiker in Tagen
       widget: number
       value_type: int
-      required: false
     - name: vorlaufWunschtorte
       label: Vorlauf Wunschtorten in Tagen
       widget: number
       value_type: int
-      required: false
     - name: terminHinweis
       label: Hinweis beim Wunschtermin
       widget: text
-      required: false
     - name: abschlussHinweis
       label: Hinweis unter dem Absende-Knopf
       widget: text
-      required: false
     - name: dankeTitel
       label: Danke-Seite — Überschrift
       widget: string
-      required: false
     - name: dankeText
       label: Danke-Seite — Text
       widget: text
-      required: false
     - name: antwortBlock
       label: Text „Auf einen Blick“ (für Google und KI-Suchen)
       widget: text
-      required: false
     - name: abholzeitLabel
       label: Frage nach der Abholzeit
       widget: string
-      required: false
     - name: abholzeiten
       label: Abholzeiten
       widget: list
       field:
-        name: eintrag
+        name: wert
         label: Eintrag
         widget: string
-      required: false
     - name: abholzeitHinweis
       label: Hinweis zur Abholzeit
       widget: text
-      required: false
     - name: lieferzeitHinweis
       label: Hinweis zur Lieferzeit
       widget: string
-      required: false
     - name: preisAnkerTitel
       label: Preisanker — Überschrift
       widget: string
-      required: false
     - name: preisAnker
       label: Preisanker — Text
       widget: text
-      required: false
     - name: gaeste
       label: Auswahl Gäste (Wunschtorte)
       widget: list
@@ -1051,42 +1158,35 @@ collections:
         label: Wert
         widget: number
         value_type: int
-      required: false
     - name: wunschStile
       label: Wunschtorte — Ausführungen
       widget: list
       fields:
       - name: id
         label: Kennung (nicht ändern)
-        hint: Wird intern verwendet, bitte nicht ändern.
         widget: string
-        required: false
+        hint: Wird intern verwendet, bitte nicht ändern.
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: text
         label: Beschreibung
+        widget: text
         hint: Ohne Anführungszeichen, die setzt die Seite selbst.
-        widget: string
-        required: false
       - name: abPreis
         label: Ab-Preis (Zahl)
         widget: number
         value_type: int
-        required: false
       - name: proPortion
         label: Preis pro Portion (Zahl)
         widget: number
         value_type: float
-        required: false
       - name: abPersonen
         label: Erst ab Personen
         widget: number
         value_type: int
         required: false
-      summary: '{{fields.id}}'
-      required: false
+      summary: '{{fields.titel}}'
     - name: wunschDekor
       label: Wunschtorte — Dekor zum Ankreuzen
       widget: list
@@ -1094,22 +1194,18 @@ collections:
       - name: titel
         label: Überschrift
         widget: string
-        required: false
       - name: preis
         label: Preis
         widget: number
         value_type: float
-        required: false
       - name: ab
         label: „ab“ vor dem Preis
         widget: boolean
-        required: false
       - name: hinweis
         label: Hinweis
         widget: string
         required: false
       summary: '{{fields.titel}}'
-      required: false
     - name: kekse
       label: Weihnachtsbäckerei zum Bestellen
       widget: list
@@ -1117,7 +1213,6 @@ collections:
       - name: gruppe
         label: Gruppe
         widget: string
-        required: false
       - name: hinweis
         label: Hinweis
         widget: string
@@ -1129,16 +1224,14 @@ collections:
         - name: name
           label: Name
           widget: string
-          required: false
         - name: preis
           label: Preis
           widget: number
           value_type: float
-          required: false
         summary: '{{fields.name}}'
-        required: false
-      summary: '{{fields.gruppe}}'
-      required: false
+      - name: foto
+        label: Foto
+        widget: image
     - name: klein
       label: Kleines zum Bestellen
       widget: list
@@ -1146,10 +1239,9 @@ collections:
       - name: gruppe
         label: Gruppe
         widget: string
-        required: false
       - name: hinweis
         label: Hinweis
-        widget: text
+        widget: string
         required: false
       - name: artikel
         label: Artikel
@@ -1158,21 +1250,49 @@ collections:
         - name: name
           label: Name
           widget: string
-          required: false
         - name: preis
           label: Preis
           widget: number
           value_type: float
+        - name: foto
+          label: Foto
+          widget: image
           required: false
         summary: '{{fields.name}}'
+      - name: sortenwahl
+        label: Sorten zur Auswahl
+        widget: list
+        field:
+          name: wert
+          label: Eintrag
+          widget: string
         required: false
-      summary: '{{fields.gruppe}}'
-      required: false
+      - name: foto
+        label: Foto
+        widget: image
+        required: false
+      - name: nurOhneWeihnachten
+        label: Nur außerhalb der Weihnachtszeit
+        widget: boolean
+        required: false
     - name: vorlaufKekse
       label: Vorlauf Kekse in Tagen
       widget: number
       value_type: int
-      required: false
+    - name: keksSchritt
+      label: 'Keksdose: Gramm pro Klick'
+      widget: number
+      value_type: int
+    - name: keksHinweisSorten
+      label: 'Keksdose: Hinweis zum Preis'
+      widget: text
+    - name: verpackungen
+      label: Verpackungen zur Auswahl
+      widget: list
+      field:
+        name: wert
+        label: Eintrag
+        widget: string
 - name: kontakt
   label: Kontaktdaten
   description: Adresse, Telefon und E-Mail. Erscheinen im Fuß jeder Seite, im Impressum und bei Google.
@@ -1184,69 +1304,53 @@ collections:
     - name: name
       label: Name
       widget: string
-      required: false
     - name: claim
       label: Leitsatz
       widget: string
-      required: false
     - name: inhaberin
       label: Inhaberin
       widget: string
-      required: false
     - name: kategorie
       label: Art des Betriebs
       widget: string
-      required: false
     - name: strasse
       label: Straße und Hausnummer
       widget: string
-      required: false
     - name: plz
       label: Postleitzahl
       widget: string
-      required: false
     - name: ort
       label: Ort
       widget: string
-      required: false
     - name: ortsteil
       label: Bezirksteil
       widget: string
-      required: false
     - name: land
       label: Länderkürzel
-      hint: AT für Österreich
       widget: string
-      required: false
+      hint: AT für Österreich
     - name: telefon
       label: Telefon zum Anzeigen
       widget: string
-      required: false
     - name: telefonLink
       label: Telefon zum Anklicken
-      hint: Internationale Schreibweise, z. B. +4367762084787
       widget: string
-      required: false
+      hint: Internationale Schreibweise, z. B. +4367762084787
     - name: email
       label: E-Mail
       widget: string
-      required: false
     - name: url
       label: Adresse der Website
       widget: string
-      required: false
     - name: geoLat
       label: Breitengrad
       widget: string
-      required: false
     - name: geoLon
       label: Längengrad
       widget: string
-      required: false
     - name: googleMaps
       label: Link zu Google Maps
-      widget: text
-      required: false
+      widget: string
     - name: presse
       label: Bekannt aus
       widget: list
@@ -1254,37 +1358,29 @@ collections:
       - name: name
         label: Name
         widget: string
-        required: false
       - name: url
         label: Adresse der Website
         widget: string
         required: false
       summary: '{{fields.name}}'
-      required: false
     - name: kurzbeschreibung
       label: Kurzbeschreibung für Google
       widget: text
-      required: false
     - name: gruendung
       label: Gründungsdatum
       widget: string
-      required: false
     - name: abholung
       label: Abholung (Text)
-      widget: text
-      required: false
+      widget: string
     - name: lieferzonen
       label: Lieferzonen (Text)
       widget: string
-      required: false
     - name: vorlaufKlassiker
       label: Vorlauf Klassiker in Tagen
       widget: string
-      required: false
     - name: vorlaufWunschtorte
       label: Vorlauf Wunschtorten in Tagen
       widget: string
-      required: false
     - name: uid
       label: UID-Nummer (fürs Impressum)
       widget: string

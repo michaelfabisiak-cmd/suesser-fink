@@ -1,0 +1,102 @@
+---
+layout: base.njk
+seiteName: "Galerie"
+permalink: /galerie/
+eleventyComputed:
+  seoTitel: "{{ galerie.seoTitel }}"
+  seoBeschreibung: "{{ galerie.seoBeschreibung }}"
+---
+
+<header class="hero hero--center">
+  <div class="wrap">
+    <span class="script">{{ galerie.heroKicker }}</span>
+    <h1>{{ galerie.heroTitel }}</h1>
+    <p>{{ galerie.heroText }}</p>
+    <div class="gal-hero-btns"><a href="/anfrage/?weg=wunsch" class="btn btn-primary">Wunschtorte anfragen</a><a href="/sortiment/#wunschtorten" class="btn btn-ghost">Preise ansehen</a></div>
+  </div>
+</header>
+
+<section class="gal-sek">
+  <div class="wrap">
+    <div class="gal-filter" role="tablist" aria-label="Galerie filtern">
+      <button type="button" class="on" data-kat="alle" role="tab" aria-selected="true">Alle <span>{{ galerie.bilder | length }}</span></button>
+      {% for k in galerie.kategorien %}
+      <button type="button" data-kat="{{ k.id }}" role="tab" aria-selected="false">{{ k.kurz or k.titel }} <span>{{ galerie.bilder | zaehle("kat", k.id) }}</span></button>
+      {% endfor %}
+    </div>
+
+    <div class="gal-grid" id="galGrid">
+      {% for b in galerie.bilder %}
+      <button type="button" class="gal-item" data-kat="{{ b.kat }}" data-i="{{ loop.index0 }}" aria-label="{{ b.alt }}, groß ansehen">
+        <img src="{{ b.datei }}" alt="{{ b.alt }}" width="640" height="640" loading="{% if loop.index < 9 %}eager{% else %}lazy{% endif %}">
+        <span class="gal-cap">{{ b.alt }}</span>
+      </button>
+      {% if loop.index == 12 %}
+      <a class="gal-cta-kachel" href="/anfrage/?weg=wunsch">
+        <span class="script">Deine Torte?</span>
+        <span>Erzähl mir von deinem Anlass, ich backe sie dir.</span>
+        <span class="gal-cta-pfeil">Wunschtorte anfragen &rarr;</span>
+      </a>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="gal-band">
+  <div class="wrap">
+    <div class="gal-band-in">
+      <div>
+        <span class="kicker">{{ galerie.ctaTitel }}</span>
+        <h2>Lass uns deine Wunschtorte planen</h2>
+        <p>{{ galerie.ctaText }}</p>
+      </div>
+      <div class="gal-band-btns">
+        <a href="/anfrage/?weg=wunsch" class="btn btn-primary">Wunschtorte anfragen</a>
+        <a href="/kontakt/" class="btn btn-ghost">Lieber eine Nachricht schreiben</a>
+        <a href="tel:{{ site.telefonLink }}" class="gal-tel">oder ruf mich an: {{ site.telefon }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="lb" id="galLb" aria-label="Großansicht">
+  <div class="lb-in">
+    <button type="button" class="lb-x" data-lb="zu" aria-label="Schließen">×</button>
+    <button type="button" class="lb-nav lb-prev" data-lb="prev" aria-label="Vorheriges Bild">&lsaquo;</button>
+    <figure class="lb-fig"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+    <button type="button" class="lb-nav lb-next" data-lb="next" aria-label="Nächstes Bild">&rsaquo;</button>
+    <div class="lb-fuss"><span id="lbZahl"></span><a id="lbCta" class="btn btn-primary" href="/anfrage/?weg=wunsch">So eine Torte anfragen</a></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var B = {{ galerie.bilder | dump | safe }}, K = {{ galerie.kategorien | dump | safe }};
+  var grid = document.getElementById('galGrid'), lb = document.getElementById('galLb'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), zahl = document.getElementById('lbZahl'), cta = document.getElementById('lbCta');
+  var kat = 'alle', i = 0;
+  function sichtbar(){ return B.map(function(b,n){return n;}).filter(function(n){ return kat==='alle' || B[n].kat===kat; }); }
+  document.querySelectorAll('.gal-filter button').forEach(function(b){ b.addEventListener('click', function(){
+    kat = b.dataset.kat;
+    document.querySelectorAll('.gal-filter button').forEach(function(x){ x.classList.toggle('on', x===b); x.setAttribute('aria-selected', x===b); });
+    grid.querySelectorAll('.gal-item').forEach(function(it){ it.hidden = !(kat==='alle' || it.dataset.kat===kat); });
+    var ck = grid.querySelector('.gal-cta-kachel'); if (ck) ck.hidden = kat !== 'alle';
+  }); });
+  function zeige(n){
+    i = n; var b = B[n], k = K.filter(function(x){return x.id===b.kat;})[0] || {};
+    img.src = b.datei; img.alt = b.alt; cap.textContent = b.alt;
+    var v = sichtbar(); zahl.textContent = (v.indexOf(n)+1) + ' / ' + v.length;
+    var an = b.anlass || k.anlass;
+    cta.href = b.kat === 'anschnitt' ? '/sortiment/#torten' : '/anfrage/?weg=wunsch' + (an ? '&anlass=' + encodeURIComponent(an) : '');
+    cta.textContent = b.kat === 'anschnitt' ? 'Zu meinen Torten' : 'So eine Torte anfragen';
+  }
+  function schritt(d){ var v = sichtbar(), p = v.indexOf(i); zeige(v[(p + d + v.length) % v.length]); }
+  grid.addEventListener('click', function(e){ var b = e.target.closest('.gal-item'); if(!b) return; zeige(+b.dataset.i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open',''); document.documentElement.classList.add('dlg-offen'); });
+  function zu(){ if (lb.close) lb.close(); else lb.removeAttribute('open'); document.documentElement.classList.remove('dlg-offen'); }
+  lb.addEventListener('close', function(){ document.documentElement.classList.remove('dlg-offen'); });
+  lb.addEventListener('click', function(e){ var a = e.target.closest('[data-lb]'); if (a) { if (a.dataset.lb==='zu') zu(); else schritt(a.dataset.lb==='next'?1:-1); return; } if (e.target === lb) zu(); });
+  document.addEventListener('keydown', function(e){ if (!lb.open) return; if (e.key==='ArrowRight') schritt(1); if (e.key==='ArrowLeft') schritt(-1); });
+  var x0 = null; lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ if (x0===null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 45) schritt(dx < 0 ? 1 : -1); x0 = null; });
+})();
+</script>

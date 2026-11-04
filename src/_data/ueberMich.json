@@ -1,94 +1,106 @@
 {
-  "seoTitel": "Anjuta Fink, Konditorin in Wien-Oberlaa · Süßer Fink",
-  "seoBeschreibung": "Anjuta Fink führt die Auftragskonditorei Süßer Fink in Wien-Oberlaa. Warum sie Torten mit weniger Zucker backt, was sie verwendet und wo Sie sie treffen.",
-  "heroKicker": "Weniger Zucker, doppelter Geschmack",
-  "heroTitel": "Ich bin Anjuta Fink,<br>Konditorin in Oberlaa.",
-  "heroSiegel": "Auftragskonditorei seit November 2024",
-  "heroText1": "Auf Festen ist mir über Jahre dasselbe aufgefallen. Das erste Stück wird gelobt, danach bleibt die Torte stehen. Nicht weil sie schlecht war, sondern weil die Süße alles zugedeckt hat.",
-  "heroText2": "Also habe ich angefangen, in bewährten Rezepten den Zucker zurückzunehmen. Heute backe ich in meiner eigenen Backstube in Oberlaa, für Ihre Feier.",
+  "seoTitel": "Anjuta Fink, Konditormeisterin in Wien-Oberlaa · Süßer Fink",
+  "seoBeschreibung": "Anjuta Fink ist Konditormeisterin und Staatsmeisterin der Konditoren. In ihrem Meisterbetrieb Süßer Fink in Wien-Oberlaa backt sie Torten mit weniger Zucker und vollem Geschmack.",
+  "heroKicker": "Schön, dass du da bist",
+  "heroTitel": "Ich bin Anjuta,<br>Konditormeisterin mit Leib und Seele.",
+  "heroSiegel": "Geprüfter Meisterbetrieb · seit November 2024 in Oberlaa",
+  "heroText1": "Neben meiner Familie gibt es für mich nichts Schöneres, als jeden Tag Kuchen zu backen. In meiner kleinen Backstube in Oberlaa entstehen Torten, Kekse und Mehlspeisen für deine Feste.",
+  "heroText2": "Mein Herzensthema: weniger Zucker, dafür voller Geschmack. Damit man die Himbeere, die Schokolade und die Vanille wirklich schmeckt.",
   "heroFoto": "/assets/img/anjuta-fink.png",
   "heroFotoAlt": "Anjuta Fink in ihrer Backstube in Wien-Oberlaa",
   "auszeichnungen": [
     {
-      "zeichen": "1",
-      "titel": "Bundeslehrlingswettbewerb",
-      "text": "Der erste Wettbewerb"
+      "zeichen": "2018",
+      "titel": "Staatsmeisterin",
+      "text": "Österreichische Staatsmeisterin der Konditoren"
     },
     {
-      "zeichen": "★",
-      "titel": "Zuckerbäcker Award",
-      "text": "Auszeichnung für Konditorei-Handwerk"
-    },
-    {
-      "zeichen": "1",
-      "titel": "Staatsmeisterschaft",
-      "text": "Austrian Skills, Konditorei"
-    },
-    {
-      "zeichen": "W",
+      "zeichen": "2019",
       "titel": "WorldSkills",
-      "text": "Berufs-Weltmeisterschaft, Team Austria"
+      "text": "Medallion for Excellence bei der Berufs-WM"
+    },
+    {
+      "zeichen": "2020",
+      "titel": "Meisterprüfung",
+      "text": "Konditormeisterin"
+    },
+    {
+      "zeichen": "2024",
+      "titel": "Eigener Meisterbetrieb",
+      "text": "Unternehmerprüfung und Süßer Fink in Oberlaa"
     }
   ],
   "wegTitel": "Mein Weg",
   "weg": [
     {
+      "wann": "Nach dem Abitur",
+      "titel": "Ab nach Wien",
+      "text": "Aufgewachsen bin ich im bayrischen Garmisch-Partenkirchen. Nach dem Abitur zog es mich nach Wien, in DIE Stadt der Konditorei. Hier wollte ich das Handwerk lernen."
+    },
+    {
       "wann": "Die Lehre",
-      "titel": "Handwerk von Grund auf",
-      "text": "Konditorei war für mich nie nur ein Beruf. Schon in der Lehre wollte ich wissen, wie weit ich komme. Also habe ich bei Wettbewerben mitgemacht, vom Bundeslehrlingswettbewerb bis zur Staatsmeisterschaft."
+      "titel": "Kurkonditorei Oberlaa",
+      "text": "Meine Ausbildung habe ich in der Kurkonditorei Oberlaa gemacht und schon in der Lehre bei vielen Wettbewerben mitgebacken: 1. und 2. Platz beim Landeslehrlingswettbewerb, 3. Platz beim Bundeslehrlingswettbewerb und 2. Platz beim Zuckerbäcker Award Junior Cake Master."
     },
     {
-      "wann": "Die Wettbewerbe",
-      "titel": "Arbeiten unter Zeitdruck",
-      "text": "Bei den Berufsmeisterschaften habe ich für Österreich gebacken. Was davon geblieben ist, ist weniger der Titel als die Gewohnheit, sauber zu arbeiten, auch wenn es eng wird."
+      "wann": "2018 und 2019",
+      "titel": "Für Österreich gebacken",
+      "text": "2018 wurde ich Österreichische Staatsmeisterin der Konditoren und durfte Österreich 2019 bei den WorldSkills vertreten. Dort habe ich eine Medallion for Excellence bekommen. An diese Zeit denke ich heute noch gerne zurück."
     },
     {
-      "wann": "Die Erkenntnis",
-      "titel": "Warum so süß?",
-      "text": "Irgendwann habe ich mich gefragt, warum klassische Mehlspeisen eigentlich so süß sein müssen. Die Süße überdeckt den Geschmack. Also habe ich Rezepte umgebaut, den Zucker zurückgenommen und lange probiert, bis es gepasst hat."
+      "wann": "2020 bis 2024",
+      "titel": "Meisterin und eigene Backstube",
+      "text": "2020 habe ich die Meisterprüfung abgelegt, 2024 die Unternehmerprüfung. Im November 2024 habe ich dann meine eigene Backstube in Oberlaa aufgesperrt, als geprüfter Meisterbetrieb."
     },
     {
-      "wann": "November 2024",
-      "titel": "Die eigene Backstube",
-      "text": "Aus dem Ausprobieren wurde meine eigene Auftragskonditorei, mitten in Oberlaa. Seither gibt es das Kaffee-Finkerl beim Dorf-Wirt, den Stand am Dorfmarkt und Torten, die für einen bestimmten Anlass entstehen."
+      "wann": "Heute",
+      "titel": "Mitten in Oberlaa",
+      "text": "Seither backe ich Torten für eure Feste, bin jeden zweiten Sonntag mit meiner Kuchenvitrine beim Kaffee-Finkerl im Dorf-Wirt und stehe am Dorfmarkt. Am meisten freut es mich, wenn eine Torte am Ende ganz aufgegessen wird."
     }
   ],
-  "herzTitel": "Worauf es mir ankommt",
-  "herzZitat": "Klassische Mehlspeisen sind vielen zu süß. Die Süße überdeckt den eigentlichen Geschmack. Das muss nicht sein.",
-  "herzText": "Deshalb bekommt jede Torte weniger Zucker und dafür mehr von dem, was zählt: echte Vanille, frische Früchte, gute Kuvertüre. Ob Ihnen das schmeckt, entscheiden am Ende Ihre Gäste.",
-  "zutatenTitel": "Was in Ihre Torte kommt",
+  "herzTitel": "Meine Philosophie",
+  "herzZitat": "Süß ist nicht gleich süß.",
+  "herzText": "Es gibt Torten, die dich mit Süße erschlagen, und es gibt welche, die deinen Gaumen verzaubern. Bei mir tanzen ehrliche Zutaten wie Schokolade, Erdbeere, Vanille und Haselnuss ein Feuerwerk an Geschmack, begleitet von einer dezenten, angenehmen Süße.",
+  "zutatenTitel": "Was in deine Torte kommt",
   "zutaten": [
     {
       "zeichen": "🥚",
-      "titel": "Bio-Eier",
-      "text": "von den Vorstadthühnern aus Unterlaa, ein paar Minuten von der Backstube"
+      "titel": "Regionale Bio-Eier",
+      "text": "von den Vorstadthühnern aus Unterlaa"
     },
     {
       "zeichen": "🌾",
       "titel": "Mehl aus Österreich",
-      "text": "Weizen und Bio-Dinkelvollkorn"
+      "text": "Weizenmehl und Bio-Dinkelvollkornmehl, ausschließlich aus Österreich"
     },
     {
       "zeichen": "🧈",
       "titel": "Reine Teebutter",
-      "text": "aus Österreich, keine Margarine"
+      "text": "aus Österreich"
     },
     {
       "zeichen": "🍫",
-      "titel": "Belgische Kuvertüre",
-      "text": "die eine Zutat, die nicht von hier kommt"
+      "titel": "Hochwertige Kuvertüre",
+      "text": "aus Belgien"
     },
     {
       "zeichen": "🍋",
       "titel": "Echte Aromen",
-      "text": "Vanille, Zitrusabrieb, österreichischer Rübenzucker"
+      "text": "echte Vanille, Zitronen- und Orangenabrieb, Rübenzucker aus Österreich"
     }
   ],
   "schlussTitel": "Auf einen Kaffee",
-  "schlussText": "Am liebsten lerne ich Sie persönlich kennen, jeden zweiten Sonntag beim Kaffee-Finkerl im Dorf-Wirt. Oder Sie erzählen mir gleich von Ihrem Anlass, dann backe ich Ihnen Ihre Wunschtorte.",
+  "schlussText": "Am liebsten lerne ich dich persönlich kennen, jeden zweiten Sonntag beim Kaffee-Finkerl im Dorf-Wirt. Oder du erzählst mir gleich von deinem Anlass, dann backe ich dir deine Wunschtorte.",
   "schlussFoto": "/assets/img/backstube.jpg",
   "schlussFotoAlt": "Anjuta Fink in ihrer Backstube in Wien-Oberlaa",
-  "antwortBlock": "Anjuta Fink ist gelernte Konditorin und führt seit November 2024 die Auftragskonditorei Süßer Fink in Wien-Oberlaa. Sie backt jede Torte selbst, mit weniger Zucker als üblich, aus Bio-Eiern aus Unterlaa, österreichischem Mehl, Teebutter und belgischer Kuvertüre.",
-  "auszeichnungTitel": "Woher ich komme",
-  "auszeichnungIntro": "Gelernt habe ich das Handwerk in der Lehre und bei Wettbewerben. Die Titel hängen an der Wand, gebacken wird trotzdem jeden Tag neu."
+  "antwortBlock": "Anjuta Fink ist Konditormeisterin und Österreichische Staatsmeisterin der Konditoren 2018. Sie führt seit November 2024 den Meisterbetrieb Süßer Fink in Wien-Oberlaa und backt jede Torte selbst, mit weniger Zucker als üblich, aus Bio-Eiern aus Unterlaa, österreichischem Mehl, Teebutter und belgischer Kuvertüre.",
+  "auszeichnungTitel": "Was mich geprägt hat",
+  "auszeichnungIntro": "Das Konditorhandwerk wollte ich von den Besten lernen. Die Wettbewerbe haben mir viel beigebracht, vor allem, mit Ruhe und sauber zu arbeiten, auch wenn die Zeit knapp ist.",
+  "ballett": {
+    "an": true,
+    "kicker": "Was du vielleicht nicht weißt",
+    "titel": "Getanzt wird auch in der Backstube",
+    "text": "Bevor ich in der Backstube gelandet bin, hat mein Herz dem Ballett gehört. Vom Tanzen ist mir viel geblieben: die Disziplin, das Gefühl für Leichtigkeit und die Freude an schönen Dingen. Heute tanze ich eben zwischen Rührschüssel und Backofen.",
+    "zitat": "Nach meinen Mehlspeisen kann man immer noch tanzen."
+  }
 }

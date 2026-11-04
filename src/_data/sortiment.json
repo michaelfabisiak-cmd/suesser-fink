@@ -1,48 +1,54 @@
 {
   "seoTitel": "Torten und Preise · Sortiment · Süßer Fink Wien-Oberlaa",
-  "seoBeschreibung": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion. Alle Preise, Dekorpreise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+  "seoBeschreibung": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion, Weihnachtsbäckerei ab € 18,50. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
   "heroKicker": "Sortiment und Preise",
-  "heroTitel": "Weniger Zucker,<br>doppelter Geschmack.",
-  "heroText": "Hier stehen meine Klassiker mit den Preisen, die auch wirklich gelten, und darunter, was eine Wunschtorte kostet. Ihre Größe ist nicht dabei? Ab 3 Portionen backe ich Ihnen jede Größe auf Anfrage.",
+  "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
+  "heroText": "Hier findest du meine Klassiker mit allen Preisen und darunter, was eine Wunschtorte kostet. Deine Größe ist nicht dabei? Ich backe dir jede Größe, von 3 Portionen bis zur Torte für 100 Gäste.",
   "moussetitel": "Himmlische Moussetörtchen",
   "moussetoertchen": [
     {
       "name": "im Schokoladenhimmel",
-      "text": "Zarter Schokoboden mit luftig-leichter Mousse au Chocolat und dunkler Ganache.",
+      "text": "Zarter Schokoboden mit luftig-leichter Mousse au Chocolat und dunkler Ganacheglasur.",
       "allergene": "C · F · G",
       "foto": "/assets/img/torten/mousse-schokoladenhimmel.jpg",
-      "fotoAlt": "Moussetörtchen im Schokoladenhimmel von Süßer Fink, Draufsicht",
+      "fotoAlt": "Moussetörtchen im Schokoladenhimmel von Süßer Fink, ganze Torte",
       "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen"
+      "groessen": "6, 10, 14 oder 20 Portionen",
+      "fotoSchnitt": "/assets/img/torten/mousse-schokoladenhimmel-schnitt.jpg"
     },
     {
       "name": "Sonnengeküsst",
       "text": "Pistazienboden mit erfrischender Himbeereinlage, fruchtiger Himbeermousse und weißer Schokolade.",
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-sonnengekuesst.jpg",
-      "fotoAlt": "Moussetörtchen Sonnengeküsst von Süßer Fink, Draufsicht",
+      "fotoAlt": "Moussetörtchen Sonnengeküsst von Süßer Fink, ganze Torte",
       "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen"
+      "groessen": "6, 10, 14 oder 20 Portionen",
+      "fotoSchnitt": "/assets/img/torten/mousse-sonnengekuesst-schnitt.jpg"
     },
     {
       "name": "Zimt-Mousse mit Bratapfel",
       "saison": true,
-      "text": "Winterzeit: Zimt-Mousse mit einer Einlage aus Bratapfel.",
-      "allergene": "auf Anfrage",
+      "text": "Haselnuss-Krokantboden mit himmlischer Zimt-Mousse und aromatischem Bratapfelkompott.",
+      "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-zimt-bratapfel.jpg",
-      "fotoAlt": "Moussetörtchen Zimt-Mousse mit Bratapfel von Süßer Fink",
+      "fotoAlt": "Moussetörtchen Zimt-Mousse mit Bratapfel von Süßer Fink, ganze Torte",
       "abPreis": "ab € 27,-",
-      "groessen": "6, 10 oder 14 Portionen"
+      "groessen": "6, 10, 14 oder 20 Portionen",
+      "fotoSchnitt": "/assets/img/torten/mousse-zimt-bratapfel-schnitt.jpg",
+      "beiname": "Winterwunder I"
     },
     {
       "name": "Maroni-Mousse mit Kirsche",
       "saison": true,
-      "text": "Winterzeit: Maroni-Mousse mit Kirscheinlage.",
-      "allergene": "auf Anfrage",
+      "text": "Saftiger Schokoladenboden mit säuerlichem Kirschkompott und süßer Maronimousse.",
+      "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-maroni-kirsche.jpg",
-      "fotoAlt": "Moussetörtchen Maroni-Mousse mit Kirsche von Süßer Fink",
+      "fotoAlt": "Moussetörtchen Maroni-Mousse mit Kirsche von Süßer Fink, ganze Torte",
       "abPreis": "ab € 27,-",
-      "groessen": "6, 10 oder 14 Portionen"
+      "groessen": "6, 10, 14 oder 20 Portionen",
+      "fotoSchnitt": "/assets/img/torten/mousse-maroni-kirsche-schnitt.jpg",
+      "beiname": "Winterwunder II"
     }
   ],
   "moussePreise": [
@@ -63,7 +69,7 @@
       "preis": "€ 82,-"
     }
   ],
-  "mousseHinweis": "Die beiden Wintersorten gibt es in der kalten Jahreszeit. Abholung nach Vorbestellung, ab 4 Tagen im Voraus.",
+  "mousseHinweis": "Die beiden Winterwunder gibt es in der kalten Jahreszeit. Abholung nach Vorbestellung, ab 4 Tagen im Voraus.",
   "tortenTitel": "Torten",
   "tortenSub": "Meine Klassiker. Innen leichter als gewohnt, im Geschmack dafür kräftiger.",
   "torten": [
@@ -72,157 +78,270 @@
       "text": "Schokoladenböden mit Kirschkompott, leichter Schokoladencreme und Kirschwasserobers.",
       "allergene": "A · C · F · G",
       "foto": "/assets/img/torten/schwarzwaelder-kirsch.jpg",
-      "fotoAlt": "Torte Schwarzwälder Kirsch von Süßer Fink, Draufsicht",
+      "fotoAlt": "Schwarzwälder Kirsch von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/schwarzwaelder-kirsch-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Esterhazytorte",
-      "text": "Der Wiener Klassiker mit dem typischen Muster aus Schokolade und Mandelblättchen am Rand.",
-      "allergene": "auf Anfrage",
+      "text": "Dünne aromatische Haselnussböden mit leichter Haselnussbuttercreme.",
+      "allergene": "C · F · G · H",
       "foto": "/assets/img/torten/esterhazytorte.jpg",
-      "fotoAlt": "Esterhazytorte von Süßer Fink, Draufsicht",
+      "fotoAlt": "Esterhazytorte von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/esterhazytorte-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Nougat-Walnuss",
-      "text": "Nougatcreme mit Walnüssen, obenauf karamellisierte Walnuss.",
-      "allergene": "auf Anfrage",
+      "text": "Aromatische Walnussböden mit feiner Nougatcreme, Nougatglasur und Walnusscrunch.",
+      "allergene": "C · F · G · H",
       "foto": "/assets/img/torten/nougat-walnuss.jpg",
-      "fotoAlt": "Nougat-Walnuss-Torte von Süßer Fink, Draufsicht",
+      "fotoAlt": "Nougat-Walnuss von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/nougat-walnuss-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+    },
+    {
+      "name": "Malakofftorte",
+      "text": "Leichte Rumoberscreme mit Biskotten.",
+      "allergene": "A · C · F · G · H",
+      "foto": "/assets/img/torten/malakofftorte.jpg",
+      "fotoSchnitt": "/assets/img/torten/malakofftorte-schnitt.jpg",
+      "fotoAlt": "Malakofftorte von Süßer Fink, ganze Torte",
+      "abPreis": "ab € 28,-",
+      "groessen": "6 bis 35 Portionen",
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Erdbeer-Joghurt",
       "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
       "allergene": "A · C · G",
-      "foto": "",
-      "fotoAlt": "Torte Erdbeer-Joghurt von Süßer Fink, Draufsicht",
+      "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
+      "fotoAlt": "Erdbeer-Joghurt von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/erdbeer-joghurt-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Topfenobers mit Himbeere",
-      "text": "Leichte Topfenoberscreme, erfrischende Himbeereinlage, dünne Biskuitböden.",
+      "text": "Leichte Topfenoberscreme, erfrischende Himbeereinlage und dünne Biskuitböden.",
       "allergene": "A · C · G",
-      "foto": "",
-      "fotoAlt": "Torte Topfenobers mit Himbeere von Süßer Fink, Draufsicht",
+      "foto": "/assets/img/torten/topfenobers-himbeere.jpg",
+      "fotoAlt": "Topfenobers mit Himbeere von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/topfenobers-himbeere-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Schokolade & Frucht",
-      "text": "Schokoladenböden mit feiner Schokoladencreme und Fruchteinlage: Erdbeer, Himbeer, Mango oder Orange.",
+      "text": "Schokoladenböden mit feiner Schokoladenmousse und Fruchteinlage: Erdbeer, Himbeer, Mango oder Orange.",
       "allergene": "A · C · F · G",
-      "foto": "",
-      "fotoAlt": "Torte Schokolade & Frucht von Süßer Fink, Draufsicht",
+      "foto": "/assets/img/torten/schokolade-frucht.jpg",
+      "fotoAlt": "Schokolade & Frucht von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/schokolade-frucht-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "fotoVariante": "/assets/img/torten/schokolade-orange.jpg",
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Sachertorte",
-      "text": "Saftige Schokomasse, gefüllt mit süßer Marillenmarmelade.",
+      "text": "Saftige Schokoladenmasse, mit süßer Marillenmarmelade gefüllt.",
       "allergene": "A · C · F · G",
-      "foto": "",
-      "fotoAlt": "Sachertorte von Süßer Fink, Draufsicht",
+      "foto": "/assets/img/torten/sachertorte.jpg",
+      "fotoAlt": "Sachertorte von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/sachertorte-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     },
     {
       "name": "Trüffeltorte",
-      "text": "Saftige Mandel-Schokoböden mit feiner Schokocreme.",
+      "text": "Saftige Mandel-Schokoladenböden mit feiner Schokoladencreme.",
       "allergene": "C · F · G · H",
-      "foto": "",
-      "fotoAlt": "Trüffeltorte von Süßer Fink, Draufsicht",
+      "foto": "/assets/img/torten/trueffeltorte.jpg",
+      "fotoAlt": "Trüffeltorte von Süßer Fink, ganze Torte",
+      "groessen": "6 bis 35 Portionen",
+      "fotoSchnitt": "/assets/img/torten/trueffeltorte-schnitt.jpg",
       "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen"
+      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
     }
   ],
   "tortenPreise": [
     {
-      "groesse": "6 Port.",
+      "groesse": "6 Portionen",
       "preis": "€ 28,-"
     },
     {
-      "groesse": "10 Port.",
+      "groesse": "10 Portionen",
       "preis": "€ 45,-"
     },
     {
-      "groesse": "12 Port.",
+      "groesse": "12 Portionen",
       "preis": "€ 54,-"
     },
     {
-      "groesse": "14 Port.",
+      "groesse": "14 Portionen",
       "preis": "€ 61,-"
     },
     {
-      "groesse": "16 Port.",
+      "groesse": "16 Portionen",
       "preis": "€ 70,-"
     },
     {
-      "groesse": "20 Port.",
+      "groesse": "20 Portionen",
       "preis": "€ 87,-"
     },
     {
-      "groesse": "25 Port.",
+      "groesse": "25 Portionen",
       "preis": "€ 109,-"
     },
     {
-      "groesse": "30 Port.",
+      "groesse": "30 Portionen",
       "preis": "€ 130,-"
     },
     {
-      "groesse": "35 Port.",
+      "groesse": "35 Portionen",
       "preis": "€ 150,-"
     }
   ],
-  "tortenHinweis": "Weitere Klassiker in denselben Größen und Preisen: Malakofftorte, Tiramisu, Mozarttorte und mehr. Weitere Sorten und Größen, auch für 3 Portionen, jederzeit auf Anfrage.",
+  "tortenHinweis": "Mehr als 35 Portionen? Für Hochzeiten, Firmenfeiern und große Feste backe ich auch Torten für 100 Gäste und mehr, gerne mehrstöckig. Weitere Klassiker wie Tiramisu oder Mozarttorte gibt es in denselben Größen und Preisen, kleinere Torten ab 3 Portionen auf Anfrage.",
   "kleinTitel": "Kleine Köstlichkeiten",
   "klein": [
     {
+      "id": "linzertorte",
       "name": "Linzertorte",
       "neu": false,
-      "text": "Mürber Linzerteig mit Ribiselmarmelade, das Gitter von Hand gelegt. Verpackt zum Mitnehmen.",
-      "preis": "klein 3 Port. € 8,50 · groß 6 Port. € 14,50",
-      "allergene": "A · C · G · H",
-      "foto": "",
-      "fotoAlt": ""
+      "text": "Im Gewürzhimmel aus Zimt, Nelken und Cardamom, mit herrlich erfrischender Ribiselmarmelade.",
+      "allergene": "A · C · F · G · H",
+      "preise": [
+        {
+          "groesse": "Klein",
+          "zusatz": "∅ 12 cm, ca. 3 Portionen",
+          "preis": "€ 8,50"
+        },
+        {
+          "groesse": "Groß",
+          "zusatz": "∅ 16 cm, ca. 6 Portionen",
+          "preis": "€ 14,50"
+        }
+      ],
+      "foto": "/assets/img/klein/linzertorte.jpg",
+      "fotoSchnitt": "/assets/img/klein/linzertorte-schnitt.jpg",
+      "fotoAlt": "Linzertorte von Süßer Fink"
     },
     {
+      "id": "gugelhupf",
       "name": "Gugelhupf",
       "neu": false,
-      "text": "Marmor, Apfel-Zimt, Kaiser oder Schokolade. Auch als Mini-Gugelhupf einzeln oder im Quartett.",
-      "preis": "450 g € 12,50 · Mini einzeln € 3,- · Quartett € 9,-",
+      "text": "Vier Sorten, jede auch groß erhältlich. Die Minis gibt es einzeln oder als Quartett im hübschen Geschenkkarton.",
       "allergene": "A · C · F · G · H",
+      "sorten": [
+        {
+          "name": "Marmor-Gugelhupf",
+          "text": "Wenn Vanillesandmasse mit Schokolade Walzer tanzt, herrlich marmoriert.",
+          "allergene": "A · C · F · G"
+        },
+        {
+          "name": "Schokoladen-Gugelhupf",
+          "text": "Flaumige Schokoladensandmasse mit Schokoladenstückchen, mit Marillenmarmelade verfeinert.",
+          "allergene": "A · C · F · G"
+        },
+        {
+          "name": "Kaiser-Gugelhupf",
+          "text": "Aromatische Orangensandmasse mit gehackten Walnüssen, Schokoladenstückchen und gehobelten Mandeln.",
+          "allergene": "A · C · F · G · H"
+        },
+        {
+          "name": "Apfel-Zimt-Gugelhupf",
+          "text": "Vanillesandmasse mit feinen Apfelwürfeln und verführerischer Zimtmarmorierung.",
+          "allergene": "A · C · F · G · H"
+        }
+      ],
+      "preise": [
+        {
+          "groesse": "Mini einzeln",
+          "zusatz": "45 g",
+          "preis": "€ 3,-"
+        },
+        {
+          "groesse": "Mini-Quartett",
+          "zusatz": "4 Sorten im Geschenkkarton",
+          "preis": "€ 9,-"
+        },
+        {
+          "groesse": "Groß",
+          "zusatz": "450 g",
+          "preis": "€ 12,50"
+        }
+      ],
       "foto": "/assets/img/torten/gugelhupf-quartett.jpg",
       "fotoAlt": "Gugelhupf-Quartett von Süßer Fink im Geschenkkarton"
     },
     {
+      "id": "bruchschokolade",
       "name": "Bruchschokolade",
       "neu": true,
-      "text": "Drei Sorten: Krokant, Ruby mit Himbeere und Orange. Das Mitbringsel aus Oberlaa.",
-      "preis": "150 g: Krokant € 12,50 · Ruby-Himbeere € 10,50 · Orange € 10,50",
-      "allergene": "A · F · G · H",
-      "foto": "/assets/img/krokantschokolade.jpg",
-      "fotoAlt": "Bruchschokolade mit Bordeaux-Schleife"
-    },
-    {
-      "name": "Teebäckerei",
-      "neu": false,
-      "text": "Gemischte Teebäckerei aus meiner Backstube. Zu Weihnachten zehn Sorten, im Goldkarton oder in der Keksdose, siehe unten.",
-      "preis": "300 g € 18,50 · 500 g € 29,50 · 1000 g € 54,-",
-      "allergene": "A · C · F · G · H",
-      "foto": "/assets/img/torten/teebaeckerei-dose.jpg",
-      "fotoAlt": "Teebäckerei von Süßer Fink in der Keksdose"
+      "text": "Drei Sorten, von Hand gebrochen und mit Schleife verpackt. Das Mitbringsel aus Oberlaa. Tipp auf das Bild, dann siehst du alle drei.",
+      "allergene": "je nach Sorte",
+      "varianten": [
+        {
+          "name": "Krokantschokolade",
+          "text": "Aromatische, nicht zu süße Krokantmasse, umhüllt von zartschmelzender Schokolade.",
+          "allergene": "A · F · G · H",
+          "menge": "150 g",
+          "preis": "€ 12,50",
+          "foto": "/assets/img/schoko/krokant.jpg",
+          "fotoOffen": "/assets/img/schoko/krokant-offen.jpg"
+        },
+        {
+          "name": "Orangenschokolade mit Aranzini",
+          "text": "Herrlich aromatische Orangenschokolade mit Zartbitterschokolade und fruchtigen Aranzini.",
+          "allergene": "F · G",
+          "menge": "150 g",
+          "preis": "€ 10,50",
+          "foto": "/assets/img/schoko/orange.jpg",
+          "fotoOffen": "/assets/img/schoko/orange-offen.jpg"
+        },
+        {
+          "name": "Rubyschokolade mit Himbeere",
+          "text": "Naturrosafarbene, fruchtige Rubyschokolade mit weißer Schokolade und säuerlichen gefriergetrockneten Himbeeren.",
+          "allergene": "F · G",
+          "menge": "150 g",
+          "preis": "€ 10,50",
+          "foto": "/assets/img/schoko/ruby.jpg",
+          "fotoOffen": "/assets/img/schoko/ruby-offen.jpg"
+        }
+      ],
+      "preise": [
+        {
+          "groesse": "Krokant",
+          "zusatz": "150 g",
+          "preis": "€ 12,50"
+        },
+        {
+          "groesse": "Orange oder Ruby",
+          "zusatz": "150 g",
+          "preis": "€ 10,50"
+        }
+      ],
+      "foto": "/assets/img/schoko/krokant.jpg",
+      "fotoSchnitt": "/assets/img/schoko/krokant-offen.jpg",
+      "fotoAlt": "Bruchschokolade von Süßer Fink mit Bordeaux-Schleife"
     }
   ],
-  "wunschTitel": "Ihre Wunschtorte",
-  "wunschText": "Geburtstag, Taufe, Hochzeit oder ein ganz eigener Grund zu feiern: Ihre Wunschtorte planen wir gemeinsam, von der Füllung bis zur Dekoration. Handgemacht, einmalig, mit Goldmedaille.",
+  "wunschTitel": "Deine Wunschtorte",
+  "wunschText": "Geburtstag, Taufe, Hochzeit oder ein ganz eigener Grund zu feiern: Deine Wunschtorte planen wir gemeinsam, von der Füllung bis zur Dekoration. Handgemacht und einzigartig, so wie dein Fest.",
   "wunschExtras": [
     {
-      "titel": "Ihre Botschaft auf der Torte",
+      "titel": "Deine Botschaft auf der Torte",
       "text": "Handgeschrieben, in Schokolade.",
       "preis": "bis 5 Wörter € 7,50 · ab 6 Wörter € 9,-"
     },
@@ -233,7 +352,7 @@
     },
     {
       "titel": "Zahl oder Name ausgestochen",
-      "text": "Aus Fondant, in Ihrer Farbe.",
+      "text": "Aus Fondant, in deiner Farbe.",
       "preis": "ab € 5,-"
     },
     {
@@ -262,9 +381,9 @@
       "preis": "ab € 10,-"
     },
     {
-      "titel": "Essbarer Lebensmitteldruck",
-      "text": "Ihr Foto oder Motiv auf die Torte gedruckt, A4.",
-      "preis": "€ 20,-"
+      "titel": "Essbarer Fotodruck",
+      "text": "Dein Foto oder Motiv auf Fondant oder Esspapier, A4.",
+      "preis": "€ 12,-"
     },
     {
       "titel": "Kleinigkeiten dazu",
@@ -272,27 +391,27 @@
       "preis": "Erdbeeren € 2,- · Macarons € 2,50 je Stück"
     }
   ],
-  "wunschPreisSatz": "Mit laktosefreien Milchprodukten oder ohne glutenhaltige Zutaten: € 0,50 pro Portion, mindestens € 5. Weil in meiner Backstube auch mit Mehl gearbeitet wird, kann ich Spuren von Gluten nicht ausschließen. Sondergrößen wie Herz-, Buch- oder eckige Torten rechne ich Ihnen gerne aus.",
+  "wunschPreisSatz": "Mit laktosefreien Milchprodukten oder ohne glutenhaltige Zutaten: € 0,50 pro Portion, mindestens € 5. Weil in meiner Backstube auch mit Mehl gearbeitet wird, kann ich Spuren von Gluten nicht ausschließen. Sondergrößen wie Herz-, Buch- oder eckige Torten rechne ich dir gerne aus.",
   "wissenTitel": "Gut zu wissen",
   "wissen": [
     {
       "titel": "Vorbestellung",
-      "text": "Klassiker aus dem Sortiment: 4 Tage vorher. Ihre Wunschtorte: am besten 2 Wochen vor dem Fest. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen."
+      "text": "Klassiker aus dem Sortiment: 4 Tage vorher. Deine Wunschtorte: am besten 2 Wochen vor dem Fest. Es wird knapper? Frag gerne trotzdem, oft kann ich deinen Wunsch noch erfüllen."
     },
     {
       "titel": "Abholung",
-      "text": "Hintere Liesingbachstraße 25, 1100 Wien-Oberlaa. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr, das Zeitfenster wählen Sie gleich in der Anfrage."
+      "text": "Hintere Liesingbachstraße 25, 1100 Wien-Oberlaa. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr, das Zeitfenster wählst du gleich in der Anfrage."
     },
     {
       "titel": "Lieferung",
-      "text": "Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25. Auch zu Heurigen, Restaurants und zu Ihrer Location."
+      "text": "Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25. Auch zu Heurigen, Restaurants und zu deiner Location."
     },
     {
       "titel": "Besonderheiten",
-      "text": "Allergien, vegane Wünsche, eigene Ideen? Schreiben Sie es gerne dazu, vieles lässt sich anpassen."
+      "text": "Allergien, vegane Wünsche, eigene Ideen? Schreib es gerne dazu, vieles lässt sich anpassen."
     }
   ],
-  "allergenLegende": "Allergene: A Gluten · C Eier · F Soja · G Milch · H Schalenfrüchte. Der essbare Lebensmitteldruck kann Azofarbstoffe enthalten, welche die Aktivität und Aufmerksamkeit von Kindern beeinträchtigen können.",
+  "allergenLegende": "Allergene: A Gluten · C Eier · F Soja · G Milch · H Schalenfrüchte. Weil in meiner Backstube alle Zutaten verarbeitet werden, sind Spuren anderer Allergene möglich.",
   "faqTitel": "Häufige Fragen",
   "faq": [
     {
@@ -301,50 +420,54 @@
     },
     {
       "frage": "Wie weit im Voraus muss ich eine Torte bestellen?",
-      "antwort": "Klassiker aus dem Sortiment brauchen 4 Tage Vorlauf. Wunschtorten am besten 2 Wochen vor Ihrem Fest. Es wird knapper? Fragen Sie gerne trotzdem, oft kann ich Ihre Wünsche noch erfüllen."
+      "antwort": "Klassiker aus dem Sortiment brauchen 4 Tage Vorlauf, Wunschtorten am besten 2 Wochen vor deinem Fest. Es wird knapper? Frag gerne trotzdem, oft kann ich deinen Wunsch noch erfüllen."
     },
     {
       "frage": "Was kostet eine Torte bei Süßer Fink?",
-      "antwort": "Torten kosten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen beginnen bei € 27, Linzertorte bei € 8,50, Bruchschokolade bei € 10,50."
+      "antwort": "Torten kosten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Größere Torten rechne ich dir gerne aus. Moussetörtchen beginnen bei € 27, Linzertorte bei € 8,50, Bruchschokolade bei € 10,50."
     },
     {
       "frage": "Was kostet eine Wunschtorte?",
-      "antwort": "Ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Der Preis setzt sich aus zwei Teilen zusammen: die Torte selbst, je nachdem ob klassisch, in Buttercreme oder in Fondant, und das Dekor als eigener Posten. Beides steht mit Preisen auf dieser Seite. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen."
+      "antwort": "Ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Der Preis setzt sich aus zwei Teilen zusammen: die Torte selbst, je nachdem ob klassisch, in Buttercreme oder in Fondant, und das Dekor als eigener Posten. Beides steht mit Preisen auf dieser Seite. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen."
     },
     {
       "frage": "Für wie viele Personen reicht welche Tortengröße?",
-      "antwort": "Ich rechne in Portionen, nicht in Zentimetern. 6 Portionen passen für einen kleinen Kaffeetisch, 10 bis 16 für eine Familienfeier, 20 bis 35 für eine größere Feier. Ab 3 Portionen backe ich jede Größe auf Anfrage."
+      "antwort": "Ich rechne in Portionen, nicht in Zentimetern. 6 Portionen passen für einen kleinen Kaffeetisch, 10 bis 16 für eine Familienfeier, 20 bis 35 für eine größere Feier. Für Hochzeiten und große Feste backe ich auch Torten für 100 Gäste und mehr, gerne mehrstöckig. Kleinere Torten ab 3 Portionen gibt es auf Anfrage."
+    },
+    {
+      "frage": "Kann ich Torte und Kekse in einer Anfrage bestellen?",
+      "antwort": "Ja. In der Anfrage legst du einfach alles hinein, was du möchtest: eine oder mehrere Torten, Kekse, Gugelhupf oder Schokolade. Termin und Kontaktdaten gibst du am Ende nur einmal an."
     },
     {
       "frage": "Gibt es vegane Torten oder Rücksicht auf Allergien?",
-      "antwort": "Ja. Die Allergene stehen bei jedem Produkt, und viele Rezepte lassen sich anpassen. Schreiben Sie Ihre Besonderheiten einfach in die Anfrage."
+      "antwort": "Ja. Die Allergene stehen bei jedem Produkt, und viele Rezepte lassen sich anpassen. Schreib deine Besonderheiten einfach in die Anfrage."
     },
     {
-      "frage": "Wo kann ich abholen und liefern Sie auch?",
-      "antwort": "Abholung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa, von 9 bis 11 Uhr oder von 15 bis 18 Uhr. Lieferung bis 5 km € 10, bis 10 km € 20, bis 15 km € 25, darüber auf Anfrage. Auch direkt zum Heurigen oder zu Ihrer Location."
+      "frage": "Wo kann ich abholen und lieferst du auch?",
+      "antwort": "Abholung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa, von 9 bis 11 Uhr oder von 15 bis 18 Uhr. Lieferung bis 5 km € 10, bis 10 km € 20, bis 15 km € 25, darüber auf Anfrage. Auch direkt zum Heurigen oder zu deiner Location."
     },
     {
       "frage": "Was ist der Unterschied zwischen Klassikern und Wunschtorten?",
-      "antwort": "Die Klassiker sind meine festen Sorten mit fixen Preisen, die Sie hier im Sortiment finden. Eine Wunschtorte planen wir gemeinsam: Füllung, Größe, Dekoration und Motiv für Ihren Anlass."
+      "antwort": "Die Klassiker sind meine festen Sorten mit fixen Preisen, die du hier im Sortiment findest. Eine Wunschtorte planen wir gemeinsam: Füllung, Größe, Dekoration und Motiv für deinen Anlass."
     },
     {
       "frage": "Wer backt bei Süßer Fink?",
-      "antwort": "Anjuta Fink, gelernte Konditorin. Sie backt jede Torte selbst in ihrer Backstube in Wien-Oberlaa. Deshalb ist die Zahl der Torten pro Tag begrenzt."
+      "antwort": "Ich, Anjuta Fink. Ich bin Konditormeisterin und backe jede Torte selbst in meiner Backstube in Wien-Oberlaa. Süßer Fink ist ein geprüfter Meisterbetrieb. Deshalb ist die Zahl der Torten pro Tag begrenzt."
     }
   ],
-  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50, Teebäckerei ab € 18,50. Zu Weihnachten: Kekse im Goldkarton ab € 18,50 für 300 g, in der Keksdose ab € 22,50, Christstollen ab € 10,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Essbarer Fotodruck € 12 pro A4-Druck. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50. Zu Weihnachten: Kekse im Goldkarton ab € 18,50 für 300 g, in der Keksdose ab € 22,50, Christstollen ab € 10,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
   "wunschFoto": "/assets/img/torten/wunschtorte-hochzeit.jpg",
   "wunschFotoAlt": "Hochzeitstorte von Süßer Fink, als Wunschtorte gebacken",
   "platzhalterHinweis": "",
-  "rasterHinweis": "Alle Preise gelten für die Größe mit 6 Portionen. Größere Torten stehen in der Preistabelle.",
+  "rasterHinweis": "Die Preise auf den Karten gelten für 6 Portionen. Alle Größen findest du in der Preistabelle.",
   "wunschAnkerTitel": "Was eine Wunschtorte kostet",
   "wunschAnker": "ab € 6,50 pro Portion",
-  "wunschAnkerText": "Je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich Ihnen gleich im ersten Gespräch, ohne Überraschungen.",
+  "wunschAnkerText": "Je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen.",
   "wunschBasisTitel": "Die Basis",
   "wunschBasis": [
     {
       "titel": "Klassisch",
-      "text": "Wie meine Sorten im Sortiment, mit Dekor nach Ihrem Anlass.",
+      "text": "Wie meine Sorten im Sortiment, mit Dekor nach deinem Anlass.",
       "preis": "ab € 28,- für 6 Portionen"
     },
     {
@@ -359,7 +482,7 @@
     },
     {
       "titel": "Mehrstöckig",
-      "text": "Ab 20 Portionen, inklusive Stützen und abgedecktem Transportkarton.",
+      "text": "Ab 20 Portionen bis zur Hochzeitstorte für 100 Gäste und mehr, inklusive Stützen und abgedecktem Transportkarton.",
       "preis": "ab € 6,- pro Portion"
     }
   ],
@@ -367,25 +490,13 @@
   "weihnachten": {
     "an": true,
     "titel": "Weihnachtsbäckerei",
-    "intro": "Zehn Sorten aus meiner Backstube. Gerne stellen Sie sich Ihre Mischung selbst zusammen oder wählen einzelne Lieblingssorten.",
-    "sorten": [
-      "Vanillekipferl",
-      "Ischler",
-      "Linzeraugen",
-      "Pistazientaler",
-      "Linzerkipferl",
-      "Eisenbahner",
-      "Lebkuchen-Polos",
-      "Nougatschnitten",
-      "Schoko-Orangen-Neros",
-      "Marillensterne"
-    ],
-    "foto": "/assets/img/weihnachtsdose.jpg",
-    "fotoAlt": "Weihnachtliche Keksdose von Süßer Fink, gefüllt mit Teebäckerei",
+    "intro": "Zehn Sorten aus meiner Backstube. Schau dir jede Sorte an, leg deine Lieblinge in die Keksdose oder nimm einfach die bunte Mischung.",
+    "foto": "/assets/img/weihnachten/keksdose-offen.jpg",
+    "fotoAlt": "Weihnachtliche Keksdose von Süßer Fink, offen und mit Teebäckerei gefüllt",
     "packungen": [
       {
         "titel": "Kekse im Goldkarton",
-        "text": "Mischung nach Wunsch oder einzelne Sorten.",
+        "text": "Bunte Mischung oder deine Lieblingssorten.",
         "preise": [
           {
             "menge": "300 g",
@@ -399,11 +510,13 @@
             "menge": "1000 g",
             "preis": "€ 54,-"
           }
-        ]
+        ],
+        "foto": "/assets/img/weihnachten/goldkarton-offen.jpg",
+        "kurz": "Goldkarton"
       },
       {
         "titel": "In der Keksdose, zum Verschenken",
-        "text": "Die weihnachtlichen Dosen schützen die Kekse. So kommen sie heil zur Familie oder mit der Post zu Ihren Liebsten.",
+        "text": "Die weihnachtlichen Dosen schützen die Kekse. So kommen sie heil zur Familie oder mit der Post zu deinen Liebsten.",
         "preise": [
           {
             "menge": "250 g",
@@ -417,36 +530,152 @@
             "menge": "900 g",
             "preis": "€ 58,-"
           }
-        ]
+        ],
+        "foto": "/assets/img/weihnachten/keksdosen-drei.jpg",
+        "kurz": "Keksdose"
       }
     ],
     "dazuTitel": "Dazu aus der Backstube",
     "dazu": [
       {
         "name": "Christstollen",
-        "preis": "250 g € 10,50 · 500 g € 18,50"
+        "preise": [
+          {
+            "menge": "250 g",
+            "preis": "€ 10,50"
+          },
+          {
+            "menge": "500 g",
+            "preis": "€ 18,50"
+          }
+        ],
+        "foto": "/assets/img/weihnachten/stollen.jpg",
+        "fotoSchnitt": "/assets/img/weihnachten/stollen-verpackt.jpg",
+        "zweitesFoto": "verpackt"
       },
       {
         "name": "Zimtsterne",
-        "preis": "200 g € 12,50"
+        "preise": [
+          {
+            "menge": "200 g",
+            "preis": "€ 12,50"
+          }
+        ],
+        "foto": "/assets/img/weihnachten/zimtsterne.jpg",
+        "fotoSchnitt": "/assets/img/weihnachten/zimtsterne-verpackt.jpg",
+        "zweitesFoto": "verpackt"
       },
       {
         "name": "Elisenlebkuchen",
-        "preis": "150 g € 9,50"
+        "preise": [
+          {
+            "menge": "150 g",
+            "preis": "€ 9,50"
+          }
+        ],
+        "foto": "/assets/img/weihnachten/elisenlebkuchen.jpg",
+        "fotoSchnitt": "/assets/img/weihnachten/elisenlebkuchen-verpackt.jpg",
+        "zweitesFoto": "verpackt"
       },
       {
         "name": "Aranzini-Honiglebkuchen",
-        "preis": "150 g € 9,50"
-      },
-      {
-        "name": "Linzertorte",
-        "preis": "klein € 8,50 · groß € 14,50"
-      },
-      {
-        "name": "Wintertorten",
-        "preis": "Zimt-Mousse mit Bratapfel oder Maroni-Mousse mit Kirsche, ab € 27,-"
+        "preise": [
+          {
+            "menge": "150 g",
+            "preis": "€ 9,50"
+          }
+        ],
+        "foto": "/assets/img/weihnachten/aranzini.jpg",
+        "fotoSchnitt": "/assets/img/weihnachten/aranzini-verpackt.jpg",
+        "zweitesFoto": "verpackt"
       }
     ],
-    "hinweis": "Ich backe alles frisch auf Bestellung. Preise gültig für Weihnachten 2026."
+    "hinweis": "Ich backe alles frisch auf Bestellung. Preise gültig für Weihnachten 2026.",
+    "kicker": "Weihnachten 2026",
+    "highlightTitel": "Meine Weihnachtsbäckerei ist da",
+    "highlightText": "Zehn Sorten Kekse, Christstollen, Zimtsterne und Lebkuchen, alles frisch auf Bestellung gebacken. Stell dir deine Keksdose selbst zusammen.",
+    "kekse": [
+      {
+        "name": "Vanillekipferl",
+        "text": "Der Klassiker: mürb, nussig und in Vanillezucker gewälzt.",
+        "foto": "/assets/img/kekse/vanillekipferl.jpg",
+        "fotoAlt": "Vanillekipferl von Süßer Fink"
+      },
+      {
+        "name": "Ischler",
+        "text": "Zwei mürbe Mandeltaler mit Marmelade, halb in Schokolade getunkt.",
+        "foto": "/assets/img/kekse/ischler.jpg",
+        "fotoAlt": "Ischler von Süßer Fink"
+      },
+      {
+        "name": "Linzeraugen",
+        "text": "Mürber Linzerteig mit Ribiselmarmelade und Staubzucker obenauf.",
+        "foto": "/assets/img/kekse/linzeraugen.jpg",
+        "fotoAlt": "Linzeraugen von Süßer Fink"
+      },
+      {
+        "name": "Pistazientaler",
+        "text": "Zarte Taler mit gerösteten Pistazien und weißer Schokolade.",
+        "foto": "/assets/img/kekse/pistazientaler.jpg",
+        "fotoAlt": "Pistazientaler von Süßer Fink"
+      },
+      {
+        "name": "Linzerkipferl",
+        "text": "Gespritzte Kipferl aus Linzerteig, die Enden in Schokolade.",
+        "foto": "/assets/img/kekse/linzerkipferl.jpg",
+        "fotoAlt": "Linzerkipferl von Süßer Fink"
+      },
+      {
+        "name": "Eisenbahner",
+        "text": "Mürbteig mit Marzipanrand und fruchtiger Marmelade in der Mitte.",
+        "foto": "/assets/img/kekse/eisenbahner.jpg",
+        "fotoAlt": "Eisenbahner von Süßer Fink"
+      },
+      {
+        "name": "Lebkuchen-Polos",
+        "text": "Weicher Lebkuchen mit Füllung, in Schokolade gehüllt.",
+        "foto": "/assets/img/kekse/lebkuchen-polos.jpg",
+        "fotoAlt": "Lebkuchen-Polos von Süßer Fink"
+      },
+      {
+        "name": "Nougatschnitten",
+        "text": "Schichten aus Nussteig und feinem Nougat, in Schokolade.",
+        "foto": "/assets/img/kekse/nougatschnitten.jpg",
+        "fotoAlt": "Nougatschnitten von Süßer Fink"
+      },
+      {
+        "name": "Schoko-Orangen-Neros",
+        "text": "Schokoladiges Gebäck mit Orangenaroma und Schokoglasur.",
+        "foto": "/assets/img/kekse/schoko-orangen-neros.jpg",
+        "fotoAlt": "Schoko-Orangen-Neros von Süßer Fink"
+      },
+      {
+        "name": "Marillensterne",
+        "text": "Mürbe Sterne mit Marillenmarmelade, ein Stück Sommer im Advent.",
+        "foto": "/assets/img/kekse/marillensterne.jpg",
+        "fotoAlt": "Marillensterne von Süßer Fink"
+      }
+    ],
+    "kekseAllergene": "A · C · F · G · H",
+    "keksdoseTitel": "Deine Keksdose",
+    "keksdoseText": "Tipp bei jeder Sorte auf Plus, dann kommen 100 g davon in deine Dose. Oder nimm einfach die bunte Mischung aus allen zehn Sorten.",
+    "dazuHinweis": "Dazu passen die Linzertorte und die zwei Winterwunder aus meinen Moussetörtchen."
+  },
+  "tortenGroesseKurz": "Von 6 Portionen bis zur Torte für 100 Gäste",
+  "druck": {
+    "an": true,
+    "kicker": "Beliebt für jede Feier",
+    "titel": "Essbarer Fotodruck",
+    "text": "Dein Lieblingsfoto, ein Logo oder ein Motiv, gedruckt auf Fondant oder Esspapier. Perfekt für Geburtstag, Taufe, Jubiläum und jeden eigenen Grund zum Feiern. Ich gestalte dir die Torte mit Druck nach deinen Wünschen und berate dich gerne.",
+    "preis": "€ 12,-",
+    "preisZusatz": "pro A4-Druck auf deiner Torte",
+    "punkte": [
+      "Auf einer ganzen A4-Seite ist Platz für mehrere Fotos und Motive",
+      "Schick mir ein Word-Dokument, ein PDF oder einfach deine Fotos, ich passe alles an",
+      "Auch ohne Torte erhältlich, zum Selbst-Auflegen zuhause"
+    ],
+    "hinweis": "Der Lebensmitteldruck enthält Azofarbstoffe, welche die Aktivität und Aufmerksamkeit von Kindern beeinträchtigen können.",
+    "foto": "/assets/img/galerie/08-geburtstag.jpg",
+    "fotoAlt": "Geburtstagstorte von Süßer Fink mit essbarem Fotodruck"
   }
 }

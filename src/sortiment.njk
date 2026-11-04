@@ -26,27 +26,84 @@ eleventyComputed:
     <span class="script">{{ sortiment.heroKicker }}</span>
     <h1>{{ sortiment.heroTitel | safe }}</h1>
     <p>{{ sortiment.heroText }}</p>
+    <nav class="sprung" aria-label="Im Sortiment springen">
+      {% if sortiment.weihnachten.an %}<a href="#weihnachten" class="sprung-w">✦ Weihnachten</a>{% endif %}
+      <a href="#mousse">Moussetörtchen</a><a href="#torten">Torten</a><a href="#klein">Kleines</a><a href="#wunschtorten">Wunschtorte</a><a href="#fotodruck">Fotodruck</a>
+    </nav>
   </div>
 </header>
 
+{% set w = sortiment.weihnachten %}
+{% if w.an %}
+<section class="weihnachten" id="weihnachten">
+  <div class="wh-sterne" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker wh-kicker">✦ {{ w.kicker }} ✦</span>
+      <span class="script">{{ w.titel }}</span>
+      <div class="goldline"></div>
+      <p class="sub">{{ w.intro }}</p>
+    </div>
 
-<section>
+    <div id="keksdose" class="keksdose-sek">
+      <h2 class="kd-h">{{ w.keksdoseTitel }}</h2>
+      <p class="kd-intro">{{ w.keksdoseText }}</p>
+      <script>
+      window.SF_KEKSE = {
+        titel: {{ w.keksdoseTitel | dump | safe }},
+        kekse: {{ w.kekse | dump | safe }},
+        verpackungen: {{ anfrage.verpackungen | dump | safe }},
+        hinweisSorten: {{ anfrage.keksHinweisSorten | dump | safe }},
+        packungen: {{ w.packungen | dump | safe }},
+        schritt: {{ anfrage.keksSchritt or 100 }}
+      };
+      </script>
+      <div id="keksdoseBox">
+        <noscript>
+          <ul class="wh-sorten">{% for k in w.kekse %}<li>{{ k.name }}</li>{% endfor %}</ul>
+          <p class="center">Bestell deine Kekse gerne telefonisch unter <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a>.</p>
+        </noscript>
+      </div>
+      <p class="note">Allergene in der Weihnachtsbäckerei: {{ w.kekseAllergene }}. Frag mich gerne nach einer bestimmten Sorte.</p>
+    </div>
+
+    <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
+    <div class="dazu-grid">
+      {% for x in w.dazu %}
+      <div class="dz">
+        <div class="ph swap">
+          <img class="ganz" src="{{ x.foto }}" alt="{{ x.name }} von Süßer Fink" width="720" height="720" loading="lazy">
+          <img class="schnitt" src="{{ x.fotoSchnitt }}" alt="{{ x.name }}, verpackt" width="720" height="720" loading="lazy">
+          <button type="button" class="swap-btn" aria-pressed="false" data-label="Verpackt" data-zurueck="Offen"><span>Verpackt</span></button>
+        </div>
+        <h4>{{ x.name }}</h4>
+        <ul class="preiszeilen">
+          {% for q in x.preise %}
+          <li><span class="pz-g">{{ q.menge }}</span><span class="pz-p">{{ q.preis }}</span>
+            <button type="button" class="pz-add" aria-label="{{ x.name }} {{ q.menge }} in die Anfrage legen" data-korb-add='{{ {"name": x.name + " " + q.menge, "preis": q.preis | euro, "gruppe": "kekse"} | dump }}'>+</button></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">{{ w.dazuHinweis }} {{ w.hinweis }}</p>
+    <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Zur Anfrage</a>
+      <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>
+  </div>
+</section>
+{% endif %}
+
+<section id="mousse">
   <div class="wrap">
     <div class="sec-head">
       <span class="script">{{ sortiment.moussetitel }}</span>
       <div class="goldline"></div>
+      <p class="sub swap-tipp">Fahr mit der Maus über ein Foto oder tipp auf „Anschnitt“, dann siehst du die Torte von innen.</p>
     </div>
     <div class="pgrid">
       {% for m in sortiment.moussetoertchen %}
-      <a class="tk" href="/anfrage/?torte={{ ("Moussetörtchen " + m.name) | urlencode }}">
-        <span class="ph"><img src="{{ m.foto }}" alt="{{ m.fotoAlt }}" width="560" height="560" loading="lazy">{% if m.saison %}<span class="saison">Winter</span>{% endif %}</span>
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
-        <span class="nm">Moussetörtchen {{ m.name }}</span>
-        <span class="pr">{{ m.abPreis }}</span>
-        <span class="gr">{{ m.groessen }}</span>
-        <span class="de">{{ m.text }}</span>
-        <span class="al">Allergene {{ m.allergene }}</span>
-      </a>
+        {% set t = m %}{% set name = "Moussetörtchen " + m.name %}{% set anfrageName = "Moussetörtchen " + m.name %}
+        {% include "torte-karte.njk" %}
       {% endfor %}
     </div>
     <div class="prices">
@@ -58,34 +115,27 @@ eleventyComputed:
   </div>
 </section>
 
-<section id="torten" style="background:var(--porzellan);border-top:1px solid rgba(194,149,90,.3);border-bottom:1px solid rgba(194,149,90,.3)">
+<section id="torten" class="sek-porzellan">
   <div class="wrap">
     <div class="sec-head">
       <span class="script">{{ sortiment.tortenTitel }}</span>
       <div class="goldline"></div>
       <p class="sub">{{ sortiment.tortenSub }}</p>
     </div>
-    <div class="pgrid">
-      {% for t in sortiment.torten %}
-      <a class="tk" href="/anfrage/?torte={{ t.name | urlencode }}">
-        <span class="ph">{% if t.foto %}<img src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="560" height="560" loading="lazy">{% else %}<span class="ph-marke" aria-hidden="true"><img src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span>Foto folgt</span></span>{% endif %}</span>
-        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2z"/><path d="M13 10h4l4 3.5V16h-8z"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg></span>
-        <span class="nm">{{ t.name }}</span>
-        <span class="pr">{{ t.abPreis }}</span>
-        <span class="gr">{{ t.groessen }}</span>
-        <span class="de">{{ t.text }}</span>
-        <span class="al">Allergene {{ t.allergene }}</span>
-      </a>
+    <div class="pgrid pgrid-3">
+      {% for t0 in sortiment.torten %}
+        {% set t = t0 %}{% set name = t0.name %}{% set anfrageName = t0.name %}
+        {% include "torte-karte.njk" %}
       {% endfor %}
     </div>
-    {% if sortiment.platzhalterHinweis %}<p class="ph-note">{{ sortiment.platzhalterHinweis }}</p>{% endif %}
     <div class="prices">
       {% for p in sortiment.tortenPreise %}
       <div class="pp"><div class="n">{{ p.groesse }}</div><div class="v">{{ p.preis }}</div></div>
       {% endfor %}
+      <div class="pp pp-mehr"><div class="n">Mehr Gäste?</div><div class="v">bis 100 und mehr</div></div>
     </div>
     <p class="note">{{ sortiment.tortenHinweis }}</p>
-    <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Jetzt Torte anfragen</a></div>
+    <div class="center" style="margin-top:22px"><a href="/anfrage/?weg=klassiker" class="btn btn-primary">Torte anfragen</a></div>
   </div>
 </section>
 
@@ -95,52 +145,77 @@ eleventyComputed:
       <span class="script">{{ sortiment.kleinTitel }}</span>
       <div class="goldline"></div>
     </div>
-    <div class="duo">
+    <div class="klein-grid">
       {% for k in sortiment.klein %}
-      <div class="box">
-        <div>
-          {% if k.neu %}<span class="tagneu">Neu</span>{% endif %}
+      <article class="kl" id="{{ k.id }}">
+        <div class="ph{% if k.fotoSchnitt %} swap{% endif %}"{% if k.varianten %} data-fenster="fenster-{{ k.id }}" role="button" tabindex="0" aria-label="Alle Sorten {{ k.name }} ansehen"{% endif %}>
+          <img class="ganz" src="{{ k.foto }}" alt="{{ k.fotoAlt }}" width="720" height="720" loading="lazy">
+          {% if k.fotoSchnitt %}<img class="schnitt" src="{{ k.fotoSchnitt }}" alt="{{ k.name }}{% if k.varianten %}, offen{% else %}, angeschnitten{% endif %}" width="720" height="720" loading="lazy">{% endif %}
+          {% if k.neu %}<span class="saison">Neu</span>{% endif %}
+          {% if k.varianten %}<span class="kl-alle">3 Sorten ansehen</span>{% endif %}
+        </div>
+        <div class="kl-body">
           <h3>{{ k.name }}</h3>
           <p>{{ k.text }}</p>
-          <div class="pr">{{ k.preis }}</div>
-          <div style="font-size:.7rem;letter-spacing:.1em;color:var(--gold);font-weight:600;margin-top:8px">Allergene {{ k.allergene }}</div>
+          {% if k.sorten %}
+          <details class="kl-sorten"><summary>Die vier Sorten</summary>
+            <ul>{% for s in k.sorten %}<li><b>{{ s.name }}</b> {{ s.text }} <small>Allergene {{ s.allergene }}</small></li>{% endfor %}</ul>
+          </details>
+          {% endif %}
+          {% if k.varianten %}
+            <button type="button" class="btn btn-ghost kl-fenster" data-fenster="fenster-{{ k.id }}">Alle drei Sorten ansehen</button>
+          {% else %}
+          {% if k.sorten %}
+          <label class="kl-sel-l" for="sorte-{{ k.id }}">Sorte</label>
+          <select id="sorte-{{ k.id }}" class="kl-sel">{% for s in k.sorten %}<option>{{ s.name | replace("-Gugelhupf","") }}</option>{% endfor %}<option>gemischt</option></select>
+          {% endif %}
+          <ul class="preiszeilen">
+            {% for q in k.preise %}
+            <li><span class="pz-g">{{ q.groesse }}{% if q.zusatz %}<small>{{ q.zusatz }}</small>{% endif %}</span><span class="pz-p">{{ q.preis }}</span>
+              <button type="button" class="pz-add" aria-label="{{ k.name }} {{ q.groesse }} in die Anfrage legen"
+                data-korb-add='{{ {"name": k.name + " " + q.groesse, "preis": q.preis | euro, "sorteVon": ("sorte-" + k.id) if (k.sorten and q.groesse != "Mini-Quartett") else ""} | dump }}'>+</button></li>
+            {% endfor %}
+          </ul>
+          <span class="al">Allergene {{ k.allergene }}</span>
+          {% endif %}
         </div>
-        {% if k.foto %}<img src="{{ k.foto }}" alt="{{ k.fotoAlt }}" loading="lazy">{% endif %}
-      </div>
+      </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-{% set w = sortiment.weihnachten %}
-{% if w.an %}
-<section class="weihnachten" id="weihnachten">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="script">{{ w.titel }}</span>
-      <div class="goldline"></div>
-      <p class="sub">{{ w.intro }}</p>
-    </div>
-    <div class="wh-top">
-      <img src="{{ w.foto }}" alt="{{ w.fotoAlt }}" width="720" height="720" loading="lazy">
-      <ul class="wh-sorten">{% for x in w.sorten %}<li>{{ x }}</li>{% endfor %}</ul>
-    </div>
-    <div class="duo wh-pack">
-      {% for p in w.packungen %}
-      <div class="box"><div>
-        <h3>{{ p.titel }}</h3><p>{{ p.text }}</p>
-        <div class="wh-preise">{% for q in p.preise %}<div><span>{{ q.menge }}</span><strong>{{ q.preis }}</strong></div>{% endfor %}</div>
-      </div></div>
+{# Fenster: alle Sorten der Bruchschokolade #}
+{% for k in sortiment.klein %}{% if k.varianten %}
+<dialog class="fenster" id="fenster-{{ k.id }}" aria-labelledby="fenster-{{ k.id }}-t">
+  <div class="fenster-in">
+    <button type="button" class="fenster-x" data-fenster-zu aria-label="Fenster schließen">×</button>
+    <span class="kicker">{{ k.name }}</span>
+    <h2 id="fenster-{{ k.id }}-t">Such dir deine Sorte aus</h2>
+    <p class="fenster-sub">Fahr über das Foto oder tipp auf „Offen“, dann siehst du die Schokolade ausgepackt.</p>
+    <div class="var-grid">
+      {% for v in k.varianten %}
+      <div class="var">
+        <div class="ph swap">
+          <img class="ganz" src="{{ v.foto }}" alt="{{ v.name }}, verpackt mit Schleife" width="720" height="720" loading="lazy">
+          <img class="schnitt" src="{{ v.fotoOffen }}" alt="{{ v.name }}, ausgepackt" width="720" height="720" loading="lazy">
+          <button type="button" class="swap-btn" aria-pressed="false" data-label="Offen" data-zurueck="Verpackt"><span>Offen</span></button>
+        </div>
+        <h3>{{ v.name }}</h3>
+        <p>{{ v.text }}</p>
+        <div class="var-preis"><span>{{ v.menge }}</span><b>{{ v.preis }}</b></div>
+        <span class="al">Allergene {{ v.allergene }}</span>
+        <div class="var-add">
+          <div class="mini-step"><button type="button" data-stepper="m-{{ loop.index }}" data-d="-" aria-label="weniger">−</button><input id="m-{{ loop.index }}" value="1" inputmode="numeric" aria-label="Anzahl {{ v.name }}" readonly><button type="button" data-stepper="m-{{ loop.index }}" data-d="+" aria-label="mehr">+</button></div>
+          <button type="button" class="btn btn-primary var-btn" data-korb-add='{{ {"name": v.name + " " + v.menge, "preis": v.preis | euro, "mengeVon": "m-" + loop.index} | dump }}'>In die Anfrage</button>
+        </div>
+      </div>
       {% endfor %}
     </div>
-    <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
-    <ul class="wh-dazu">{% for d in w.dazu %}<li><span>{{ d.name }}</span><span>{{ d.preis }}</span></li>{% endfor %}</ul>
-    <p class="note">{{ w.hinweis }}</p>
-    <div class="center" style="margin-top:22px"><a href="/anfrage/?weg=kekse" class="btn btn-primary">Weihnachtsbäckerei anfragen</a>
-      <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>
+    <div class="fenster-fuss"><a href="/anfrage/" class="btn btn-ghost">Zur Anfrage</a></div>
   </div>
-</section>
-{% endif %}
+</dialog>
+{% endif %}{% endfor %}
 
 <section class="anlass" id="wunschtorten">
   <div class="wrap">
@@ -150,8 +225,7 @@ eleventyComputed:
     </div>
     <div class="inner">
       {% if sortiment.wunschFoto %}<img src="{{ sortiment.wunschFoto }}" alt="{{ sortiment.wunschFotoAlt }}"
-        width="560" height="560" loading="lazy"
-        style="width:220px;height:220px;object-fit:contain;background:#fff;border:1px solid rgba(194,149,90,.28);display:block;margin:0 auto 22px">{% endif %}
+        width="560" height="560" loading="lazy" class="wunsch-foto">{% endif %}
       <p>{{ sortiment.wunschText }}</p>
 
       <div class="anker">
@@ -159,7 +233,25 @@ eleventyComputed:
         <div class="zahl">{{ sortiment.wunschAnker }}</div>
         <p>{{ sortiment.wunschAnkerText }}</p>
       </div>
+    </div>
 
+    {% set dr = sortiment.druck %}
+    {% if dr.an %}
+    <div class="druck" id="fotodruck">
+      <div class="druck-bild"><img src="{{ dr.foto }}" alt="{{ dr.fotoAlt }}" width="640" height="640" loading="lazy"><span class="druck-badge"><b>{{ dr.preis }}</b><small>pro A4-Druck</small></span></div>
+      <div class="druck-text">
+        <span class="kicker">{{ dr.kicker }}</span>
+        <h2>{{ dr.titel }}</h2>
+        <p>{{ dr.text }}</p>
+        <ul class="druck-punkte">{% for x in dr.punkte %}<li>{{ x }}</li>{% endfor %}</ul>
+        <div class="druck-preis">{{ dr.preis }} <small>{{ dr.preisZusatz }}</small></div>
+        <div class="druck-btns"><a href="/anfrage/?weg=wunsch&druck=1" class="btn btn-primary">Torte mit Fotodruck anfragen</a><a href="/kontakt/?betreff=Fotodruck" class="btn btn-ghost">Nur den Druck bestellen</a></div>
+        <p class="druck-hinweis">{{ dr.hinweis }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="inner">
       <h3 class="blocktitel">{{ sortiment.wunschBasisTitel }}</h3>
       <div class="extras">
         {% for b in sortiment.wunschBasis %}
@@ -170,11 +262,11 @@ eleventyComputed:
       <h3 class="blocktitel">{{ sortiment.wunschDekorTitel }}</h3>
       <div class="extras">
         {% for e in sortiment.wunschExtras %}
-        <div class="extra"><h3>{{ e.titel }}</h3><p>{{ e.text }}</p><div class="pr">{{ e.preis }}</div></div>
+        <div class="extra{% if e.titel == 'Essbarer Fotodruck' %} extra-hl{% endif %}"><h3>{{ e.titel }}</h3><p>{{ e.text }}</p><div class="pr">{{ e.preis }}</div></div>
         {% endfor %}
       </div>
       <p style="font-size:.95rem">{{ sortiment.wunschPreisSatz }}</p>
-      <div style="margin-top:22px"><a href="/anfrage/?weg=wunsch" class="btn btn-primary">Wunschtorte anfragen</a></div>
+      <div style="margin-top:22px"><a href="/anfrage/?weg=wunsch" class="btn btn-primary">Wunschtorte anfragen</a> <a href="/galerie/" class="btn btn-ghost">Ideen in der Galerie</a></div>
     </div>
   </div>
 </section>
@@ -208,7 +300,7 @@ eleventyComputed:
     </details>
     {% endfor %}
     <div class="center" style="margin-top:30px">
-      <a href="/anfrage/" class="btn btn-primary">Noch eine Frage? Schreiben Sie mir</a>
+      <a href="/kontakt/" class="btn btn-primary">Noch eine Frage? Schreib mir</a>
     </div>
   </div>
 </section>

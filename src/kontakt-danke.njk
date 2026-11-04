@@ -1,0 +1,26 @@
+---
+layout: base.njk
+seiteName: "Danke"
+permalink: /kontakt/danke/
+noindex: true
+eleventyComputed:
+  seoTitel: "Danke für deine Nachricht · Süßer Fink"
+  seoBeschreibung: "Deine Nachricht ist bei Anjuta Fink angekommen."
+---
+<section>
+  <div class="wrap-narrow">
+    <div class="box">
+      <div class="success">
+        <div class="medal medal-ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 24l7 7 13-14"/></svg></div>
+        <span class="script">Vielen Dank!</span>
+        <h1>{{ kontakt.dankeTitel }}</h1>
+        <p>{{ kontakt.dankeText }}</p>
+        <p style="font-size:.88rem;opacity:.8">Falls es eilig ist, ruf mich gerne an: <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a></p>
+        <div class="danke-btns">
+          <a href="/" class="btn btn-ghost">Zur Startseite</a>
+          <a href="/galerie/" class="btn btn-primary">Galerie ansehen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

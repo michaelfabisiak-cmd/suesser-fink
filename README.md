@@ -165,3 +165,20 @@ dass `data-netlify="true"` und das versteckte Feld `form-name` im HTML stehen.
 - Du-Form, Ich-Perspektive, warm und konkret.
 - Keine Gedankenstriche in Kundentexten. Punkt oder Beistrich.
 - Zahlen statt Adjektive.
+
+---
+
+## Stand 04.11.2026: Anfragekorb, Galerie, Kontakt
+
+- **`src/assets/js/korb.js`** ist der gemeinsame Anfragekorb (`window.SFKorb`). Er gilt auf allen Seiten:
+  Zähler im Menü, Keksdose und Plus-Knöpfe im Sortiment, Schokoladen-Fenster, Foto-Wechsel ganze Torte / Anschnitt.
+  Gespeichert wird nur die Auswahl im Local Storage des Browsers (`sf-korb-v1`, 21 Tage), Kontaktdaten nur im Session Storage.
+- **`src/assets/js/anfrage.js`** baut auf dem Korb auf: Auswahl → „In die Anfrage legen“ → Übersicht mit „+ Noch etwas dazu“ →
+  Termin → Kontakt → Prüfen. Eine Mail an Anjuta mit allen Positionen (Feld „Auswahl“ und „Zusammenfassung“).
+  Die Danke-Seite leert den Korb nach dem Absenden.
+- **Foto-Wechsel:** jede Karte mit `foto` und `fotoSchnitt` in `sortiment.json` wechselt beim Drüberfahren, am Handy über den Knopf „Anschnitt“.
+- **Neue Seiten:** `/galerie/` (Daten in `galerie.json`, Fotos in `assets/img/galerie/`), `/kontakt/` mit Netlify-Formular `kontakt`
+  (Daten in `kontakt.json`), `/kontakt/danke/`.
+- **Redaktions-Portal:** `src/admin/config.yml` wird mit `python3 tools/gencfg.py .` aus den JSON-Dateien erzeugt.
+  Nach jeder neuen Datenstruktur neu ausführen, sonst löscht das Portal beim Speichern unbekannte Felder.
+- **Nach Weihnachten:** `sortiment.json → weihnachten.an` auf `false` und `startseite.json → neuAn` auf `false`.

@@ -1,38 +1,38 @@
 {
   "seoTitel": "Torten mit weniger Zucker in Wien-Oberlaa · Süßer Fink",
-  "seoBeschreibung": "Weniger Zucker, doppelter Geschmack. Auftragskonditorei in Wien-Oberlaa: Torten ab € 28, Wunschtorten auf Bestellung. Jetzt online anfragen.",
+  "seoBeschreibung": "Weniger Zucker, voller Geschmack. Meisterbetrieb in Wien-Oberlaa: Torten ab € 28, Wunschtorten und Weihnachtsbäckerei auf Bestellung. Jetzt online anfragen.",
   "heroKicker": "Auftragskonditorei in Wien-Oberlaa",
-  "heroTitel": "Weniger Zucker,<br>doppelter Geschmack.",
-  "heroSiegel": "Handgemacht in Oberlaa · seit 2024",
-  "heroText": "Ich bin Anjuta Fink. In meiner Backstube in Oberlaa backe ich Torten, bei denen man die Frucht noch schmeckt und nicht nur die Süße. Meine Klassiker finden Sie im Sortiment, Ihre Wunschtorte backe ich genau für Ihren Anlass.",
+  "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
+  "heroSiegel": "Geprüfter Meisterbetrieb · handgemacht in Oberlaa",
+  "heroText": "Ich bin Anjuta Fink, Konditormeisterin. In meiner Backstube in Oberlaa backe ich Torten, bei denen man die Frucht noch schmeckt und nicht nur die Süße. Meine Klassiker findest du im Sortiment, deine Wunschtorte backe ich genau für deinen Anlass.",
   "heroFoto": "/assets/img/anjuta-fink.png",
-  "heroFotoAlt": "Anjuta Fink, Konditorin der Auftragskonditorei Süßer Fink in Wien-Oberlaa",
+  "heroFotoAlt": "Anjuta Fink, Konditormeisterin von Süßer Fink in Wien-Oberlaa",
   "neuAn": true,
-  "neuKicker": "Zu Weihnachten",
-  "neuTitel": "Weihnachtsbäckerei",
-  "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Ihre Mischung stellen Sie sich selbst zusammen, im Goldkarton oder in der weihnachtlichen Keksdose zum Verschenken.",
+  "neuKicker": "Weihnachten 2026",
+  "neuTitel": "Meine Weihnachtsbäckerei ist da",
+  "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Stell dir deine Keksdose selbst zusammen oder nimm die bunte Mischung, dazu Christstollen, Zimtsterne und Lebkuchen.",
   "neuPreis": "ab € 18,50",
   "neuPreisZusatz": "300 g im Goldkarton · in der Keksdose ab € 22,50",
-  "neuFoto": "/assets/img/weihnachtsdose.jpg",
-  "neuFotoAlt": "Weihnachtliche Keksdose von Süßer Fink mit Teebäckerei",
+  "neuFoto": "/assets/img/weihnachten/keksdose-offen.jpg",
+  "neuFotoAlt": "Weihnachtliche Keksdose von Süßer Fink, offen und gefüllt mit Teebäckerei",
   "bestellSchritte": [
     {
-      "titel": "Anlass",
-      "text": "Geburtstag, Taufe, Hochzeit oder einfach so."
-    },
-    {
-      "titel": "Größe und Geschmack",
-      "text": "Von 3 bis 35 Portionen, innen wie außen nach Ihrem Wunsch."
+      "titel": "Auswählen",
+      "text": "Torte, Wunschtorte, Kekse oder etwas Kleines. Leg alles in deine Anfrage."
     },
     {
       "titel": "Wunschtermin",
-      "text": "Sie sagen mir, wann Sie die Torte brauchen, den Termin bestätige ich persönlich."
+      "text": "Sag mir, wann du es brauchst, und ob du abholst oder ich liefern soll."
+    },
+    {
+      "titel": "Bestätigung",
+      "text": "Ich melde mich persönlich mit Preis und bestätige dir den Termin."
     }
   ],
   "bestellHinweis": "Dauert keine 2 Minuten. Ich melde mich spätestens am nächsten Werktag.",
-  "antwortBlock": "Süßer Fink ist eine Auftragskonditorei in Wien-Oberlaa. Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
+  "antwortBlock": "Süßer Fink ist ein Meisterbetrieb in Wien-Oberlaa. Konditormeisterin Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit, auch für 100 Gäste und mehr. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
   "neuLink": "/sortiment/#weihnachten",
-  "neuButton": "Sorten und Preise ansehen",
+  "neuButton": "Keksdose zusammenstellen",
   "vorteile": [
     {
       "icon": "herz",
@@ -41,7 +41,7 @@
     },
     {
       "icon": "haus",
-      "titel": "Aus meiner Backstube",
+      "titel": "Geprüfter Meisterbetrieb",
       "text": "Jede Torte backe ich selbst, von Hand"
     },
     {
@@ -55,30 +55,30 @@
       "text": "Abholung 9 bis 11 und 15 bis 18 Uhr"
     }
   ],
-  "sortimentTitel": "Was darf ich für Sie backen?",
-  "sortimentText": "Vier Wege zu Ihrer Bestellung. Tippen Sie an, was passt, dann sehen Sie Sorten und Preise.",
+  "sortimentTitel": "Was darf ich für dich backen?",
+  "sortimentText": "Tipp an, was passt, dann siehst du Sorten und Preise. In eine Anfrage passt auch alles zusammen.",
   "kategorien": [
+    {
+      "icon": "stern",
+      "titel": "Weihnachtsbäckerei",
+      "text": "Zehn Sorten Kekse für deine Keksdose, Stollen und Lebkuchen.",
+      "preis": "ab € 18,50",
+      "link": "/sortiment/#weihnachten",
+      "saison": true
+    },
     {
       "icon": "torte",
       "titel": "Torten und Moussetörtchen",
-      "text": "Meine Klassiker mit fixen Preisen, von 6 bis 35 Personen.",
+      "text": "Meine Klassiker mit fixen Preisen, von 6 Portionen bis zur großen Feier.",
       "preis": "ab € 27,-",
       "link": "/sortiment/#torten"
     },
     {
       "icon": "wunsch",
-      "titel": "Ihre Wunschtorte",
-      "text": "Für Geburtstag, Taufe oder Hochzeit. Wir planen sie gemeinsam.",
+      "titel": "Deine Wunschtorte",
+      "text": "Für Geburtstag, Taufe oder Hochzeit, auch mit essbarem Fotodruck.",
       "preis": "ab € 6,50 pro Portion",
       "link": "/sortiment/#wunschtorten"
-    },
-    {
-      "icon": "stern",
-      "titel": "Weihnachtsbäckerei",
-      "text": "Zehn Sorten Kekse, Stollen und Lebkuchen.",
-      "preis": "ab € 18,50",
-      "link": "/sortiment/#weihnachten",
-      "saison": true
     },
     {
       "icon": "gugelhupf",
@@ -91,7 +91,7 @@
   "ueberTitel": "Warum weniger Zucker?",
   "ueberFoto": "/assets/img/backstube.jpg",
   "ueberFotoAlt": "Anjuta Fink in ihrer Backstube in Wien-Oberlaa",
-  "bewertungTitel": "Das sagen meine Kundinnen",
+  "bewertungTitel": "Das sagen meine Kundinnen und Kunden",
   "aktuellTitel": "Aktuelles aus der Backstube",
   "fakten": [
     {
@@ -108,7 +108,7 @@
     },
     {
       "k": "Preise",
-      "v": "Torten ab € 28 für 6 Personen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion"
+      "v": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion, Torten für 100 Gäste und mehr auf Anfrage"
     },
     {
       "k": "Lieferung",
@@ -116,7 +116,17 @@
     },
     {
       "k": "Bestellen",
-      "v": "online über die Anfrage, telefonisch oder per E-Mail"
+      "v": "online über die Anfrage, über das Kontaktformular, telefonisch oder per E-Mail"
     }
+  ],
+  "galerieTitel": "Torten, die schon gefeiert wurden",
+  "galerieText": "Ein kleiner Blick in meine Galerie: Geburtstage, Taufen, Hochzeiten.",
+  "galerieAuswahl": [
+    "09-geburtstag",
+    "22-taufe",
+    "10-geburtstag",
+    "31-feste",
+    "05-geburtstag",
+    "27-taufe"
   ]
 }
