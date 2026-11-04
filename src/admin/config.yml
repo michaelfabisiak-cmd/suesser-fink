@@ -974,6 +974,12 @@ collections:
       - name: zitat
         label: Zitat
         widget: string
+      - name: foto
+        label: Foto
+        widget: image
+      - name: fotoAlt
+        label: Was ist auf dem Foto zu sehen?
+        widget: string
       collapsed: true
 - name: bewertungen
   label: Bewertungen

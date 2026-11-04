@@ -67,7 +67,8 @@ eleventyComputed:
 <section class="ballett" aria-labelledby="ballettTitel">
   <div class="wrap">
     <div class="ballett-in">
-      <div>
+      {% if bl.foto %}<div class="ballett-bild"><img src="{{ bl.foto }}" alt="{{ bl.fotoAlt }}" width="532" height="355" loading="lazy"></div>{% endif %}
+      <div class="ballett-text">
         <span class="kicker">{{ bl.kicker }}</span>
         <h2 id="ballettTitel">{{ bl.titel }}</h2>
         <p>{{ bl.text }}</p>

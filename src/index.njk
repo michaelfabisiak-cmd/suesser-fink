@@ -25,27 +25,6 @@ eleventyComputed:
   </div>
 </header>
 
-{# 2 · Saison-Highlight, steht in der Weihnachtszeit ganz oben #}
-{% if startseite.neuAn and sortiment.weihnachten.an %}
-<section class="highlight hl-weihnachten" id="weihnachten">
-  <div class="wrap">
-    <div class="hl-in">
-      <div class="hl-bild"><span class="hl-stern" aria-hidden="true">✦</span><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="720" height="720"></div>
-      <div class="hl-text">
-        <span class="kicker">{{ startseite.neuKicker }}</span>
-        <h2>{{ startseite.neuTitel }}</h2>
-        <p>{{ startseite.neuText }}</p>
-        <div class="hl-preis">{{ startseite.neuPreis }} <small>{{ startseite.neuPreisZusatz }}</small></div>
-        <div class="hl-btns">
-          <a href="{{ startseite.neuLink or '/sortiment/' }}" class="btn btn-primary">{{ startseite.neuButton or 'Mehr erfahren' }}</a>
-          <a href="/anfrage/?weg=kekse" class="btn btn-ghost">Gleich vorbestellen</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
-
 {# 2 · Vorteile als ruhiges Band #}
 <section class="vorteile" aria-label="Das zeichnet Süßer Fink aus">
   <div class="wrap">
@@ -81,6 +60,27 @@ eleventyComputed:
     </div>
   </div>
 </section>
+
+{# 4 · Saison-Hinweis: ruhig, nach den Kategorien #}
+{% if startseite.neuAn and sortiment.weihnachten.an %}
+<section class="highlight hl-weihnachten" id="weihnachten">
+  <div class="wrap">
+    <div class="hl-in">
+      <div class="hl-bild"><img src="{{ startseite.neuFoto }}" alt="{{ startseite.neuFotoAlt }}" loading="lazy" width="720" height="720"></div>
+      <div class="hl-text">
+        <span class="kicker">{{ startseite.neuKicker }}</span>
+        <h2>{{ startseite.neuTitel }}</h2>
+        <p>{{ startseite.neuText }}</p>
+        <div class="hl-preis">{{ startseite.neuPreis }} <small>{{ startseite.neuPreisZusatz }}</small></div>
+        <div class="hl-btns">
+          <a href="{{ startseite.neuLink or '/sortiment/' }}" class="btn btn-primary">{{ startseite.neuButton or 'Mehr erfahren' }}</a>
+          <a href="/anfrage/?weg=kekse" class="hl-link">oder gleich vorbestellen &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 
 {# 5 · Über Anjuta #}
 <section class="start-sek ueber-teaser">

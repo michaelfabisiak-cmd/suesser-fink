@@ -1174,3 +1174,25 @@ nav a{white-space:nowrap}
   .kd-mbar button{border:0;background:var(--gold);color:#fff;border-radius:999px;padding:10px 16px;font:600 .88rem 'Jost',sans-serif;cursor:pointer}
   #afKeksdose .kd-mbar{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+
+/* --- 04.11. nachmittags: Ballett mit Foto, Weihnachten auf der Startseite leiser --- */
+.ballett-in{grid-template-columns:1fr 1fr;text-align:left;max-width:900px;gap:34px;align-items:center}
+.ballett-bild{position:relative}
+.ballett-bild::before{content:"";position:absolute;left:6%;right:6%;bottom:2%;height:55%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(194,149,90,.22),transparent 70%)}
+.ballett-bild img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(51,32,27,.18))}
+@media(max-width:700px){.ballett-in{grid-template-columns:1fr;text-align:center}.ballett-bild img{max-width:340px;margin:0 auto}}
+
+.hl-weihnachten{padding:0 0 70px}
+.hl-weihnachten .hl-in{grid-template-columns:300px 1fr;background:var(--porzellan);color:var(--ink);border:1px solid rgba(194,149,90,.45);border-radius:22px;max-width:860px;margin:0 auto}
+.hl-weihnachten .hl-bild{background:#fff;border-right:1px solid rgba(194,149,90,.25)}
+.hl-weihnachten .hl-text{padding:30px 34px}
+.hl-weihnachten .hl-text .kicker{color:var(--gold)}
+.hl-weihnachten .hl-text h2{color:var(--bordeaux);font-size:clamp(1.6rem,3vw,2rem);margin-bottom:8px}
+.hl-weihnachten .hl-text p{opacity:.88;font-size:.95rem}
+.hl-weihnachten .hl-preis{font-size:1.5rem;color:var(--bordeaux);margin:12px 0 16px}
+.hl-weihnachten .hl-preis small{color:var(--ink);opacity:.7}
+.hl-weihnachten .hl-btns{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.hl-link{color:var(--bordeaux);font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--gold)}
+@media(max-width:760px){.hl-weihnachten .hl-in{grid-template-columns:1fr}.hl-weihnachten .hl-bild{border-right:0;border-bottom:1px solid rgba(194,149,90,.25)}.hl-weihnachten .hl-bild img{max-height:260px;object-fit:contain}}
+.hl-weihnachten .btn-primary{background:var(--bordeaux);color:var(--porzellan)}
+.ballett-bild img{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
