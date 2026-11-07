@@ -28,22 +28,54 @@
   var tortenTabelle = (SO.tortenPreise || []).map(function (p) { return { n: num(p.groesse), p: num(p.preis) }; });
   var mousseTabelle = (SO.moussePreise || []).map(function (p) { return { n: num(p.groesse), p: num(p.preis) }; });
   function groessenAus(text, tabelle) {
+    if (!text || !/\d/.test(String(text))) return tabelle.slice(); /* nichts angegeben: alle Größen */
     var t = String(text).split(',')[0];
     if (/bis/.test(t)) { var z = (t.match(/\d+/g) || []).map(Number); return tabelle.filter(function (r) { return r.n >= z[0] && r.n <= z[1]; }); }
     var zahlen = (String(text).match(/\d+/g) || []).map(Number);
     return tabelle.filter(function (r) { return zahlen.indexOf(r.n) > -1; });
   }
   var SORTEN = [];
-  (SO.torten || []).forEach(function (t) { SORTEN.push({ name: t.name, typ: 'Torte', foto: t.foto, text: t.text, preise: groessenAus(t.groessen, tortenTabelle) }); });
-  (SO.moussetoertchen || []).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, kurz: m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
+  function aktiv(x) { return x && !x.aus && x.name; }
+  (SO.torten || []).filter(aktiv).forEach(function (t) { SORTEN.push({ name: t.name, typ: 'Torte', foto: t.foto, text: t.text, preise: groessenAus(t.groessen, tortenTabelle) }); });
+  (SO.moussetoertchen || []).filter(aktiv).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, kurz: m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
   var BERATUNG = { name: 'Sorte noch offen, bitte beraten', typ: 'Torte', preise: tortenTabelle, beratung: true };
   function sorteNach(name) { for (var i = 0; i < SORTEN.length; i++) if (SORTEN[i].name === name) return SORTEN[i]; return name === BERATUNG.name ? BERATUNG : null; }
   var weihnachtenAn = !!(SO.weihnachten && SO.weihnachten.an);
   var KEKSDATEN = weihnachtenAn ? {
-    kekse: SO.weihnachten.kekse || [], packungen: SO.weihnachten.packungen || []
+    kekse: (SO.weihnachten.kekse || []).filter(aktiv), packungen: SO.weihnachten.packungen || []
   } : null;
-  function kleinGruppen() { return (A.klein || []).filter(function (g) { return !(g.nurOhneWeihnachten && weihnachtenAn); }); }
-  var BACKSTUBE = weihnachtenAn ? ((A.kekse || [])[2] || null) : null;
+  /* „Etwas Kleines“ kommt direkt aus dem Sortiment (eine einzige Stelle zum Pflegen).
+     Dazu kommen nur Gruppen aus anfrage.json, die es im Sortiment nicht gibt (z. B. Teebäckerei außerhalb der Saison). */
+  function kleinAusSortiment() {
+    return (SO.klein || []).filter(aktiv).map(function (k) {
+      if (k.varianten && k.varianten.length) {
+        return { gruppe: k.name, foto: k.foto, hinweis: k.varianten[0].menge ? k.varianten[0].menge + ' je Sorte' : '',
+          artikel: k.varianten.filter(aktiv).map(function (v) { return { name: v.name, preis: num(v.preis), foto: v.foto }; }) };
+      }
+      var g = { gruppe: k.name, foto: k.foto, artikel: (k.preise || []).filter(function (q) { return q.preis; }).map(function (q) {
+        var n = k.name + (q.groesse && (k.preise.length > 1 || q.groesse !== k.name) ? ' ' + q.groesse : '') + (q.zusatz ? ' (' + q.zusatz + ')' : '');
+        return { name: n, preis: num(q.preis) };
+      }) };
+      if (k.sorten && k.sorten.length) {
+        g.sortenwahl = k.sorten.filter(aktiv).map(function (x) { return x.name.replace(new RegExp('-?' + k.name + '$', 'i'), '').trim() || x.name; }).concat(['gemischt']);
+        g.hinweis = g.sortenwahl.slice(0, -1).join(', ') + '. Welche Sorte, wählst du gleich darunter.';
+      }
+      return g;
+    }).filter(function (g) { return g.artikel.length; });
+  }
+  function kleinGruppen() {
+    var aus = kleinAusSortiment(), namen = aus.map(function (g) { return g.gruppe.toLowerCase(); });
+    var extra = (A.klein || []).filter(function (g) { return !(g.nurOhneWeihnachten && weihnachtenAn) && namen.indexOf(String(g.gruppe).toLowerCase()) < 0; });
+    return aus.concat(extra);
+  }
+  /* „Dazu aus der Backstube“ (Stollen, Lebkuchen …) kommt direkt aus der Weihnachtsbäckerei im Sortiment */
+  var BACKSTUBE = null;
+  if (weihnachtenAn) {
+    var dz = (SO.weihnachten.dazu || []).filter(aktiv);
+    BACKSTUBE = { gruppe: SO.weihnachten.dazuTitel || 'Dazu aus der Backstube', foto: dz[0] && dz[0].foto,
+      artikel: dz.reduce(function (a, d) { return a.concat((d.preise || []).map(function (q) { return { name: d.name + (q.menge ? ' ' + q.menge : ''), preis: num(q.preis) }; })); }, []) };
+    if (!BACKSTUBE.artikel.length) BACKSTUBE = null;
+  }
 
   /* ---------- Zustand ----------
      S.phase 'item' = gerade wird etwas ausgewählt, 'ende' = Übersicht, Termin, Kontakt, Prüfen. */

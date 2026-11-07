@@ -173,10 +173,10 @@
       if (opts.modus === 'seite') h += '<button type="button" class="btn btn-primary kd2-add" data-kd="add">In die Anfrage legen</button>';
       return h + '</div>';
     }
-    function render() {
+    function render(still) {
       var y = window.pageYOffset;
       box.innerHTML = '<div class="kd2">' + schritt1() + schritt2() + schritt3() + summe() + '</div>';
-      if (opts.onChange) opts.onChange(st);
+      if (opts.onChange && !still) opts.onChange(st);
       window.scrollTo(0, y);
     }
     box.addEventListener('click', function (e) {
@@ -191,7 +191,7 @@
       if (a === 'add') { K.add(K.keksItem(st)); toast('Deine Kekse liegen in der Anfrage.'); st = K.keksNorm(); }
       render();
     });
-    render();
+    render(true);
     return { zustand: function () { return st; }, neu: function (z) { st = K.keksNorm(z); render(); } };
   };
   /* Aus der Keks-Auswahl einen Eintrag machen */

@@ -12,6 +12,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("src/admin/**");
   eleventyConfig.ignores.add("src/redaktion/**");
 
+  // „6, 10, 14 oder 20 Portionen“ aus einer Preistabelle
+  eleventyConfig.addFilter("portionenListe", (preise = []) => {
+    const n = (preise || []).map((p) => parseInt(p.groesse, 10)).filter(Boolean);
+    if (!n.length) return "";
+    return (n.length > 1 ? n.slice(0, -1).join(", ") + " oder " + n[n.length - 1] : n[0]) + " Portionen";
+  });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/redaktion": "redaktion" });

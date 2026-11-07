@@ -12,8 +12,6 @@
       "allergene": "C · F · G",
       "foto": "/assets/img/torten/mousse-schokoladenhimmel.jpg",
       "fotoAlt": "Moussetörtchen im Schokoladenhimmel von Süßer Fink, ganze Torte",
-      "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen",
       "fotoSchnitt": "/assets/img/torten/mousse-schokoladenhimmel-schnitt.jpg"
     },
     {
@@ -22,8 +20,6 @@
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-sonnengekuesst.jpg",
       "fotoAlt": "Moussetörtchen Sonnengeküsst von Süßer Fink, ganze Torte",
-      "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen",
       "fotoSchnitt": "/assets/img/torten/mousse-sonnengekuesst-schnitt.jpg"
     },
     {
@@ -33,8 +29,6 @@
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-zimt-bratapfel.jpg",
       "fotoAlt": "Moussetörtchen Zimt-Mousse mit Bratapfel von Süßer Fink, ganze Torte",
-      "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen",
       "fotoSchnitt": "/assets/img/torten/mousse-zimt-bratapfel-schnitt.jpg",
       "beiname": "Winterwunder I"
     },
@@ -45,8 +39,6 @@
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-maroni-kirsche.jpg",
       "fotoAlt": "Moussetörtchen Maroni-Mousse mit Kirsche von Süßer Fink, ganze Torte",
-      "abPreis": "ab € 27,-",
-      "groessen": "6, 10, 14 oder 20 Portionen",
       "fotoSchnitt": "/assets/img/torten/mousse-maroni-kirsche-schnitt.jpg",
       "beiname": "Winterwunder II"
     }
@@ -79,10 +71,7 @@
       "allergene": "A · C · F · G",
       "foto": "/assets/img/torten/schwarzwaelder-kirsch.jpg",
       "fotoAlt": "Schwarzwälder Kirsch von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/schwarzwaelder-kirsch-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/schwarzwaelder-kirsch-schnitt.jpg"
     },
     {
       "name": "Esterhazytorte",
@@ -90,10 +79,7 @@
       "allergene": "C · F · G · H",
       "foto": "/assets/img/torten/esterhazytorte.jpg",
       "fotoAlt": "Esterhazytorte von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/esterhazytorte-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/esterhazytorte-schnitt.jpg"
     },
     {
       "name": "Nougat-Walnuss",
@@ -101,10 +87,7 @@
       "allergene": "C · F · G · H",
       "foto": "/assets/img/torten/nougat-walnuss.jpg",
       "fotoAlt": "Nougat-Walnuss von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/nougat-walnuss-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/nougat-walnuss-schnitt.jpg"
     },
     {
       "name": "Malakofftorte",
@@ -112,10 +95,7 @@
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/malakofftorte.jpg",
       "fotoSchnitt": "/assets/img/torten/malakofftorte-schnitt.jpg",
-      "fotoAlt": "Malakofftorte von Süßer Fink, ganze Torte",
-      "abPreis": "ab € 28,-",
-      "groessen": "6 bis 35 Portionen",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoAlt": "Malakofftorte von Süßer Fink, ganze Torte"
     },
     {
       "name": "Erdbeer-Joghurt",
@@ -123,10 +103,7 @@
       "allergene": "A · C · G",
       "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
       "fotoAlt": "Erdbeer-Joghurt von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/erdbeer-joghurt-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/erdbeer-joghurt-schnitt.jpg"
     },
     {
       "name": "Topfenobers mit Himbeere",
@@ -134,10 +111,7 @@
       "allergene": "A · C · G",
       "foto": "/assets/img/torten/topfenobers-himbeere.jpg",
       "fotoAlt": "Topfenobers mit Himbeere von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/topfenobers-himbeere-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/topfenobers-himbeere-schnitt.jpg"
     },
     {
       "name": "Schokolade & Frucht",
@@ -145,11 +119,8 @@
       "allergene": "A · C · F · G",
       "foto": "/assets/img/torten/schokolade-frucht.jpg",
       "fotoAlt": "Schokolade & Frucht von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
       "fotoSchnitt": "/assets/img/torten/schokolade-frucht-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "fotoVariante": "/assets/img/torten/schokolade-orange.jpg",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoVariante": "/assets/img/torten/schokolade-orange.jpg"
     },
     {
       "name": "Sachertorte",
@@ -157,10 +128,7 @@
       "allergene": "A · C · F · G",
       "foto": "/assets/img/torten/sachertorte.jpg",
       "fotoAlt": "Sachertorte von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/sachertorte-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/sachertorte-schnitt.jpg"
     },
     {
       "name": "Trüffeltorte",
@@ -168,10 +136,7 @@
       "allergene": "C · F · G · H",
       "foto": "/assets/img/torten/trueffeltorte.jpg",
       "fotoAlt": "Trüffeltorte von Süßer Fink, ganze Torte",
-      "groessen": "6 bis 35 Portionen",
-      "fotoSchnitt": "/assets/img/torten/trueffeltorte-schnitt.jpg",
-      "abPreis": "ab € 28,-",
-      "groessenText": "Ab 6 Portionen · auch für 100 Gäste und mehr"
+      "fotoSchnitt": "/assets/img/torten/trueffeltorte-schnitt.jpg"
     }
   ],
   "tortenPreise": [

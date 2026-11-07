@@ -1249,3 +1249,10 @@ nav a{white-space:nowrap}
   .kd2-verp,.kd2-inh{grid-template-columns:1fr}.kd2-vk{grid-template-columns:64px 1fr}.kd2-vk img{width:64px;height:64px}
   .kd2-sorten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kd2-s{min-height:46px;padding:8px 32px 8px 12px}.kd2-s img{display:none}.kd2-add{width:100%}}
 #afKeksdose .kd2{max-width:none}
+
+/* --- 07.11.: Produkte ohne Foto bekommen eine ruhige Marken-Kachel statt eines kaputten Bildes --- */
+.ph-leer{background:var(--vanille);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;aspect-ratio:1/1}
+.ph-leer img.ganz{width:46%!important;height:auto!important;object-fit:contain!important;opacity:.85;position:static!important}
+.ph-folgt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.kv-leer{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:var(--vanille)}
+.kv-leer img{width:50%!important;aspect-ratio:auto!important;object-fit:contain!important;opacity:.85}

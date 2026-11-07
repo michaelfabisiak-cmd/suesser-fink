@@ -1,18 +1,19 @@
 {# Produktkarte mit Foto-Wechsel: ganze Torte, beim Drüberfahren oder Antippen der Anschnitt #}
 <div class="tk">
-  <div class="ph{% if t.fotoSchnitt %} swap{% endif %}">
-    <img class="ganz" src="{{ t.foto }}" alt="{{ t.fotoAlt }}" width="720" height="720" loading="lazy">
-    {% if t.fotoSchnitt %}<img class="schnitt" src="{{ t.fotoSchnitt }}" alt="{{ name }}, angeschnitten" width="720" height="720" loading="lazy">
+  <div class="ph{% if t.fotoSchnitt and t.foto %} swap{% endif %}{% if not t.foto %} ph-leer{% endif %}">
+    {% if t.foto %}<img class="ganz" src="{{ t.foto }}" alt="{{ t.fotoAlt or (name + ' von Süßer Fink') }}" width="720" height="720" loading="lazy">
+    {% else %}<img class="ganz" src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span class="ph-folgt">Foto folgt</span>{% endif %}
+    {% if t.fotoSchnitt and t.foto %}<img class="schnitt" src="{{ t.fotoSchnitt }}" alt="{{ name }}, angeschnitten" width="720" height="720" loading="lazy">
     <button type="button" class="swap-btn" aria-pressed="false" data-label="Anschnitt" data-zurueck="Ganze Torte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9l7.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Anschnitt</span></button>{% endif %}
     {% if t.saison %}<span class="saison">Winter</span>{% endif %}
   </div>
   <div class="tk-body">
     {% if t.beiname %}<span class="tk-kicker">{{ t.beiname }}</span>{% endif %}
     <h3 class="nm">{{ name }}</h3>
-    <span class="pr">{{ t.abPreis }}</span>
-    <span class="gr">{{ t.groessenText or t.groessen }}</span>
+    <span class="pr">{{ t.abPreis or abStandard }}</span>
+    <span class="gr">{{ t.groessenText or t.groessen or groessenStandard }}</span>
     <span class="de">{{ t.text }}</span>
-    <span class="al">Allergene {{ t.allergene }}</span>
+    {% if t.allergene %}<span class="al">Allergene {{ t.allergene }}</span>{% endif %}
     <a class="tk-cta" href="/anfrage/?torte={{ anfrageName | urlencode }}">Anfragen <span aria-hidden="true">+</span></a>
   </div>
 </div>

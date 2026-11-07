@@ -49,10 +49,10 @@ eleventyComputed:
       <h2 class="kd-h">{{ w.sortenTitel }}</h2>
       <p class="kd-intro">{{ w.sortenText }}</p>
       <ul class="kv-grid">
-        {% for k in w.kekse %}
-        <li class="kv"><img src="{{ k.foto }}" alt="{{ k.fotoAlt or k.name }}" width="720" height="720" loading="lazy">
+        {% for k in w.kekse %}{% if not k.aus %}
+        <li class="kv">{% if k.foto %}<img src="{{ k.foto }}" alt="{{ k.fotoAlt or k.name }}" width="720" height="720" loading="lazy">{% else %}<span class="kv-leer"><img src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"></span>{% endif %}
           <span class="kv-t">{{ k.name }}</span>{% if k.text %}<span class="kv-x">{{ k.text }}</span>{% endif %}</li>
-        {% endfor %}
+        {% endif %}{% endfor %}
       </ul>
       <p class="note">Allergene in der Weihnachtsbäckerei: {{ w.kekseAllergene }}. Frag mich gerne nach einer bestimmten Sorte.</p>
     </div>
@@ -62,7 +62,7 @@ eleventyComputed:
       <p class="kd-intro">{{ w.keksdoseText }}</p>
       <script>
       window.SF_KEKSE = {
-        kekse: {{ w.kekse | dump | safe }},
+        kekse: {{ w.kekse | rejectattr("aus") | dump | safe }},
         packungen: {{ w.packungen | dump | safe }}
       };
       </script>
@@ -75,12 +75,13 @@ eleventyComputed:
 
     <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
     <div class="dazu-grid">
-      {% for x in w.dazu %}
+      {% for x in w.dazu %}{% if not x.aus %}
       <div class="dz">
-        <div class="ph swap">
-          <img class="ganz" src="{{ x.foto }}" alt="{{ x.name }} von Süßer Fink" width="720" height="720" loading="lazy">
-          <img class="schnitt" src="{{ x.fotoSchnitt }}" alt="{{ x.name }}, verpackt" width="720" height="720" loading="lazy">
-          <button type="button" class="swap-btn" aria-pressed="false" data-label="Verpackt" data-zurueck="Offen"><span>Verpackt</span></button>
+        <div class="ph{% if x.fotoSchnitt and x.foto %} swap{% endif %}{% if not x.foto %} ph-leer{% endif %}">
+          {% if x.foto %}<img class="ganz" src="{{ x.foto }}" alt="{{ x.name }} von Süßer Fink" width="720" height="720" loading="lazy">
+          {% else %}<img class="ganz" src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span class="ph-folgt">Foto folgt</span>{% endif %}
+          {% if x.fotoSchnitt and x.foto %}<img class="schnitt" src="{{ x.fotoSchnitt }}" alt="{{ x.name }}, {{ x.zweitesFoto or 'verpackt' }}" width="720" height="720" loading="lazy">
+          <button type="button" class="swap-btn" aria-pressed="false" data-label="{{ (x.zweitesFoto or 'verpackt') | capitalize }}" data-zurueck="Offen"><span>{{ (x.zweitesFoto or 'verpackt') | capitalize }}</span></button>{% endif %}
         </div>
         <h4>{{ x.name }}</h4>
         <ul class="preiszeilen">
@@ -90,7 +91,7 @@ eleventyComputed:
           {% endfor %}
         </ul>
       </div>
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
     <p class="note">{{ w.dazuHinweis }} {{ w.hinweis }}</p>
     <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Zur Anfrage</a>
@@ -107,10 +108,11 @@ eleventyComputed:
       <p class="sub swap-tipp">Fahr mit der Maus über ein Foto oder tipp auf „Anschnitt“, dann siehst du die Torte von innen.</p>
     </div>
     <div class="pgrid">
-      {% for m in sortiment.moussetoertchen %}
+      {% set abStandard = "ab " + sortiment.moussePreise[0].preis %}{% set groessenStandard = sortiment.moussePreise | portionenListe %}
+      {% for m in sortiment.moussetoertchen %}{% if not m.aus %}
         {% set t = m %}{% set name = "Moussetörtchen " + m.name %}{% set anfrageName = "Moussetörtchen " + m.name %}
         {% include "torte-karte.njk" %}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
     <div class="prices">
       {% for p in sortiment.moussePreise %}
@@ -129,10 +131,11 @@ eleventyComputed:
       <p class="sub">{{ sortiment.tortenSub }}</p>
     </div>
     <div class="pgrid pgrid-3">
-      {% for t0 in sortiment.torten %}
+      {% set abStandard = "ab " + sortiment.tortenPreise[0].preis %}{% set groessenStandard = "Ab " + sortiment.tortenPreise[0].groesse + " · auch für 100 Gäste und mehr" %}
+      {% for t0 in sortiment.torten %}{% if not t0.aus %}
         {% set t = t0 %}{% set name = t0.name %}{% set anfrageName = t0.name %}
         {% include "torte-karte.njk" %}
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
     <div class="prices">
       {% for p in sortiment.tortenPreise %}
@@ -152,52 +155,52 @@ eleventyComputed:
       <div class="goldline"></div>
     </div>
     <div class="klein-grid">
-      {% for k in sortiment.klein %}
-      <article class="kl" id="{{ k.id }}">
-        <div class="ph{% if k.fotoSchnitt %} swap{% endif %}"{% if k.varianten %} data-fenster="fenster-{{ k.id }}" role="button" tabindex="0" aria-label="Alle Sorten {{ k.name }} ansehen"{% endif %}>
-          <img class="ganz" src="{{ k.foto }}" alt="{{ k.fotoAlt }}" width="720" height="720" loading="lazy">
-          {% if k.fotoSchnitt %}<img class="schnitt" src="{{ k.fotoSchnitt }}" alt="{{ k.name }}{% if k.varianten %}, offen{% else %}, angeschnitten{% endif %}" width="720" height="720" loading="lazy">{% endif %}
+      {% for k in sortiment.klein %}{% if not k.aus %}{% set kid = k.id or (k.name | slugify) %}
+      <article class="kl" id="{{ kid }}">
+        <div class="ph{% if k.fotoSchnitt and k.foto %} swap{% endif %}{% if not k.foto %} ph-leer{% endif %}"{% if k.varianten %} data-fenster="fenster-{{ kid }}" role="button" tabindex="0" aria-label="Alle Sorten {{ k.name }} ansehen"{% endif %}>
+          {% if k.foto %}<img class="ganz" src="{{ k.foto }}" alt="{{ k.fotoAlt or (k.name + ' von Süßer Fink') }}" width="720" height="720" loading="lazy">{% else %}<img class="ganz" src="/assets/img/logo-suesser-fink.png" alt="" width="300" height="205" loading="lazy"><span class="ph-folgt">Foto folgt</span>{% endif %}
+          {% if k.fotoSchnitt and k.foto %}<img class="schnitt" src="{{ k.fotoSchnitt }}" alt="{{ k.name }}{% if k.varianten %}, offen{% else %}, angeschnitten{% endif %}" width="720" height="720" loading="lazy">{% endif %}
           {% if k.neu %}<span class="saison">Neu</span>{% endif %}
-          {% if k.varianten %}<span class="kl-alle">3 Sorten ansehen</span>{% endif %}
+          {% if k.varianten %}<span class="kl-alle">{{ k.varianten | length }} Sorten ansehen</span>{% endif %}
         </div>
         <div class="kl-body">
           <h3>{{ k.name }}</h3>
           <p>{{ k.text }}</p>
           {% if k.sorten %}
-          <details class="kl-sorten"><summary>Die vier Sorten</summary>
+          <details class="kl-sorten"><summary>Alle {{ k.sorten | length }} Sorten</summary>
             <ul>{% for s in k.sorten %}<li><b>{{ s.name }}</b> {{ s.text }} <small>Allergene {{ s.allergene }}</small></li>{% endfor %}</ul>
           </details>
           {% endif %}
           {% if k.varianten %}
-            <button type="button" class="btn btn-ghost kl-fenster" data-fenster="fenster-{{ k.id }}">Alle drei Sorten ansehen</button>
+            <button type="button" class="btn btn-ghost kl-fenster" data-fenster="fenster-{{ kid }}">Alle {{ k.varianten | length }} Sorten ansehen</button>
           {% else %}
           {% if k.sorten %}
-          <label class="kl-sel-l" for="sorte-{{ k.id }}">Sorte</label>
-          <select id="sorte-{{ k.id }}" class="kl-sel">{% for s in k.sorten %}<option>{{ s.name | replace("-Gugelhupf","") }}</option>{% endfor %}<option>gemischt</option></select>
+          <label class="kl-sel-l" for="sorte-{{ kid }}">Sorte</label>
+          <select id="sorte-{{ kid }}" class="kl-sel">{% for s in k.sorten %}<option>{{ s.name | replace("-Gugelhupf","") }}</option>{% endfor %}<option>gemischt</option></select>
           {% endif %}
           <ul class="preiszeilen">
             {% for q in k.preise %}
             <li><span class="pz-g">{{ q.groesse }}{% if q.zusatz %}<small>{{ q.zusatz }}</small>{% endif %}</span><span class="pz-p">{{ q.preis }}</span>
               <button type="button" class="pz-add" aria-label="{{ k.name }} {{ q.groesse }} in die Anfrage legen"
-                data-korb-add='{{ {"name": k.name + " " + q.groesse, "preis": q.preis | euro, "sorteVon": ("sorte-" + k.id) if (k.sorten and q.groesse != "Mini-Quartett") else ""} | dump }}'>+</button></li>
+                data-korb-add='{{ {"name": k.name + " " + q.groesse, "preis": q.preis | euro, "sorteVon": ("sorte-" + kid) if (k.sorten and q.groesse != "Mini-Quartett") else ""} | dump }}'>+</button></li>
             {% endfor %}
           </ul>
-          <span class="al">Allergene {{ k.allergene }}</span>
+          {% if k.allergene %}<span class="al">Allergene {{ k.allergene }}</span>{% endif %}
           {% endif %}
         </div>
       </article>
-      {% endfor %}
+      {% endif %}{% endfor %}
     </div>
   </div>
 </section>
 
 {# Fenster: alle Sorten der Bruchschokolade #}
-{% for k in sortiment.klein %}{% if k.varianten %}
-<dialog class="fenster" id="fenster-{{ k.id }}" aria-labelledby="fenster-{{ k.id }}-t">
+{% for k in sortiment.klein %}{% if k.varianten and not k.aus %}{% set kid = k.id or (k.name | slugify) %}
+<dialog class="fenster" id="fenster-{{ kid }}" aria-labelledby="fenster-{{ kid }}-t">
   <div class="fenster-in">
     <button type="button" class="fenster-x" data-fenster-zu aria-label="Fenster schließen">×</button>
     <span class="kicker">{{ k.name }}</span>
-    <h2 id="fenster-{{ k.id }}-t">Such dir deine Sorte aus</h2>
+    <h2 id="fenster-{{ kid }}-t">Such dir deine Sorte aus</h2>
     <p class="fenster-sub">Fahr über das Foto oder tipp auf „Offen“, dann siehst du die Schokolade ausgepackt.</p>
     <div class="var-grid">
       {% for v in k.varianten %}

@@ -11,22 +11,32 @@
   var M = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   var WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
-  /* Bereiche in der Seitenleiste. Reihenfolge: was Anjuta oft braucht, zuerst. */
-  var BEREICHE = [
+  /* Seitenleiste. Gedacht in Aufgaben, nicht in Dateien: was Anjuta oft braucht, steht oben. */
+  var NAV = [
+    { id: 'start', label: 'Übersicht', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
     { gruppe: 'Häufig' },
-    { id: 'aktuelles', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
-    { id: 'termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
-    { gruppe: 'Website' },
-    { id: 'startseite', icon: 'M4 11l8-7 8 7v9H4z', seite: '/' },
-    { id: 'sortiment', icon: 'M4 18c0-3 3.6-5 8-5s8 2 8 5M4 18h16M12 13V9M10 9h4', seite: '/sortiment/' },
-    { id: 'galerie', icon: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01', seite: '/galerie/' },
-    { id: 'ueberMich', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6', seite: '/ueber-mich/' },
-    { id: 'bewertungen', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4', seite: '/' },
-    { id: 'anfrage', icon: 'M7 4h10v16H7zM10 8h4M10 12h4M10 16h2', seite: '/anfrage/' },
-    { id: 'kontaktseite', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', seite: '/kontakt/' },
-    { id: 'kontakt', icon: 'M6 4h4l2 5-2.5 1.5a11 11 0 005 5L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2', seite: '/impressum/' }
+    { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
+    { id: 'termine', label: 'Termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4', seite: '/aktuelles/', datei: 'termine', offen: true },
+    { id: 'produkte', label: 'Produkte', icon: 'M4 18c0-3 3.6-5 8-5s8 2 8 5M4 18h16M12 13V9M10 9h4' },
+    { id: 'preise', label: 'Preise', icon: 'M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10' },
+    { id: 'galerie', label: 'Galerie', icon: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01' },
+    { gruppe: 'Texte auf der Website' },
+    { id: 'startseite', label: 'Startseite', icon: 'M4 11l8-7 8 7v9H4z', seite: '/', datei: 'startseite' },
+    { id: 'ueberMich', label: 'Über mich', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6', seite: '/ueber-mich/', datei: 'ueberMich' },
+    { id: 'bewertungen', label: 'Bewertungen', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4', seite: '/', datei: 'bewertungen', offen: true },
+    { id: 'sortimentTexte', label: 'Sortiment-Seite', icon: 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', seite: '/sortiment/', datei: 'sortiment',
+      ohne: ['moussetoertchen', 'moussePreise', 'torten', 'tortenPreise', 'klein', 'wunschBasis', 'wunschExtras', 'wunschAnker', 'weihnachten.an', 'weihnachten.kekse', 'weihnachten.dazu', 'weihnachten.packungen', 'druck.preis'],
+      hinweis: 'Überschriften und Texte der Sortiment-Seite. Produkte und Preise änderst du links bei „Produkte“ und „Preise“.' },
+    { gruppe: 'Selten gebraucht' },
+    { id: 'kontakt', label: 'Kontaktdaten', icon: 'M6 4h4l2 5-2.5 1.5a11 11 0 005 5L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2', seite: '/impressum/', datei: 'kontakt',
+      hinweis: 'Adresse, Telefon und E-Mail erscheinen im Fuß jeder Seite und im Impressum. Bitte nur ändern, wenn sich wirklich etwas geändert hat.' },
+    { id: 'kontaktseite', label: 'Kontakt-Seite', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', seite: '/kontakt/', datei: 'kontaktseite' },
+    { id: 'anfrage', label: 'Anfrage-Formular', icon: 'M7 4h10v16H7zM10 8h4M10 12h4M10 16h2', seite: '/anfrage/', datei: 'anfrage', ohne: ['wunschStile', 'wunschDekor'],
+      hinweis: 'Texte und Auswahlmöglichkeiten im Anfrage-Formular. Hier eher selten etwas ändern. Die Richtpreise für Wunschtorten stehen bei „Preise“.' }
   ];
-  BEREICHE.forEach(function (b) { if (b.id === 'termine') b.seite = '/aktuelles/'; });
+  function navNach(id) { return NAV.filter(function (n) { return n.id === id; })[0] || {}; }
+  /* Felder, die nur für Google oder die Technik da sind. Sie landen eingeklappt ganz unten. */
+  var TECHNIK = /^(seo|antwortBlock$|icon$|link$|neuLink$|id$|kurz$|fakten$|galerieAuswahl$|geo|telefonLink$|url$|land$|platzhalterHinweis$|rasterHinweis$|tortenGroesseKurz$|kategorie$|gruendung$|kurzbeschreibung$|presse$|abholzeitLabel$)|Alt$/;
 
   /* ---------- Hilfen ---------- */
   function $(i) { return document.getElementById(i); }
@@ -236,11 +246,11 @@
 
   function seitenleiste() {
     var s = $('side'); s.innerHTML = '';
-    BEREICHE.forEach(function (b) {
+    NAV.forEach(function (b) {
       if (b.gruppe) { s.appendChild(el('h6', { text: b.gruppe })); return; }
-      var c = SCHEMA[b.id]; if (!c) return;
+      if (b.datei && !SCHEMA[b.datei]) return;
       s.appendChild(el('button', {
-        'data-id': b.id, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.icon + '"/></svg>' + esc(c.label),
+        'data-id': b.id, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.icon + '"/></svg>' + esc(b.label),
         onclick: function () { wechselErlaubt().then(function (ok) { if (ok) gehe(b.id); }); }
       }));
     });
@@ -250,7 +260,14 @@
     [].forEach.call($('side').querySelectorAll('button'), function (x) { x.classList.toggle('on', x.dataset.id === id); });
     try { history.replaceState(null, '', '#' + id); } catch (x) { }
     window.scrollTo(0, 0);
-    (id === 'aktuelles' ? blogListe() : dateiEditor(id)).then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });
+    var n = navNach(id), weg;
+    if (id === 'start') weg = startAnsicht();
+    else if (id === 'aktuelles') weg = blogListe();
+    else if (id === 'produkte') weg = produkte();
+    else if (id === 'preise') weg = preise();
+    else if (id === 'galerie') weg = galerie();
+    else weg = dateiEditor(n);
+    weg.then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });
   }
 
   /* ---------- Blog: Liste ---------- */
@@ -432,10 +449,15 @@
   function anzeigeAusDatum(d) { var x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : WT[x.getDay()] + ', ' + x.getDate() + '. ' + M[x.getMonth()]; }
 
   /* baut ein Feld. obj[key] ist der Wert. aendern() markiert die Seite als geändert. */
-  function feldBauen(f, obj, key, aendern, tiefe) {
+  var OHNE = [];
+  function feldBauen(f, obj, key, aendern, tiefe, pfad) {
     var w = f.widget || 'string', wert = obj[key], id = 'f' + Math.random().toString(36).slice(2, 9);
+    pfad = pfad || String(key);
     var hint = f.hint ? el('div', { 'class': 'h', text: f.hint }) : null;
     var label = esc(f.label || f.name);
+    if (/^(allergene|kekseAllergene)$/.test(key) && w === 'string') return allergenFeld(f.label || 'Allergene', function () { return obj[key]; }, function (v) { obj[key] = v; aendern(); });
+    if (w === 'string' && /^(preis|neuPreis)$/.test(key) && istEinfacherPreis(wert)) return preisFeld(f.label || 'Preis', function () { return obj[key]; }, function (v) { obj[key] = v; aendern(); }, f.hint);
+    if (w === 'number' && /^(preis|abPreis|proPortion)$/.test(key)) return zahlPreisFeld(f.label || 'Preis', function () { return obj[key]; }, function (v) { obj[key] = v; aendern(); }, f.hint);
     if (w === 'boolean') {
       var cb = el('input', { type: 'checkbox', id: id }); cb.checked = !!wert;
       cb.addEventListener('change', function () { obj[key] = cb.checked; aendern(); });
@@ -452,7 +474,7 @@
       var neuO = !wert || typeof wert !== 'object'; if (neuO) wert = {};
       var aendernO = function () { if (obj[key] !== wert) obj[key] = wert; aendern(); };
       var inO = el('div', { 'class': 'grp-in' }, [hint]);
-      (f.fields || []).forEach(function (x) { inO.appendChild(feldBauen(x, wert, x.name, aendernO, tiefe + 1)); });
+      (f.fields || []).forEach(function (x) { if (OHNE.indexOf(pfad + '.' + x.name) > -1) return; inO.appendChild(feldBauen(x, wert, x.name, aendernO, tiefe + 1, pfad + '.' + x.name)); });
       return el('details', { 'class': 'grp', open: tiefe > 0 ? true : false }, [el('summary', { html: label }), inO]);
     }
     if (w === 'list') return listeBauen(f, obj, key, aendern, tiefe, label, hint);
@@ -510,34 +532,493 @@
     return el('details', { 'class': 'grp', open: tiefe > 0 }, [el('summary', { html: label }, [zaehler]), inner]);
   }
 
-  function dateiEditor(id) {
-    var c = SCHEMA[id], datei = c.files[0], pfad = datei.file, b = BEREICHE.filter(function (x) { return x.id === id; })[0] || {};
-    laden(true, c.label + ' wird geladen …');
+  function dateiEditor(n) {
+    var c = SCHEMA[n.datei], datei = c.files[0], pfad = datei.file;
+    laden(true, n.label + ' wird geladen …');
     return dateiLesen(pfad).then(function (d) {
       laden(false);
       var daten = JSON.parse(d.text), sha = d.sha, main = $('main'); main.innerHTML = '';
       var form = el('div', { 'class': 'form' });
       function aendern() { setzeDirty(true); }
-      datei.fields.forEach(function (f) { form.appendChild(feldBauen(f, daten, f.name, aendern, 0)); });
+      OHNE = n.ohne || [];
+      var technik = [];
+      datei.fields.forEach(function (f) {
+        if (OHNE.indexOf(f.name) > -1) return;
+        if (TECHNIK.test(f.name)) { technik.push(f); return; }
+        var feld = feldBauen(f, daten, f.name, aendern, 0, f.name);
+        if (n.offen && feld.tagName === 'DETAILS') feld.open = true;
+        form.appendChild(feld);
+      });
+      if (technik.length) {
+        var tin = el('div', { 'class': 'grp-in' }, [el('p', { 'class': 'h', text: 'Diese Angaben lesen vor allem Google und KI-Suchen. Normalerweise musst du hier nichts ändern.' })]);
+        technik.forEach(function (f) { tin.appendChild(feldBauen(f, daten, f.name, aendern, 1, f.name)); });
+        form.appendChild(el('details', { 'class': 'grp grp-technik' }, [el('summary', { html: 'Für Google und Technik <small>selten nötig</small>' }), tin]));
+      }
       function speichern() {
         laden(true, 'Wird gespeichert …');
         var erw = {}; erw[pfad] = sha;
         var dateien = [{ pfad: pfad, text: JSON.stringify(daten, null, 2) + '\n' }].concat(fotoDateien(daten));
-        commit(c.label + ' geändert (Redaktion)', dateien, erw).then(function (neu) {
-          sha = neu[pfad]; laden(false); setzeDirty(false); FOTOS = {};
+        commit(n.label + ' geändert (Redaktion)', dateien, erw).then(function (neu) {
+          sha = neu[pfad]; CACHE[pfad] = null; laden(false); setzeDirty(false); FOTOS = {};
           toast('Gespeichert. In etwa einer Minute ist es auf der Website.');
           var fr = main.querySelector('iframe'); if (fr) setTimeout(function () { try { fr.contentWindow.location.reload(); } catch (x) { } }, 60000);
         }).catch(speicherFehler);
       }
-      main.appendChild(el('div', { 'class': 'ebar' }, [
-        el('div', { 'class': 'l' }, [el('h1', { text: c.label })]),
-        el('div', { 'class': 'r' }, [el('span', { 'class': 'status', id: 'status' }), el('button', { 'class': 'btn btn-acc', id: 'bSave', text: 'Speichern', onclick: speichern })])
-      ]));
-      if (c.description) main.appendChild(el('p', { 'class': 'ebar-sub', text: c.description }));
-      var prev = b.seite ? el('div', { 'class': 'prev iframe' }, [el('div', { 'class': 'ptab', html: '<span>So sieht die Seite gerade aus</span><a href="' + b.seite + '" target="_blank" rel="noopener">In neuem Fenster ↗</a>' }),
-        el('iframe', { src: b.seite, title: 'Vorschau ' + c.label, loading: 'lazy' })]) : null;
+      main.appendChild(kopfLeiste(n.label, null, speichern));
+      main.appendChild(el('p', { 'class': 'ebar-sub', text: n.hinweis || c.description || '' }));
+      var prev = n.seite ? el('div', { 'class': 'prev iframe' }, [el('div', { 'class': 'ptab', html: '<span>So sieht die Seite gerade aus</span><a href="' + n.seite + '" target="_blank" rel="noopener">In neuem Fenster ↗</a>' }),
+        el('iframe', { src: n.seite, title: 'Vorschau ' + n.label, loading: 'lazy' })]) : null;
       main.appendChild(el('div', { 'class': 'ed einzeln' }, [form, prev]));
       setzeDirty(false);
+    });
+  }
+  function kopfLeiste(titel, zurueck, speichern, loeschen) {
+    return el('div', { 'class': 'ebar' }, [
+      el('div', { 'class': 'l' }, [zurueck ? el('button', { 'class': 'btn btn-sec', text: '← Zurück', onclick: function () { wechselErlaubt().then(function (ok) { if (ok) { setzeDirty(false); zurueck(); } }); } }) : null, el('h1', { text: titel })]),
+      el('div', { 'class': 'r' }, [el('span', { 'class': 'status', id: 'status' }), loeschen ? el('button', { 'class': 'btn btn-red', text: 'Löschen', onclick: loeschen }) : null, el('button', { 'class': 'btn btn-acc', id: 'bSave', text: 'Speichern', onclick: speichern })])
+    ]);
+  }
+
+  /* ---------- Bausteine für Laien: Allergene, Preise, „im Angebot“ ---------- */
+  var ALLERGENE = [['A', 'Gluten'], ['B', 'Krebstiere'], ['C', 'Ei'], ['D', 'Fisch'], ['E', 'Erdnuss'], ['F', 'Soja'], ['G', 'Milch'], ['H', 'Nüsse'], ['L', 'Sellerie'], ['M', 'Senf'], ['N', 'Sesam'], ['O', 'Sulfite'], ['P', 'Lupinen'], ['R', 'Weichtiere']];
+  function allergenFeld(titel, holen, setzen) {
+    var box = el('div', { 'class': 'f' }), wert = String(holen() || '');
+    var frei = wert && !/^[A-R](\s*·\s*[A-R])*$/.test(wert.trim());
+    var gewaehlt = frei ? [] : (wert.match(/[A-R]/g) || []);
+    var chips = el('div', { 'class': 'chips' });
+    var freiIn = el('input', { type: 'text', placeholder: 'z. B. je nach Sorte' }); freiIn.value = frei ? wert : '';
+    function schreiben() { var v = ALLERGENE.map(function (a) { return a[0]; }).filter(function (b) { return gewaehlt.indexOf(b) > -1; }).join(' · '); setzen(v); freiIn.value = ''; }
+    ALLERGENE.forEach(function (a) {
+      var b = el('button', { type: 'button', 'class': 'chip' + (gewaehlt.indexOf(a[0]) > -1 ? ' on' : ''), 'aria-pressed': gewaehlt.indexOf(a[0]) > -1, html: '<b>' + a[0] + '</b> ' + a[1] });
+      b.addEventListener('click', function () {
+        var i = gewaehlt.indexOf(a[0]); if (i > -1) gewaehlt.splice(i, 1); else gewaehlt.push(a[0]);
+        b.classList.toggle('on', i < 0); b.setAttribute('aria-pressed', i < 0); schreiben();
+      });
+      chips.appendChild(b);
+    });
+    freiIn.addEventListener('input', function () { gewaehlt = []; [].forEach.call(chips.children, function (c) { c.classList.remove('on'); }); setzen(freiIn.value); });
+    box.appendChild(el('span', { 'class': 'lbl', text: titel }));
+    box.appendChild(chips);
+    box.appendChild(el('details', { 'class': 'mini-details', open: !!frei }, [el('summary', { text: 'Stattdessen einen Text schreiben' }), freiIn]));
+    box.appendChild(el('div', { 'class': 'h', text: 'Antippen, was drin ist. Die Buchstaben erscheinen dann auf der Website.' }));
+    return box;
+  }
+  function istEinfacherPreis(v) { return v == null || v === '' || /^\s*(ab\s*)?€\s*[\d.]+(,(\d{1,2}|-))?\s*$/.test(String(v)); }
+  function preisZahl(v) { var m = String(v || '').replace(/\./g, '').match(/(\d+)(?:,(\d{1,2}))?/); return m ? parseFloat(m[1] + '.' + (m[2] || '0')) : null; }
+  function preisText(z, ab) { if (z == null || isNaN(z)) return ''; var r = Math.round(z * 100) / 100; return (ab ? 'ab ' : '') + '€ ' + (r % 1 === 0 ? r.toLocaleString('de-AT') + ',-' : r.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
+  function preisEingabe(holen, setzen) {
+    var alt = String(holen() || ''), ab = /^\s*ab/.test(alt), z = preisZahl(alt);
+    var inp = el('input', { type: 'text', inputmode: 'decimal', 'class': 'preis-in', placeholder: '0,00' });
+    inp.value = z == null ? '' : (z % 1 === 0 ? String(z) : z.toFixed(2).replace('.', ','));
+    inp.addEventListener('input', function () { var v = inp.value.trim(); setzen(v === '' ? '' : preisText(parseFloat(v.replace(/\./g, '').replace(',', '.')), ab)); });
+    return el('span', { 'class': 'preis-box' }, [el('span', { 'class': 'eur', text: (ab ? 'ab ' : '') + '€' }), inp]);
+  }
+  function preisFeld(titel, holen, setzen, hint) {
+    return el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: titel }), preisEingabe(holen, setzen), hint ? el('div', { 'class': 'h', text: hint }) : null]);
+  }
+  function zahlPreisFeld(titel, holen, setzen, hint) {
+    var inp = el('input', { type: 'text', inputmode: 'decimal', 'class': 'preis-in' }); var z = holen();
+    inp.value = z == null || z === '' ? '' : String(z).replace('.', ',');
+    inp.addEventListener('input', function () { var v = parseFloat(inp.value.replace(',', '.')); setzen(isNaN(v) ? 0 : v); });
+    return el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: titel }), el('span', { 'class': 'preis-box' }, [el('span', { 'class': 'eur', text: '€' }), inp]), hint ? el('div', { 'class': 'h', text: hint }) : null]);
+  }
+  function schalter(titel, an, setzen, hint) {
+    var id = 's' + Math.random().toString(36).slice(2, 8), cb = el('input', { type: 'checkbox', id: id }); cb.checked = !!an;
+    cb.addEventListener('change', function () { setzen(cb.checked); });
+    return el('div', { 'class': 'f' }, [el('label', { 'class': 'sw', 'for': id }, [cb, el('span', { 'class': 'k' }), document.createTextNode(titel)]), hint ? el('div', { 'class': 'h', text: hint }) : null]);
+  }
+  /* Tabelle aus Zeilen, z. B. Größe und Preis. spalten: [{key, titel, art:'text'|'preis'|'portionen', ph}] */
+  function zeilenTabelle(arr, spalten, aendern, neuText) {
+    var box = el('div', { 'class': 'ztab ztab-n' + spalten.length });
+    box.style.setProperty('--sp', spalten.length);
+    function zeichnen() {
+      box.innerHTML = '';
+      var kopf = el('div', { 'class': 'zrow zkopf' }); spalten.forEach(function (sp) { kopf.appendChild(el('span', { text: sp.titel })); }); kopf.appendChild(el('span')); box.appendChild(kopf);
+      arr.forEach(function (z, i) {
+        var row = el('div', { 'class': 'zrow' });
+        spalten.forEach(function (sp) {
+          if (sp.art === 'preis') { row.appendChild(preisEingabe(function () { return z[sp.key]; }, function (v) { z[sp.key] = v; aendern(); })); return; }
+          if (sp.art === 'zahl') { var zi = el('input', { type: 'text', inputmode: 'decimal', 'class': 'preis-in' }); zi.value = z[sp.key] == null ? '' : String(z[sp.key]).replace('.', ','); zi.addEventListener('input', function () { var v = parseFloat(zi.value.replace(',', '.')); z[sp.key] = isNaN(v) ? 0 : v; aendern(); }); row.appendChild(el('span', { 'class': 'preis-box' }, [el('span', { 'class': 'eur', text: '€' }), zi])); return; }
+          if (sp.art === 'portionen') {
+            var pi = el('input', { type: 'number', min: 1, step: 1, inputmode: 'numeric' }); pi.value = parseInt(z[sp.key], 10) || '';
+            pi.addEventListener('input', function () { z[sp.key] = pi.value ? pi.value + ' Portionen' : ''; aendern(); });
+            row.appendChild(el('span', { 'class': 'port-box' }, [pi, el('span', { text: 'Portionen' })])); return;
+          }
+          var ti = el('input', { type: 'text', placeholder: sp.ph || '' }); ti.value = z[sp.key] || '';
+          ti.addEventListener('input', function () { z[sp.key] = ti.value; aendern(); }); row.appendChild(ti);
+        });
+        row.appendChild(el('button', { type: 'button', 'class': 'zweg', title: 'Zeile entfernen', text: '✕', onclick: function () { arr.splice(i, 1); aendern(); zeichnen(); } }));
+        box.appendChild(row);
+      });
+      box.appendChild(el('button', { type: 'button', 'class': 'add', text: '+ ' + (neuText || 'Zeile hinzufügen'), onclick: function () { var o = {}; spalten.forEach(function (sp) { o[sp.key] = ''; }); arr.push(o); aendern(); zeichnen(); var rs = box.querySelectorAll('.zrow'), ins = rs[rs.length - 1].querySelector('input'); if (ins) ins.focus(); } }));
+    }
+    zeichnen();
+    return box;
+  }
+
+  /* ---------- Gemeinsamer Speicher für Dateien, die mehrere Ansichten nutzen ---------- */
+  var CACHE = {};
+  function holeDatei(pfad) {
+    if (CACHE[pfad]) return Promise.resolve(CACHE[pfad]);
+    return dateiLesen(pfad).then(function (d) { CACHE[pfad] = { daten: JSON.parse(d.text), sha: d.sha }; return CACHE[pfad]; });
+  }
+  function speichereDateien(nachricht, pfade, extra) {
+    var erw = {}, dateien = [];
+    pfade.forEach(function (p) { erw[p] = CACHE[p].sha; dateien.push({ pfad: p, text: JSON.stringify(CACHE[p].daten, null, 2) + '\n' }); });
+    dateien = dateien.concat(extra || []);
+    laden(true, 'Wird gespeichert …');
+    return commit(nachricht, dateien, erw).then(function (neu) {
+      pfade.forEach(function (p) { CACHE[p].sha = neu[p]; });
+      laden(false); setzeDirty(false); FOTOS = {};
+    }, function (e) { pfade.forEach(function (p) { CACHE[p] = null; }); speicherFehler(e); throw e; });
+  }
+  function weg(objekt, pfad) { return pfad.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, objekt); }
+  var SORT = 'src/_data/sortiment.json', ANF = 'src/_data/anfrage.json', START = 'src/_data/startseite.json', GAL = 'src/_data/galerie.json';
+
+  /* ---------- Übersicht: „Was möchtest du heute machen?“ ---------- */
+  function startAnsicht() {
+    laden(true, 'Einen Moment …');
+    return Promise.all([holeDatei(SORT), gh('/repos/' + REPO + '/commits?per_page=6&sha=' + BRANCH).catch(function () { return []; })]).then(function (r) {
+      laden(false);
+      var sort = r[0].daten, commits = r[1], main = $('main'); main.innerHTML = '';
+      var vorname = String((USER && USER.name) || '').split(' ')[0];
+      function kachel(titel, text, icon, ziel) {
+        return el('button', { 'class': 'kachel', onclick: ziel }, [el('span', { 'class': 'k-ic', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' + icon + '"/></svg>' }),
+          el('span', { 'class': 'k-t', text: titel }), el('span', { 'class': 'k-x', text: text })]);
+      }
+      var kacheln = el('div', { 'class': 'kacheln' }, [
+        kachel('Neuigkeit schreiben', 'Neue Sorte, Markttermin, Urlaub: ein kurzer Beitrag für die Startseite.', 'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z', function () { gehe('aktuelles', function () { blogEditor(null); }); }),
+        kachel('Termin eintragen', 'Kaffee-Finkerl, Markt, Adventmarkt: wo man dich persönlich trifft.', NAV[3].icon, function () { gehe('termine'); }),
+        kachel('Produkt ändern oder neu anlegen', 'Torten, Moussetörtchen, Kleines und die Weihnachtsbäckerei.', NAV[4].icon, function () { gehe('produkte'); }),
+        kachel('Preise ändern', 'Alle Preise auf einer Seite. Die Website passt sich überall an.', NAV[5].icon, function () { gehe('preise'); }),
+        kachel('Fotos in die Galerie', 'Deine schönsten Torten zeigen. Mehrere Fotos auf einmal.', NAV[6].icon, function () { gehe('galerie'); }),
+        kachel('Einen Text ändern', 'Startseite, Über mich und die anderen Seiten.', 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', function () { gehe('startseite'); })
+      ]);
+      /* Weihnachtsbäckerei mit einem Klick an und aus */
+      var w = sort.weihnachten || {}, an = !!w.an;
+      var wk = el('div', { 'class': 'card saison-karte' + (an ? ' an' : '') }, [
+        el('div', {}, [el('h3', { text: 'Weihnachtsbäckerei' }), el('p', { html: an ? '<b>Ist gerade auf der Website zu sehen.</b> Kekse, Stollen und Lebkuchen kann man bestellen.' : '<b>Ist gerade ausgeblendet.</b> Niemand sieht Kekse, Stollen und Lebkuchen.' })]),
+        el('button', { 'class': 'btn ' + (an ? 'btn-sec' : 'btn-acc'), text: an ? 'Ausblenden' : 'Einblenden', onclick: function () { weihnachtUmschalten(!an); } })
+      ]);
+      var zuletzt = el('div', { 'class': 'card' }, [el('h3', { text: 'Zuletzt gespeichert' })]);
+      var liste = el('ul', { 'class': 'zuletzt' });
+      (commits || []).forEach(function (c) {
+        var msg = String(c.commit.message).split('\n')[0].replace(/\s*\[skip ci\]/, ''), d = new Date(c.commit.author.date);
+        liste.appendChild(el('li', {}, [el('span', { text: msg.replace(/ \(Redaktion\)$/, '') }), el('small', { text: d.toLocaleDateString('de-AT', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' })]));
+      });
+      zuletzt.appendChild(liste);
+      main.appendChild(el('section', { 'class': 'start' }, [
+        el('h1', { 'class': 'start-h', text: 'Hallo' + (vorname ? ' ' + vorname : '') + '!' }),
+        el('p', { 'class': 'start-sub', text: 'Was möchtest du heute machen?' }),
+        kacheln,
+        el('div', { 'class': 'start-unten' }, [wk, zuletzt]),
+        el('p', { 'class': 'start-hilfe', html: 'Etwas klappt nicht? Michael anrufen: <a href="tel:+436606366189">0660 636 61 89</a>' })
+      ]));
+    });
+  }
+  function weihnachtUmschalten(an) {
+    frage(an ? 'Weihnachtsbäckerei einblenden? Dann erscheinen Kekse, Stollen und Lebkuchen auf der Website und in der Anfrage.' : 'Weihnachtsbäckerei ausblenden? Dann verschwinden Kekse, Stollen und Lebkuchen von der Website und aus der Anfrage. Du kannst sie jederzeit wieder einblenden.', an ? 'Einblenden' : 'Ausblenden').then(function (ja) {
+      if (!ja) return;
+      CACHE[SORT] = null; CACHE[START] = null;
+      Promise.all([holeDatei(SORT), holeDatei(START)]).then(function () {
+        CACHE[SORT].daten.weihnachten.an = an;
+        if ('neuAn' in CACHE[START].daten) CACHE[START].daten.neuAn = an;
+        return speichereDateien('Weihnachtsbäckerei ' + (an ? 'eingeblendet' : 'ausgeblendet'), [SORT, START]);
+      }).then(function () { toast(an ? 'Eingeblendet. In etwa einer Minute ist es auf der Website.' : 'Ausgeblendet. In etwa einer Minute ist es von der Website verschwunden.'); gehe('start'); }).catch(function () { });
+    });
+  }
+
+  /* ---------- Produkte: Bilderkatalog ---------- */
+  var KATS = [
+    { id: 'torten', titel: 'Torten', sub: 'Deine Klassiker. Preise und Größen kommen aus der Preistabelle.', pfad: 'torten', neu: 'Neue Torte',
+      felder: ['name', 'text', 'allergene', 'foto', 'fotoSchnitt'], mehr: ['abPreis', 'groessenText', 'groessen', 'fotoAlt'] },
+    { id: 'moussetoertchen', titel: 'Moussetörtchen', sub: 'Preise und Größen kommen aus der Preistabelle.', pfad: 'moussetoertchen', neu: 'Neues Moussetörtchen', vorName: 'Moussetörtchen ',
+      felder: ['beiname', 'name', 'text', 'allergene', 'saison', 'foto', 'fotoSchnitt'], mehr: ['abPreis', 'groessen', 'fotoAlt'] },
+    { id: 'klein', titel: 'Kleines', sub: 'Alles, was keine Torte ist: Gugelhupf, Linzertorte, Schokolade, Schnitten …', pfad: 'klein', neu: 'Neues Produkt',
+      felder: ['neu', 'name', 'text', 'allergene', 'preise', 'foto', 'fotoSchnitt'], mehr: ['fotoAlt', 'sorten', 'varianten'] },
+    { id: 'kekse', titel: 'Weihnachtskekse', sub: 'Alle Sorten kommen in die bunte Mischung. Die Preise je Packung stehen bei „Preise“.', pfad: 'weihnachten.kekse', neu: 'Neue Kekssorte', saisonal: true,
+      felder: ['name', 'text', 'foto'], mehr: ['fotoAlt'] },
+    { id: 'dazu', titel: 'Weihnachten: Stollen, Lebkuchen & Co.', sub: 'Erscheint unter der Keksbestellung.', pfad: 'weihnachten.dazu', neu: 'Neues Weihnachtsprodukt', saisonal: true,
+      felder: ['name', 'preise', 'foto', 'fotoSchnitt'], mehr: ['zweitesFoto'] }
+  ];
+  function standardPreis(sort, kat) {
+    if (kat.id === 'torten' && sort.tortenPreise && sort.tortenPreise[0]) return { ab: 'ab ' + sort.tortenPreise[0].preis, gr: 'Ab ' + sort.tortenPreise[0].groesse + ' · auch für 100 Gäste und mehr' };
+    if (kat.id === 'moussetoertchen' && sort.moussePreise && sort.moussePreise[0]) {
+      var n = sort.moussePreise.map(function (p) { return parseInt(p.groesse, 10); }).filter(Boolean);
+      return { ab: 'ab ' + sort.moussePreise[0].preis, gr: (n.length > 1 ? n.slice(0, -1).join(', ') + ' oder ' + n[n.length - 1] : n[0]) + ' Portionen' };
+    }
+    return { ab: '', gr: '' };
+  }
+  function kurzPreis(p, sort, kat) {
+    if (kat.id === 'torten' || kat.id === 'moussetoertchen') return p.abPreis || standardPreis(sort, kat).ab;
+    if (p.varianten && p.varianten.length) return 'ab ' + p.varianten.map(function (v) { return v.preis; }).sort(function (a, b) { return preisZahl(a) - preisZahl(b); })[0];
+    if (p.preise && p.preise.length) { var z = p.preise.map(function (q) { return preisZahl(q.preis); }).filter(function (x) { return x != null; }); if (z.length) return (z.length > 1 ? 'ab ' : '') + preisText(Math.min.apply(null, z)); }
+    return kat.id === 'kekse' ? 'in der bunten Mischung' : '';
+  }
+  function produkte(offenKat) {
+    laden(true, 'Produkte werden geladen …');
+    return holeDatei(SORT).then(function (d) {
+      laden(false);
+      var sort = d.daten, main = $('main'); main.innerHTML = '';
+      main.appendChild(el('div', { 'class': 'lhead' }, [el('div', {}, [el('h1', { text: 'Produkte' }), el('p', { text: 'Tipp auf ein Produkt, um es zu ändern. Mit „+“ legst du ein neues an.' })])]));
+      var reiter = el('div', { 'class': 'reiter' }), inhalt = el('div');
+      var kats = KATS.slice();
+      if (sort.weihnachten && sort.weihnachten.an) kats = kats.filter(function (k) { return k.saisonal; }).concat(kats.filter(function (k) { return !k.saisonal; }));
+      kats.forEach(function (k) { reiter.appendChild(el('a', { href: '#kat-' + k.id, text: k.titel, onclick: function (e) { e.preventDefault(); var z = document.getElementById('kat-' + k.id); if (z) window.scrollTo({ top: z.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' }); } })); });
+      main.appendChild(reiter);
+      kats.forEach(function (k) {
+        var liste = weg(sort, k.pfad) || [], raster = el('div', { 'class': 'pkatalog' });
+        liste.forEach(function (p, i) {
+          var foto = p.foto ? el('img', { src: fotoBild(p.foto), alt: '', loading: 'lazy', onerror: function () { this.replaceWith(el('span', { 'class': 'pk-leer', text: 'Foto folgt' })); } }) : el('span', { 'class': 'pk-leer', text: 'Foto folgt' });
+          raster.appendChild(el('button', { 'class': 'pk' + (p.aus ? ' pk-aus' : ''), onclick: function () { produktEditor(k, i); } }, [
+            el('span', { 'class': 'pk-bild' }, [foto, p.aus ? el('span', { 'class': 'pk-badge', text: 'Nicht im Angebot' }) : (p.neu ? el('span', { 'class': 'pk-badge neu', text: 'Neu' }) : null)]),
+            el('span', { 'class': 'pk-name', text: (p.beiname ? p.beiname + ': ' : '') + (p.name || 'Ohne Namen') }),
+            el('span', { 'class': 'pk-preis', text: kurzPreis(p, sort, k) })
+          ]));
+        });
+        raster.appendChild(el('button', { 'class': 'pk pk-neu', onclick: function () { produktEditor(k, null); } }, [el('span', { 'class': 'pk-plus', text: '+' }), el('span', { 'class': 'pk-name', text: k.neu })]));
+        inhalt.appendChild(el('section', { 'class': 'kat', id: 'kat-' + k.id }, [
+          el('div', { 'class': 'kat-kopf' }, [el('h2', { text: k.titel }), k.saisonal && !(sort.weihnachten && sort.weihnachten.an) ? el('span', { 'class': 'badge', text: 'gerade ausgeblendet' }) : null]),
+          el('p', { 'class': 'kat-sub', text: k.sub }), raster
+        ]));
+      });
+      main.appendChild(inhalt);
+      if (offenKat) setTimeout(function () { var z = document.getElementById('kat-' + offenKat); if (z) window.scrollTo(0, z.getBoundingClientRect().top + window.pageYOffset - 70); }, 30);
+    });
+  }
+  /* ---------- Ein Produkt bearbeiten ---------- */
+  function schemaFeld(pfad) {
+    /* holt die Feldbeschreibung aus dem Schema, z. B. 'klein.sorten' */
+    var teile = pfad.split('.'), fs = SCHEMA.sortiment.files[0].fields, f = null;
+    teile.forEach(function (t) { f = (fs || []).filter(function (x) { return x.name === t; })[0]; fs = f && (f.fields || (f.field && f.field.fields)); });
+    return f;
+  }
+  function produktEditor(kat, index) {
+    var d = CACHE[SORT], sort = d.daten, liste = weg(sort, kat.pfad);
+    if (!liste) { liste = []; var teile = kat.pfad.split('.'), o = sort; teile.slice(0, -1).forEach(function (t) { o = o[t] = o[t] || {}; }); o[teile[teile.length - 1]] = liste; }
+    var istNeu = index == null, p = istNeu ? { name: '' } : kopie(liste[index]), pos = istNeu ? liste.length : index;
+    if (istNeu && (kat.id === 'klein' || kat.id === 'dazu')) p.preise = [{}];
+    FOTOS = {}; setzeDirty(false);
+    var main = $('main'); main.innerHTML = ''; window.scrollTo(0, 0);
+    var std = standardPreis(sort, kat), karte = el('div', { 'class': 'vk-wrap' });
+    function geaendert() { setzeDirty(true); vorschau(); }
+    var form = el('div', { 'class': 'form' });
+    /* 1. Im Angebot */
+    form.appendChild(el('div', { 'class': 'angebot' + (p.aus ? ' aus' : '') }, [schalter('Gerade im Angebot', !p.aus, function (v) { if (v) delete p.aus; else p.aus = true; form.querySelector('.angebot').classList.toggle('aus', !v); geaendert(); },
+      'Ausgeschaltet verschwindet es von der Website und aus der Anfrage, bleibt aber hier gespeichert. Praktisch für Saisonsorten.')]));
+    function textFeld(key, titel, ph, hint, lang, frei) {
+      var id = 'p_' + key, inp = lang ? el('textarea', { id: id, rows: 3, placeholder: ph || '' }) : el('input', { type: 'text', id: id, placeholder: ph || '' });
+      inp.value = p[key] || '';
+      inp.addEventListener('input', function () { if (inp.value === '' && frei) delete p[key]; else p[key] = inp.value; box.classList.remove('fehler'); geaendert(); });
+      var box = el('div', { 'class': 'f', 'data-feld': key }, [el('label', { 'for': id, html: esc(titel) + (frei ? ' <em>(freiwillig)</em>' : '') }), inp, hint ? el('div', { 'class': 'h', text: hint }) : null]);
+      return box;
+    }
+    function foto(key, titel, hint, frei) { return fotoFeld({ label: titel, hint: hint }, function () { return p[key]; }, function (v) { if (v) p[key] = v; else delete p[key]; geaendert(); }, frei); }
+    var BAU = {
+      name: function () { return textFeld('name', 'Name', kat.id === 'kekse' ? 'z. B. Vanillekipferl' : kat.id === 'klein' ? 'z. B. Cremeschnitten' : 'z. B. Himbeer-Pistazie'); },
+      beiname: function () { return textFeld('beiname', 'Kleine Zeile über dem Namen', 'z. B. Winterwunder I', null, false, true); },
+      text: function () { return textFeld('text', 'Beschreibung', 'Was steckt drin, was macht sie besonders?', 'Zwei, drei Sätze reichen. Ohne Anführungszeichen.', true); },
+      allergene: function () { return allergenFeld('Allergene', function () { return p.allergene; }, function (v) { if (v) p.allergene = v; else delete p.allergene; geaendert(); }); },
+      saison: function () { return schalter('Wintersorte', !!p.saison, function (v) { if (v) p.saison = true; else delete p.saison; geaendert(); }, 'Bekommt auf der Website das Abzeichen „Winter“.'); },
+      neu: function () { return schalter('Als „Neu“ markieren', !!p.neu, function (v) { p.neu = v; geaendert(); }, 'Ein kleines Abzeichen „Neu“ auf dem Foto.'); },
+      foto: function () { return foto('foto', 'Foto', 'Am schönsten: quadratisch, heller Hintergrund, von schräg oben.', false); },
+      fotoSchnitt: function () { return foto('fotoSchnitt', kat.id === 'dazu' ? 'Zweites Foto, zum Beispiel verpackt' : 'Foto angeschnitten', 'Erscheint, wenn man über das Foto fährt oder auf „' + (kat.id === 'dazu' ? 'Verpackt' : 'Anschnitt') + '“ tippt.', true); },
+      preise: function () {
+        if (!Array.isArray(p.preise)) p.preise = [];
+        var sp = kat.id === 'dazu' ? [{ key: 'menge', titel: 'Menge', ph: 'z. B. 250 g' }, { key: 'preis', titel: 'Preis', art: 'preis' }]
+          : [{ key: 'groesse', titel: 'Größe', ph: 'z. B. Klein' }, { key: 'zusatz', titel: 'Info (freiwillig)', ph: 'z. B. ∅ 12 cm, 3 Portionen' }, { key: 'preis', titel: 'Preis', art: 'preis' }];
+        return el('div', { 'class': 'f', 'data-feld': 'preise' }, [el('span', { 'class': 'lbl', text: 'Größen und Preise' }), zeilenTabelle(p.preise, sp, geaendert, 'Weitere Größe'),
+          el('div', { 'class': 'h', text: kat.id === 'klein' ? 'Gibt es nur eine Größe? Dann nur eine Zeile ausfüllen, zum Beispiel „Stück“.' : '' })]);
+      },
+      abPreis: function () { return textFeld('abPreis', 'Preis auf der Karte', std.ab, 'Leer lassen: dann steht automatisch „' + std.ab + '“ aus deiner Preistabelle.', false, true); },
+      groessenText: function () { return textFeld('groessenText', 'Größen auf der Karte', std.gr, 'Leer lassen: dann steht „' + std.gr + '“.', false, true); },
+      groessen: function () { return textFeld('groessen', 'Welche Größen kann man anfragen?', 'alle Größen', 'Leer lassen: alle Größen aus der Preistabelle. Nur einschränken, wenn nötig, z. B. „6 bis 20 Portionen“.', false, true); },
+      fotoAlt: function () { return textFeld('fotoAlt', 'Bildbeschreibung für Google', (p.name || 'Name') + ' von Süßer Fink', 'Leer lassen: dann steht dort der Name.', false, true); },
+      zweitesFoto: function () { return textFeld('zweitesFoto', 'Name des zweiten Fotos', 'verpackt', 'So heißt der Knopf zum Umschalten.', false, true); },
+      sorten: function () { var f = schemaFeld('klein.sorten'); return f ? feldBauen(f, p, 'sorten', geaendert, 1, 'sorten') : null; },
+      varianten: function () { var f = schemaFeld('klein.varianten'); return f ? feldBauen(f, p, 'varianten', geaendert, 1, 'varianten') : null; }
+    };
+    OHNE = [];
+    kat.felder.forEach(function (k) { var x = BAU[k] && BAU[k](); if (x) form.appendChild(x); });
+    var mehrIn = el('div', { 'class': 'grp-in' });
+    kat.mehr.forEach(function (k) { var x = BAU[k] && BAU[k](); if (x) mehrIn.appendChild(x); });
+    if (kat.id === 'klein') mehrIn.insertBefore(el('p', { 'class': 'h', text: 'Sorten: wie beim Gugelhupf, eine Auswahl unter dem Produkt. Sorten im Fenster: wie bei der Bruchschokolade, jede Sorte mit eigenem Foto und Preis.' }), mehrIn.children[1] || null);
+    form.appendChild(el('details', { 'class': 'grp grp-technik' }, [el('summary', { html: 'Mehr Einstellungen <small>selten nötig</small>' }), mehrIn]));
+    /* Reihenfolge */
+    if (!istNeu && liste.length > 1) {
+      form.appendChild(el('div', { 'class': 'f reihe' }, [el('span', { 'class': 'lbl', text: 'Position auf der Website' }),
+        el('div', { 'class': 'reihe-btns' }, [
+          el('button', { type: 'button', 'class': 'btn btn-sec btn-klein', text: '← Weiter nach vorne', disabled: pos === 0, onclick: function () { if (pos > 0) { pos--; geaendert(); posTxt.textContent = (pos + 1) + '. von ' + liste.length; } } }),
+          el('button', { type: 'button', 'class': 'btn btn-sec btn-klein', text: 'Weiter nach hinten →', disabled: pos === liste.length - 1, onclick: function () { if (pos < liste.length - 1) { pos++; geaendert(); posTxt.textContent = (pos + 1) + '. von ' + liste.length; } } })
+        ])]));
+      var posTxt = el('div', { 'class': 'h', text: (pos + 1) + '. von ' + liste.length });
+      form.appendChild(posTxt);
+    }
+
+    function vorschau() {
+      var name = (kat.vorName || '') + (p.name || ''), bild = p.foto ? '<img src="' + esc(fotoBild(p.foto)) + '" alt="">' : '<span class="vk-leer"><img src="/assets/img/logo-suesser-fink.png" alt=""><span>Foto folgt</span></span>';
+      var h = '<div class="vk' + (p.aus ? ' vk-aus' : '') + '"><div class="vk-bild">' + bild + (p.saison ? '<span class="vk-badge">Winter</span>' : p.neu ? '<span class="vk-badge">Neu</span>' : '') + '</div><div class="vk-body">';
+      if (p.beiname) h += '<span class="vk-kicker">' + esc(p.beiname) + '</span>';
+      h += '<h3>' + (esc(name) || '<span style="opacity:.35">Name</span>') + '</h3>';
+      if (kat.id === 'torten' || kat.id === 'moussetoertchen') h += '<span class="vk-preis">' + esc(p.abPreis || std.ab) + '</span><span class="vk-gr">' + esc(p.groessenText || p.groessen || std.gr) + '</span>';
+      if (p.text) h += '<p>' + esc(p.text) + '</p>';
+      if (p.preise && p.preise.length) h += '<ul class="vk-pz">' + p.preise.filter(function (q) { return q.preis || q.groesse || q.menge; }).map(function (q) { return '<li><span>' + esc(q.groesse || q.menge || '') + (q.zusatz ? '<small>' + esc(q.zusatz) + '</small>' : '') + '</span><b>' + esc(q.preis || '') + '</b></li>'; }).join('') + '</ul>';
+      if (p.allergene) h += '<span class="vk-al">Allergene ' + esc(p.allergene) + '</span>';
+      if (kat.id === 'torten' || kat.id === 'moussetoertchen') h += '<span class="vk-cta">Anfragen +</span>';
+      h += '</div></div>';
+      if (p.aus) h += '<p class="info" style="margin-top:14px">Nicht im Angebot: Dieses Produkt ist auf der Website gerade nicht zu sehen.</p>';
+      karte.innerHTML = h;
+    }
+    function zurueck() { produkte(kat.id); }
+    function speichern() {
+      if (!String(p.name || '').trim()) { var b = form.querySelector('[data-feld="name"]'); b.classList.add('fehler'); b.querySelector('input').focus(); toast('Bitte einen Namen eintragen.', true); return; }
+      if (p.preise) p.preise = p.preise.filter(function (q) { return q.preis || q.groesse || q.menge || q.zusatz; });
+      if (kat.id === 'klein' && !p.id) { var basis = slug(p.name), id = basis, n = 2; while (liste.some(function (x) { return x.id === id; })) id = basis + '-' + n++; p.id = id; }
+      if (kat.id === 'klein' && p.neu === undefined) p.neu = false;
+      var alt = liste.slice();
+      if (istNeu) liste.push(p); else liste[index] = p;
+      if (pos !== (istNeu ? liste.length - 1 : index)) { var x = liste.splice(istNeu ? liste.length - 1 : index, 1)[0]; liste.splice(pos, 0, x); }
+      speichereDateien((istNeu ? 'Neues Produkt: ' : 'Produkt geändert: ') + p.name, [SORT], fotoDateien(p)).then(function () {
+        toast('Gespeichert. In etwa einer Minute ist es auf der Website.'); produkte(kat.id);
+      }).catch(function () { liste.length = 0; [].push.apply(liste, alt); });
+    }
+    function loeschen() {
+      frage('„' + (p.name || 'Dieses Produkt') + '“ endgültig löschen? Tipp: Wenn es nur vorübergehend nicht angeboten wird, schalte lieber „Gerade im Angebot“ aus.', 'Endgültig löschen').then(function (ja) {
+        if (!ja) return;
+        var alt = liste.slice(); liste.splice(index, 1);
+        speichereDateien('Produkt gelöscht: ' + (p.name || ''), [SORT]).then(function () { toast('Gelöscht.'); produkte(kat.id); }).catch(function () { liste.length = 0; [].push.apply(liste, alt); });
+      });
+    }
+    main.appendChild(kopfLeiste(istNeu ? kat.neu : (p.name || 'Produkt'), zurueck, speichern, istNeu ? null : loeschen));
+    main.appendChild(el('p', { 'class': 'ebar-sub', text: kat.titel + ': ' + kat.sub }));
+    main.appendChild(el('div', { 'class': 'ed' }, [form, el('div', { 'class': 'prev' }, [el('div', { 'class': 'ptab', text: 'So sieht es auf der Website aus' }), el('div', { 'class': 'vk-buehne' }, [karte])])]));
+    setzeDirty(false); if (istNeu) $('bSave').disabled = false;
+    vorschau();
+    if (istNeu) { var nf = form.querySelector('[data-feld="name"] input'); if (nf) nf.focus(); }
+  }
+  /* ---------- Preise: alles auf einer Seite ---------- */
+  function preise() {
+    laden(true, 'Preise werden geladen …');
+    CACHE[SORT] = null; CACHE[ANF] = null;
+    return Promise.all([holeDatei(SORT), holeDatei(ANF)]).then(function () {
+      laden(false);
+      var s = CACHE[SORT].daten, a = CACHE[ANF].daten, main = $('main'); main.innerHTML = '';
+      var geaendert = { s: false, a: false };
+      function aS() { geaendert.s = true; setzeDirty(true); }
+      function aA() { geaendert.a = true; setzeDirty(true); }
+      function block(titel, sub, kids) { return el('section', { 'class': 'card pblock' }, [el('h2', { text: titel }), sub ? el('p', { 'class': 'h', text: sub }) : null].concat(kids)); }
+      function hinweisFeld(obj, key, titel, art) { var f = { name: key, label: titel, widget: 'text' }; return feldBauen(f, obj, key, art, 1, key); }
+      var inhalt = el('div', { 'class': 'pspalten' });
+      /* Torten und Moussetörtchen */
+      inhalt.appendChild(block('Torten', 'Gilt für alle Torten. Der kleinste Preis erscheint automatisch als „ab …“ auf den Torten-Karten.', [
+        zeilenTabelle(s.tortenPreise = s.tortenPreise || [], [{ key: 'groesse', titel: 'Größe', art: 'portionen' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe'),
+        hinweisFeld(s, 'tortenHinweis', 'Satz unter der Tabelle', aS)]));
+      inhalt.appendChild(block('Moussetörtchen', 'Gilt für alle Moussetörtchen.', [
+        zeilenTabelle(s.moussePreise = s.moussePreise || [], [{ key: 'groesse', titel: 'Größe', art: 'portionen' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe'),
+        hinweisFeld(s, 'mousseHinweis', 'Satz unter der Tabelle', aS)]));
+      /* Kleines */
+      var kl = [];
+      (s.klein || []).forEach(function (p) {
+        kl.push(el('h3', { text: p.name + (p.aus ? ' (nicht im Angebot)' : '') }));
+        if (p.varianten && p.varianten.length) kl.push(zeilenTabelle(p.varianten, [{ key: 'name', titel: 'Sorte' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Sorte'));
+        kl.push(zeilenTabelle(p.preise = p.preise || [], [{ key: 'groesse', titel: 'Größe' }, { key: 'zusatz', titel: 'Info' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe'));
+      });
+      inhalt.appendChild(block('Kleines', 'Gugelhupf, Linzertorte, Schokolade und alles andere. Neue Produkte legst du bei „Produkte“ an.', kl));
+      /* Weihnachten */
+      var w = s.weihnachten || {}, wk = [];
+      (w.packungen || []).forEach(function (pk) { wk.push(el('h3', { text: 'Kekse ' + (pk.kurz === 'Keksdose' ? 'in der Keksdose' : 'im ' + (pk.kurz || pk.titel)) })); wk.push(zeilenTabelle(pk.preise = pk.preise || [], [{ key: 'menge', titel: 'Menge', ph: 'z. B. 300 g' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe')); });
+      (w.dazu || []).forEach(function (x) { wk.push(el('h3', { text: x.name })); wk.push(zeilenTabelle(x.preise = x.preise || [], [{ key: 'menge', titel: 'Menge' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe')); });
+      inhalt.appendChild(block('Weihnachtsbäckerei', w.an ? 'Ist gerade auf der Website zu sehen.' : 'Ist gerade ausgeblendet. Du kannst die Preise trotzdem schon vorbereiten.', wk));
+      /* Wunschtorten */
+      var wu = [];
+      wu.push(feldBauen({ name: 'wunschAnker', label: 'Großer Preis oben', widget: 'string', hint: 'z. B. ab € 6,50 pro Portion' }, s, 'wunschAnker', aS, 1));
+      wu.push(el('h3', { text: 'Die Grundformen' }));
+      (s.wunschBasis || []).forEach(function (b) { wu.push(feldBauen({ name: 'preis', label: b.titel, widget: 'string' }, b, 'preis', aS, 1)); });
+      wu.push(el('h3', { text: 'Dekor und Extras' }));
+      (s.wunschExtras || []).forEach(function (b) { wu.push(feldBauen({ name: 'preis', label: b.titel, widget: 'string' }, b, 'preis', aS, 1)); });
+      if (s.druck) wu.push(el('h3', { text: 'Essbarer Fotodruck' }), feldBauen({ name: 'preis', label: 'Preis pro A4-Druck', widget: 'string' }, s.druck, 'preis', aS, 1));
+      inhalt.appendChild(block('Wunschtorten: so steht es auf der Website', 'Diese Preise lesen die Kundinnen auf der Sortiment-Seite.', wu));
+      /* Richtpreis-Rechner der Anfrage */
+      var rr = [];
+      rr.push(el('h3', { text: 'Grundformen' }));
+      rr.push(zeilenTabelle(a.wunschStile = a.wunschStile || [], [{ key: 'titel', titel: 'Grundform' }, { key: 'abPreis', titel: 'Mindestpreis', art: 'zahl' }, { key: 'proPortion', titel: 'pro Portion', art: 'zahl' }], aA, 'Weitere Grundform'));
+      rr.push(el('h3', { text: 'Dekor zum Ankreuzen' }));
+      rr.push(zeilenTabelle(a.wunschDekor = a.wunschDekor || [], [{ key: 'titel', titel: 'Dekor' }, { key: 'preis', titel: 'Preis', art: 'zahl' }], aA, 'Weiteres Dekor'));
+      inhalt.appendChild(block('Wunschtorten: Richtpreis in der Anfrage', 'Damit rechnet die Anfrage einen ungefähren Preis aus („ab ca.“). Den genauen Preis nennst immer du. Bitte gleich halten mit den Preisen darüber.', rr));
+      function speichern() {
+        var pf = []; if (geaendert.s) pf.push(SORT); if (geaendert.a) pf.push(ANF);
+        if (!pf.length) return;
+        speichereDateien('Preise geändert (Redaktion)', pf).then(function () { geaendert.s = geaendert.a = false; toast('Gespeichert. In etwa einer Minute stehen die neuen Preise auf der Website.'); }).catch(function () { });
+      }
+      main.appendChild(kopfLeiste('Preise', null, speichern));
+      main.appendChild(el('p', { 'class': 'ebar-sub', text: 'Alle Preise auf einer Seite. Erst alles ändern, dann einmal oben auf „Speichern“. Die Website passt sich überall an, auch in der Anfrage.' }));
+      main.appendChild(inhalt);
+      setzeDirty(false);
+    });
+  }
+
+  /* ---------- Galerie: Fotoraster ---------- */
+  function galerie(filter) {
+    laden(true, 'Galerie wird geladen …');
+    return holeDatei(GAL).then(function (d) {
+      laden(false);
+      var g = d.daten, bilder = g.bilder = g.bilder || [], kats = g.kategorien || [], main = $('main'); main.innerHTML = '';
+      var aktiv = filter || 'alle', neuKat = kats[0] ? kats[0].id : '';
+      function katName(id) { var k = kats.filter(function (x) { return x.id === id; })[0]; return k ? (k.kurz || k.titel) : id; }
+      var chips = el('div', { 'class': 'chips gfilter' }), raster = el('div', { 'class': 'graster' });
+      function zeichnen() {
+        chips.innerHTML = '';
+        [{ id: 'alle', titel: 'Alle' }].concat(kats).forEach(function (k) {
+          var n = k.id === 'alle' ? bilder.length : bilder.filter(function (b) { return b.kat === k.id; }).length;
+          chips.appendChild(el('button', { type: 'button', 'class': 'chip' + (aktiv === k.id ? ' on' : ''), html: esc(k.kurz || k.titel) + ' <small>' + n + '</small>', onclick: function () { aktiv = k.id; zeichnen(); } }));
+        });
+        raster.innerHTML = '';
+        bilder.forEach(function (b, i) {
+          if (aktiv !== 'alle' && b.kat !== aktiv) return;
+          raster.appendChild(el('button', { 'class': 'gb', onclick: function () { fotoBearbeiten(i); } }, [el('img', { src: fotoBild(b.datei), alt: b.alt || '', loading: 'lazy', onerror: function () { this.style.visibility = 'hidden'; } }), FOTOS[b.datei] ? el('span', { 'class': 'gb-neu', text: 'Neu, noch nicht gespeichert' }) : (aktiv === 'alle' ? el('span', { text: katName(b.kat) }) : null)]));
+        });
+      }
+      /* mehrere Fotos auf einmal */
+      var multi = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+      var katWahl = el('select', { 'class': 'sel' }); kats.forEach(function (k) { var o = el('option', { value: k.id, text: k.titel }); katWahl.appendChild(o); });
+      multi.addEventListener('change', function () {
+        var dateien = [].slice.call(multi.files); multi.value = ''; if (!dateien.length) return;
+        laden(true, dateien.length === 1 ? 'Foto wird vorbereitet …' : dateien.length + ' Fotos werden vorbereitet …');
+        var neu = [];
+        dateien.reduce(function (pr, f) { return pr.then(function () { return fotoVorbereiten(f).then(function (pfad) { neu.push({ datei: pfad, kat: katWahl.value, alt: '', anlass: '' }); }, function () { }); }); }, Promise.resolve()).then(function () {
+          laden(false);
+          if (!neu.length) { toast('Diese Dateien sind keine Fotos, die ich lesen kann.', true); return; }
+          [].unshift.apply(bilder, neu); aktiv = katWahl.value; setzeDirty(true); zeichnen();
+          toast(neu.length === 1 ? 'Foto ist dazugekommen. Jetzt noch speichern.' : neu.length + ' Fotos sind dazugekommen. Jetzt noch speichern.');
+        });
+      });
+      var upload = el('div', { 'class': 'card gupload' }, [el('h3', { text: 'Neue Fotos hinzufügen' }), el('div', { 'class': 'gup-zeile' }, [el('label', { text: 'Kategorie' }), katWahl,
+        el('button', { 'class': 'btn btn-acc', text: 'Fotos auswählen', onclick: function () { multi.click(); } }), multi]), el('p', { 'class': 'h', text: 'Du kannst mehrere Fotos auf einmal auswählen. Neue Fotos erscheinen ganz vorne.' })]);
+      function fotoBearbeiten(i) {
+        var b = bilder[i], box = el('div', { 'class': 'modal' }), sel = el('select', { 'class': 'sel' });
+        kats.forEach(function (k) { var o = el('option', { value: k.id, text: k.titel }); if (k.id === b.kat) o.selected = true; sel.appendChild(o); });
+        var alt = el('input', { type: 'text', placeholder: 'z. B. Hochzeitstorte mit weißen Rosen' }); alt.value = b.alt || '';
+        function zu() { box.remove(); zeichnen(); }
+        box.appendChild(el('div', { 'class': 'modal-box gmodal' }, [
+          el('img', { src: fotoBild(b.datei), alt: '' }),
+          el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: 'Kategorie' }), sel]),
+          el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: 'Was ist zu sehen? (freiwillig)' }), alt, el('div', { 'class': 'h', text: 'Hilft Google und Menschen, die nicht sehen können.' })]),
+          el('div', { 'class': 'modal-btns gm-btns' }, [
+            el('button', { 'class': 'btn btn-red', text: 'Foto entfernen', onclick: function () { frage('Dieses Foto aus der Galerie entfernen?', 'Entfernen').then(function (ja) { if (ja) { bilder.splice(i, 1); setzeDirty(true); zu(); } }); } }),
+            i > 0 ? el('button', { 'class': 'btn btn-sec', text: 'Ganz nach vorne', onclick: function () { bilder.unshift(bilder.splice(i, 1)[0]); setzeDirty(true); zu(); } }) : null,
+            el('button', { 'class': 'btn btn-acc', text: 'Fertig', onclick: function () { if (sel.value !== b.kat || alt.value !== (b.alt || '')) { b.kat = sel.value; b.alt = alt.value; setzeDirty(true); } zu(); } })
+          ])
+        ]));
+        box.addEventListener('click', function (e) { if (e.target === box) zu(); });
+        document.body.appendChild(box);
+      }
+      function speichern() {
+        speichereDateien('Galerie geändert (Redaktion)', [GAL], fotoDateien(g)).then(function () { toast('Gespeichert. In etwa einer Minute ist die Galerie aktuell.'); }).catch(function () { CACHE[GAL] = null; });
+      }
+      main.appendChild(kopfLeiste('Galerie', null, speichern));
+      main.appendChild(el('p', { 'class': 'ebar-sub', text: 'Tipp auf ein Foto, um die Kategorie zu ändern oder es zu entfernen. Erst alles ändern, dann einmal speichern.' }));
+      main.appendChild(upload); main.appendChild(chips); main.appendChild(raster);
+      zeichnen(); setzeDirty(false);
     });
   }
 
@@ -552,7 +1033,7 @@
       var av = $('av'); av.title = USER.name || USER.login;
       if (USER.avatar_url) av.innerHTML = '<img src="' + esc(USER.avatar_url) + '" alt="">'; else av.textContent = (USER.name || USER.login || 'A')[0].toUpperCase();
       seitenleiste();
-      var ziel = location.hash.slice(1); if (!SCHEMA[ziel]) ziel = 'aktuelles';
+      var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'start';
       gehe(ziel);
     }).catch(function (e) {
       if (e.message === 'abgemeldet') return;
@@ -562,7 +1043,7 @@
     });
   }
   window.addEventListener('hashchange', function () {
-    var z = location.hash.slice(1); if (!SCHEMA || !SCHEMA[z] || z === AKTIV) return;
+    var z = location.hash.slice(1); if (!SCHEMA || !navNach(z).id || z === AKTIV) return;
     wechselErlaubt().then(function (ok) { if (ok) gehe(z); else try { history.replaceState(null, '', '#' + AKTIV); } catch (x) { } });
   });
   $('bLogin').addEventListener('click', anmelden);
