@@ -1,4 +1,3 @@
 {
-  "layout": "beitrag.njk",
-  "permalink": "/aktuelles/{{ page.fileSlug }}/"
+  "layout": "beitrag.njk"
 }

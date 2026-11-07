@@ -182,9 +182,9 @@
     <ul id="hauptmenue">
       <li><a href="/sortiment/"{% if page.url == '/sortiment/' %} class="active"{% endif %}>Sortiment{% if sortiment.weihnachten.an %}<span class="nav-stern" aria-hidden="true">✦</span>{% endif %}</a></li>
       <li><a href="/galerie/"{% if page.url == '/galerie/' %} class="active"{% endif %}>Galerie</a></li>
-      <li><a href="/aktuelles/"{% if "/aktuelles/" in page.url %} class="active"{% endif %}>Aktuelles</a></li>
+      <li><a href="/aktuelles/"{% if page.url and "/aktuelles/" in page.url %} class="active"{% endif %}>Aktuelles</a></li>
       <li><a href="/ueber-mich/"{% if page.url == '/ueber-mich/' %} class="active"{% endif %}>Über mich</a></li>
-      <li><a href="/kontakt/"{% if "/kontakt/" in page.url %} class="active"{% endif %}>Kontakt</a></li>
+      <li><a href="/kontakt/"{% if page.url and "/kontakt/" in page.url %} class="active"{% endif %}>Kontakt</a></li>
       <li><a href="/anfrage/" class="nav-cta" id="navKorb"><span class="nav-cta-t">Anfrage</span><span class="korb-zahl" hidden aria-label="Dinge in deiner Anfrage"></span></a></li>
     </ul>
     <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptmenue"
