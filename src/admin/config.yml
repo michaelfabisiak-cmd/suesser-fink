@@ -1,12 +1,11 @@
 # Süßer Fink · Redaktions-Portal (Sveltia CMS / Decap CMS)
 # Automatisch erzeugt am 04.11.2026 aus den Inhaltsdateien, damit jedes Feld bearbeitbar ist.
-# Vor dem Livegang: repo und base_url eintragen (siehe liesmich-technik.md).
+# Login über den eingebauten GitHub-OAuth-Dienst von Netlify (kein eigener Auth-Worker nötig).
 
 backend:
   name: github
-  repo: PLATZHALTER_GITHUB_BENUTZER/suesser-fink
+  repo: michaelfabisiak-cmd/suesser-fink
   branch: main
-  base_url: https://PLATZHALTER-AUTH.workers.dev
   commit_messages:
     create: 'Neuer Beitrag: {{slug}}'
     update: 'Inhalt geändert: {{collection}}'
