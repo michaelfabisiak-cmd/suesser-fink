@@ -561,6 +561,10 @@
       else zeigLogin('Verbindung hat nicht geklappt. Bitte prüfe das Internet und lade die Seite neu.');
     });
   }
+  window.addEventListener('hashchange', function () {
+    var z = location.hash.slice(1); if (!SCHEMA || !SCHEMA[z] || z === AKTIV) return;
+    wechselErlaubt().then(function (ok) { if (ok) gehe(z); else try { history.replaceState(null, '', '#' + AKTIV); } catch (x) { } });
+  });
   $('bLogin').addEventListener('click', anmelden);
   $('bLogout').addEventListener('click', function () { wechselErlaubt().then(function (ok) { if (ok) { DIRTY = false; abmelden(); } }); });
   try { TOKEN = localStorage.getItem(TOKEN_KEY); } catch (x) { }
