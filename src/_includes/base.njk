@@ -95,6 +95,7 @@
           "availability": "https://schema.org/PreOrder",
           "url": "{{ site.url }}/sortiment/"
         },
+{% if sortiment.weihnachten.an %}
         {
           "@type": "Offer",
           "name": "Weihnachtsbäckerei, zehn Sorten Kekse",
@@ -103,6 +104,7 @@
           "availability": "https://schema.org/PreOrder",
           "url": "{{ site.url }}/sortiment/#weihnachten"
         },
+{% endif %}
         {
           "@type": "Offer",
           "name": "Wunschtorte für Geburtstag, Taufe oder Hochzeit",

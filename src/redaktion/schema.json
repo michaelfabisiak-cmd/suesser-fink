@@ -56,6 +56,13 @@
     "required": false
    },
    {
+    "name": "saison",
+    "label": "Gehört zur Weihnachtssaison",
+    "widget": "boolean",
+    "required": false,
+    "hint": "Wird mit der Weihnachtsbäckerei ein- und ausgeblendet."
+   },
+   {
     "name": "body",
     "label": "Text",
     "widget": "markdown"
@@ -476,16 +483,6 @@
         "widget": "string"
        },
        {
-        "name": "abPreis",
-        "label": "Ab-Preis (Zahl)",
-        "widget": "string"
-       },
-       {
-        "name": "groessen",
-        "label": "Größen-Zeile",
-        "widget": "string"
-       },
-       {
         "name": "fotoSchnitt",
         "label": "Foto angeschnitten",
         "widget": "image",
@@ -571,25 +568,10 @@
         "widget": "string"
        },
        {
-        "name": "groessen",
-        "label": "Größen-Zeile",
-        "widget": "string"
-       },
-       {
         "name": "fotoSchnitt",
         "label": "Foto angeschnitten",
         "widget": "image",
         "hint": "Erscheint beim Drüberfahren oder Antippen."
-       },
-       {
-        "name": "abPreis",
-        "label": "Ab-Preis (Zahl)",
-        "widget": "string"
-       },
-       {
-        "name": "groessenText",
-        "label": "Größen, Text auf der Karte",
-        "widget": "string"
        },
        {
         "name": "fotoVariante",
@@ -1922,48 +1904,6 @@
       "summary": "{{fields.titel}}"
      },
      {
-      "name": "kekse",
-      "label": "Weihnachtsbäckerei zum Bestellen",
-      "widget": "list",
-      "fields": [
-       {
-        "name": "gruppe",
-        "label": "Gruppe",
-        "widget": "string"
-       },
-       {
-        "name": "hinweis",
-        "label": "Hinweis",
-        "widget": "string",
-        "required": false
-       },
-       {
-        "name": "artikel",
-        "label": "Artikel",
-        "widget": "list",
-        "fields": [
-         {
-          "name": "name",
-          "label": "Name",
-          "widget": "string"
-         },
-         {
-          "name": "preis",
-          "label": "Preis",
-          "widget": "number",
-          "value_type": "float"
-         }
-        ],
-        "summary": "{{fields.name}}"
-       },
-       {
-        "name": "foto",
-        "label": "Foto",
-        "widget": "image"
-       }
-      ]
-     },
-     {
       "name": "klein",
       "label": "Kleines zum Bestellen",
       "widget": "list",
@@ -1976,8 +1916,12 @@
        {
         "name": "hinweis",
         "label": "Hinweis",
-        "widget": "string",
-        "required": false
+        "widget": "string"
+       },
+       {
+        "name": "nurOhneWeihnachten",
+        "label": "Nur außerhalb der Weihnachtszeit",
+        "widget": "boolean"
        },
        {
         "name": "artikel",
@@ -1994,38 +1938,9 @@
           "label": "Preis",
           "widget": "number",
           "value_type": "float"
-         },
-         {
-          "name": "foto",
-          "label": "Foto",
-          "widget": "image",
-          "required": false
          }
         ],
         "summary": "{{fields.name}}"
-       },
-       {
-        "name": "sortenwahl",
-        "label": "Sorten zur Auswahl",
-        "widget": "list",
-        "field": {
-         "name": "wert",
-         "label": "Eintrag",
-         "widget": "string"
-        },
-        "required": false
-       },
-       {
-        "name": "foto",
-        "label": "Foto",
-        "widget": "image",
-        "required": false
-       },
-       {
-        "name": "nurOhneWeihnachten",
-        "label": "Nur außerhalb der Weihnachtszeit",
-        "widget": "boolean",
-        "required": false
        }
       ]
      },

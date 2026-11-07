@@ -37,7 +37,7 @@
   var SORTEN = [];
   function aktiv(x) { return x && !x.aus && x.name; }
   (SO.torten || []).filter(aktiv).forEach(function (t) { SORTEN.push({ name: t.name, typ: 'Torte', foto: t.foto, text: t.text, preise: groessenAus(t.groessen, tortenTabelle) }); });
-  (SO.moussetoertchen || []).filter(aktiv).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, kurz: m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
+  (SO.moussetoertchen || []).filter(aktiv).filter(function (m) { return !m.saison || (SO.weihnachten && SO.weihnachten.an); }).forEach(function (m) { SORTEN.push({ name: 'Moussetörtchen ' + m.name, kurz: m.name, typ: 'Moussetörtchen', foto: m.foto, text: m.text, saison: m.saison, preise: groessenAus(m.groessen, mousseTabelle) }); });
   var BERATUNG = { name: 'Sorte noch offen, bitte beraten', typ: 'Torte', preise: tortenTabelle, beratung: true };
   function sorteNach(name) { for (var i = 0; i < SORTEN.length; i++) if (SORTEN[i].name === name) return SORTEN[i]; return name === BERATUNG.name ? BERATUNG : null; }
   var weihnachtenAn = !!(SO.weihnachten && SO.weihnachten.an);

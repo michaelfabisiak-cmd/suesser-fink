@@ -109,7 +109,7 @@ eleventyComputed:
     </div>
     <div class="pgrid">
       {% set abStandard = "ab " + sortiment.moussePreise[0].preis %}{% set groessenStandard = sortiment.moussePreise | portionenListe %}
-      {% for m in sortiment.moussetoertchen %}{% if not m.aus %}
+      {% for m in sortiment.moussetoertchen %}{% if not m.aus and (not m.saison or sortiment.weihnachten.an) %}
         {% set t = m %}{% set name = "Moussetörtchen " + m.name %}{% set anfrageName = "Moussetörtchen " + m.name %}
         {% include "torte-karte.njk" %}
       {% endif %}{% endfor %}

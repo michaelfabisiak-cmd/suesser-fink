@@ -278,9 +278,10 @@
       return Promise.all(md.map(function (f) { return dateiLesen(f.path).then(function (d) { var x = fmLesen(d.text); return { pfad: f.path, sha: d.sha, daten: x.daten, body: x.body }; }); }));
     }).then(function (l) { BLOG = l.sort(function (a, b) { return String(a.daten.datum) < String(b.daten.datum) ? 1 : -1; }); });
   }
+  var SAISON_AN = true;
   function blogListe() {
     laden(true, 'Beiträge werden geladen …');
-    return blogLaden().then(function () {
+    return Promise.all([blogLaden(), holeDatei(SORT).then(function (d) { SAISON_AN = !!(d.daten.weihnachten && d.daten.weihnachten.an); }, function () { })]).then(function () {
       laden(false);
       var c = SCHEMA.aktuelles, main = $('main'); main.innerHTML = '';
       var liste = el('div', { 'class': 'list' });
@@ -288,7 +289,7 @@
       BLOG.forEach(function (p) {
         liste.appendChild(el('button', { 'class': 'row', onclick: function () { blogEditor(p); } }, [
           p.daten.bild ? el('img', { 'class': 'th', src: p.daten.bild, alt: '', onerror: function () { this.style.visibility = 'hidden'; } }) : el('span', { 'class': 'th' }),
-          el('div', {}, [el('div', { 'class': 't', html: esc(p.daten.titel || 'Ohne Überschrift') + (p.daten.entwurf ? '<span class="badge">Entwurf</span>' : '') }), el('div', { 'class': 'm', text: dat(p.daten.datum) })])
+          el('div', {}, [el('div', { 'class': 't', html: esc(p.daten.titel || 'Ohne Überschrift') + (p.daten.entwurf ? '<span class="badge">Entwurf</span>' : '') + (p.daten.saison ? '<span class="badge badge-saison">' + (SAISON_AN ? 'Weihnachten' : 'Weihnachten, gerade ausgeblendet') + '</span>' : '') }), el('div', { 'class': 'm', text: dat(p.daten.datum) })])
         ]));
       });
       main.appendChild(el('section', {}, [
@@ -301,7 +302,7 @@
     });
   }
   function miniKarten() {
-    return BLOG.filter(function (p) { return !p.daten.entwurf; }).slice(0, 2).map(function (p) {
+    return BLOG.filter(function (p) { return !p.daten.entwurf && !(p.daten.saison && !SAISON_AN); }).slice(0, 2).map(function (p) {
       return '<div class="bk">' + (p.daten.bild ? '<img src="' + esc(fotoBild(p.daten.bild)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<span class="ph"></span>') + '<div><time>' + dat(p.daten.datum) + '</time><b>' + esc(p.daten.titel) + '</b><small>' + esc(p.daten.kurz) + '</small></div></div>';
     }).join('') || '<p style="color:var(--mut)">Noch nichts veröffentlicht.</p>';
   }
@@ -318,7 +319,8 @@
       prevBox.innerHTML = '<div class="zur">← Alle Neuigkeiten</div><time>' + dat(d.datum) + '</time><h2>' + (esc(d.titel) || '<span style="opacity:.35">Deine Überschrift</span>') + '</h2>' +
         (d.kurz ? '<p class="kurz">' + esc(d.kurz) + '</p>' : '') + (d.bild ? '<img class="bild" src="' + esc(fotoBild(d.bild)) + '" alt="">' : '') +
         '<div class="txt">' + (cur.body ? md(cur.body) : '<p class="leer">Hier erscheint dein Text.</p>') + '</div><div class="gruss">Deine Anjuta</div>' +
-        (d.entwurf ? '<p class="info" style="margin-top:20px">Entwurf: Dieser Beitrag ist auf der Website noch nicht zu sehen.</p>' : '');
+        (d.entwurf ? '<p class="info" style="margin-top:20px">Entwurf: Dieser Beitrag ist auf der Website noch nicht zu sehen.</p>' : '') +
+        (!d.entwurf && d.saison && !SAISON_AN ? '<p class="info" style="margin-top:20px">Gehört zur Weihnachtssaison, die gerade ausgeblendet ist. Er erscheint wieder, sobald du die Weihnachtsbäckerei einblendest.</p>' : '');
     }
     function feld(name) { return felder.filter(function (f) { return f.name === name; })[0] || { name: name, label: name }; }
     function geaendert() { setzeDirty(true); vorschau(); }
@@ -357,6 +359,8 @@
     cb.addEventListener('change', function () { cur.daten.entwurf = cb.checked; geaendert(); });
     form.appendChild(el('div', { 'class': 'f' }, [el('label', { 'class': 'sw', 'for': 'i_entwurf' }, [cb, el('span', { 'class': 'k' }), document.createTextNode('Noch nicht veröffentlichen (Entwurf)')]),
       el('div', { 'class': 'h', text: 'Solange der Schalter an ist, sieht niemand den Beitrag auf der Website.' })]));
+    form.appendChild(schalter('Gehört zur Weihnachtssaison', !!cur.daten.saison, function (v) { if (v) cur.daten.saison = true; else delete cur.daten.saison; geaendert(); },
+      'Wird zusammen mit der Weihnachtsbäckerei ein- und ausgeblendet. Nächstes Jahr ist er automatisch wieder da.'));
 
     function speichern() {
       var fehlt = [];
@@ -697,7 +701,7 @@
       /* Weihnachtsbäckerei mit einem Klick an und aus */
       var w = sort.weihnachten || {}, an = !!w.an;
       var wk = el('div', { 'class': 'card saison-karte' + (an ? ' an' : '') }, [
-        el('div', {}, [el('h3', { text: 'Weihnachtsbäckerei' }), el('p', { html: an ? '<b>Ist gerade auf der Website zu sehen.</b> Kekse, Stollen und Lebkuchen kann man bestellen.' : '<b>Ist gerade ausgeblendet.</b> Niemand sieht Kekse, Stollen und Lebkuchen.' })]),
+        el('div', {}, [el('h3', { text: 'Weihnachtsbäckerei' }), el('p', { html: an ? '<b>Ist gerade auf der Website zu sehen.</b> Nach der Saison mit einem Klick ausblenden. Es geht nichts verloren.' : '<b>Ist gerade ausgeblendet.</b> Alles ist gespeichert und mit einem Klick wieder da, auch mit den Preisen vom letzten Jahr.' })]),
         el('button', { 'class': 'btn ' + (an ? 'btn-sec' : 'btn-acc'), text: an ? 'Ausblenden' : 'Einblenden', onclick: function () { weihnachtUmschalten(!an); } })
       ]);
       var zuletzt = el('div', { 'class': 'card' }, [el('h3', { text: 'Zuletzt gespeichert' })]);
@@ -719,7 +723,7 @@
     });
   }
   function weihnachtUmschalten(an) {
-    frage(an ? 'Weihnachtsbäckerei einblenden? Dann erscheinen Kekse, Stollen und Lebkuchen auf der Website und in der Anfrage.' : 'Weihnachtsbäckerei ausblenden? Dann verschwinden Kekse, Stollen und Lebkuchen von der Website und aus der Anfrage. Du kannst sie jederzeit wieder einblenden.', an ? 'Einblenden' : 'Ausblenden').then(function (ja) {
+    frage(an ? 'Weihnachtsbäckerei einblenden? Dann erscheinen wieder: Kekse, Stollen und Lebkuchen, die Wintersorten, die Weihnachts-Beiträge und der Hinweis auf der Startseite. Tipp: Vorher kurz die Preise bei „Preise“ prüfen.' : 'Weihnachtsbäckerei ausblenden? Von der Website verschwinden: Kekse, Stollen und Lebkuchen, die Wintersorten, die Weihnachts-Beiträge und der Hinweis auf der Startseite. Gelöscht wird nichts. Nächstes Jahr holst du alles mit einem Klick zurück.', an ? 'Einblenden' : 'Ausblenden').then(function (ja) {
       if (!ja) return;
       CACHE[SORT] = null; CACHE[START] = null;
       Promise.all([holeDatei(SORT), holeDatei(START)]).then(function () {
@@ -772,8 +776,8 @@
         var liste = weg(sort, k.pfad) || [], raster = el('div', { 'class': 'pkatalog' });
         liste.forEach(function (p, i) {
           var foto = p.foto ? el('img', { src: fotoBild(p.foto), alt: '', loading: 'lazy', onerror: function () { this.replaceWith(el('span', { 'class': 'pk-leer', text: 'Foto folgt' })); } }) : el('span', { 'class': 'pk-leer', text: 'Foto folgt' });
-          raster.appendChild(el('button', { 'class': 'pk' + (p.aus ? ' pk-aus' : ''), onclick: function () { produktEditor(k, i); } }, [
-            el('span', { 'class': 'pk-bild' }, [foto, p.aus ? el('span', { 'class': 'pk-badge', text: 'Nicht im Angebot' }) : (p.neu ? el('span', { 'class': 'pk-badge neu', text: 'Neu' }) : null)]),
+          raster.appendChild(el('button', { 'class': 'pk' + (p.aus || (p.saison && !(sort.weihnachten && sort.weihnachten.an)) ? ' pk-aus' : ''), onclick: function () { produktEditor(k, i); } }, [
+            el('span', { 'class': 'pk-bild' }, [foto, p.aus ? el('span', { 'class': 'pk-badge', text: 'Nicht im Angebot' }) : (p.saison && !(sort.weihnachten && sort.weihnachten.an)) ? el('span', { 'class': 'pk-badge', text: 'Saison ausgeblendet' }) : (p.neu ? el('span', { 'class': 'pk-badge neu', text: 'Neu' }) : null)]),
             el('span', { 'class': 'pk-name', text: (p.beiname ? p.beiname + ': ' : '') + (p.name || 'Ohne Namen') }),
             el('span', { 'class': 'pk-preis', text: kurzPreis(p, sort, k) })
           ]));
@@ -821,7 +825,7 @@
       beiname: function () { return textFeld('beiname', 'Kleine Zeile über dem Namen', 'z. B. Winterwunder I', null, false, true); },
       text: function () { return textFeld('text', 'Beschreibung', 'Was steckt drin, was macht sie besonders?', 'Zwei, drei Sätze reichen. Ohne Anführungszeichen.', true); },
       allergene: function () { return allergenFeld('Allergene', function () { return p.allergene; }, function (v) { if (v) p.allergene = v; else delete p.allergene; geaendert(); }); },
-      saison: function () { return schalter('Wintersorte', !!p.saison, function (v) { if (v) p.saison = true; else delete p.saison; geaendert(); }, 'Bekommt auf der Website das Abzeichen „Winter“.'); },
+      saison: function () { return schalter('Wintersorte', !!p.saison, function (v) { if (v) p.saison = true; else delete p.saison; geaendert(); }, 'Bekommt das Abzeichen „Winter“ und wird zusammen mit der Weihnachtsbäckerei ein- und ausgeblendet.'); },
       neu: function () { return schalter('Als „Neu“ markieren', !!p.neu, function (v) { p.neu = v; geaendert(); }, 'Ein kleines Abzeichen „Neu“ auf dem Foto.'); },
       foto: function () { return foto('foto', 'Foto', 'Am schönsten: quadratisch, heller Hintergrund, von schräg oben.', false); },
       fotoSchnitt: function () { return foto('fotoSchnitt', kat.id === 'dazu' ? 'Zweites Foto, zum Beispiel verpackt' : 'Foto angeschnitten', 'Erscheint, wenn man über das Foto fährt oder auf „' + (kat.id === 'dazu' ? 'Verpackt' : 'Anschnitt') + '“ tippt.', true); },
