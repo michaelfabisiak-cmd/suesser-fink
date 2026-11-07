@@ -1,0 +1,2193 @@
+{
+ "aktuelles": {
+  "name": "aktuelles",
+  "label": "Aktuelles (Blog)",
+  "label_singular": "Beitrag",
+  "description": "Neuigkeiten aus der Backstube. Neuer Beitrag: oben rechts auf „Neu“ klicken. Die zwei neuesten erscheinen auf der Startseite.",
+  "folder": "src/aktuelles",
+  "create": true,
+  "delete": true,
+  "extension": "md",
+  "format": "frontmatter",
+  "slug": "{{year}}-{{month}}-{{day}}-{{slug}}",
+  "identifier_field": "titel",
+  "summary": "{{datum}} · {{titel}}",
+  "sortable_fields": [
+   "datum",
+   "titel"
+  ],
+  "fields": [
+   {
+    "name": "titel",
+    "label": "Überschrift",
+    "widget": "string"
+   },
+   {
+    "name": "datum",
+    "label": "Datum",
+    "widget": "datetime",
+    "date_format": "DD.MM.YYYY",
+    "time_format": false,
+    "format": "YYYY-MM-DD"
+   },
+   {
+    "name": "kurz",
+    "label": "Kurztext (erscheint auf der Karte)",
+    "widget": "text",
+    "hint": "Ein bis zwei Sätze."
+   },
+   {
+    "name": "bild",
+    "label": "Foto",
+    "widget": "image",
+    "required": false
+   },
+   {
+    "name": "bildAlt",
+    "label": "Was ist auf dem Foto zu sehen?",
+    "widget": "string",
+    "required": false
+   },
+   {
+    "name": "entwurf",
+    "label": "Noch nicht veröffentlichen (Entwurf)",
+    "widget": "boolean",
+    "default": false,
+    "required": false
+   },
+   {
+    "name": "body",
+    "label": "Text",
+    "widget": "markdown"
+   }
+  ]
+ },
+ "startseite": {
+  "name": "startseite",
+  "label": "Startseite",
+  "description": "Begrüßung, Highlight, Sortiment-Karten und „Auf einen Blick“.",
+  "files": [
+   {
+    "name": "startseiteDatei",
+    "label": "Startseite",
+    "file": "src/_data/startseite.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Google: Seitentitel",
+      "widget": "string",
+      "hint": "Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis."
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Google: Beschreibung",
+      "widget": "text",
+      "hint": "Etwa 155 Zeichen. Der graue Text darunter."
+     },
+     {
+      "name": "heroKicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Große Überschrift",
+      "widget": "string",
+      "hint": "Ein <br> macht einen Zeilenumbruch."
+     },
+     {
+      "name": "heroSiegel",
+      "label": "Zeile mit den Auszeichnungen",
+      "widget": "string"
+     },
+     {
+      "name": "heroText",
+      "label": "Begrüßungstext",
+      "widget": "text"
+     },
+     {
+      "name": "heroFoto",
+      "label": "Foto oben rechts",
+      "widget": "image"
+     },
+     {
+      "name": "heroFotoAlt",
+      "label": "Bildbeschreibung für Blinde und Google",
+      "widget": "string"
+     },
+     {
+      "name": "neuAn",
+      "label": "Highlight-Abschnitt anzeigen (z. B. Weihnachten)",
+      "widget": "boolean"
+     },
+     {
+      "name": "neuKicker",
+      "label": "Highlight — kleine Zeile",
+      "widget": "string"
+     },
+     {
+      "name": "neuTitel",
+      "label": "Highlight — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "neuText",
+      "label": "Highlight — Text",
+      "widget": "text"
+     },
+     {
+      "name": "neuPreis",
+      "label": "Highlight — Preis",
+      "widget": "string",
+      "hint": "z. B. € 12,50"
+     },
+     {
+      "name": "neuPreisZusatz",
+      "label": "Highlight — Zusatz zum Preis",
+      "widget": "string",
+      "hint": "z. B. 150 g · Allergene A, F, G, H"
+     },
+     {
+      "name": "neuFoto",
+      "label": "Highlight — Foto",
+      "widget": "image"
+     },
+     {
+      "name": "neuFotoAlt",
+      "label": "Highlight — Bildbeschreibung",
+      "widget": "string"
+     },
+     {
+      "name": "bestellSchritte",
+      "label": "Die drei Bestell-Schritte",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "bestellHinweis",
+      "label": "Satz unter dem Anfrage-Knopf",
+      "widget": "string"
+     },
+     {
+      "name": "antwortBlock",
+      "label": "Text „Auf einen Blick“ (für Google und KI-Suchen)",
+      "widget": "text"
+     },
+     {
+      "name": "neuLink",
+      "label": "Highlight — Link des zweiten Knopfs",
+      "widget": "string"
+     },
+     {
+      "name": "neuButton",
+      "label": "Highlight — Text des zweiten Knopfs",
+      "widget": "string"
+     },
+     {
+      "name": "vorteile",
+      "label": "Die vier Punkte unter der Begrüßung",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "icon",
+        "label": "Symbol",
+        "widget": "string",
+        "hint": "Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch, ringe, glaeser, herz, haus, wagen, liste, frage"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "sortimentTitel",
+      "label": "Sortiment — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "sortimentText",
+      "label": "Sortiment — Einleitung",
+      "widget": "text"
+     },
+     {
+      "name": "kategorien",
+      "label": "Die vier Sortiment-Karten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "icon",
+        "label": "Symbol",
+        "widget": "string",
+        "hint": "Mögliche Symbole: torte, mousse, wunsch, stern, kekse, dose, karton, gugelhupf, linzer, schoko, stollen, kerze, tropfen, kelch, ringe, glaeser, herz, haus, wagen, liste, frage"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       },
+       {
+        "name": "link",
+        "label": "Link",
+        "widget": "string"
+       },
+       {
+        "name": "saison",
+        "label": "Nur zur Saison zeigen (Weihnachten)",
+        "widget": "boolean",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "ueberTitel",
+      "label": "Über mich — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "ueberFoto",
+      "label": "Über mich — Foto",
+      "widget": "image"
+     },
+     {
+      "name": "ueberFotoAlt",
+      "label": "Über mich — Bildbeschreibung",
+      "widget": "string"
+     },
+     {
+      "name": "bewertungTitel",
+      "label": "Bewertungen — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "aktuellTitel",
+      "label": "Aktuelles — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "fakten",
+      "label": "Auf einen Blick (Fakten)",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "k",
+        "label": "Begriff",
+        "widget": "string"
+       },
+       {
+        "name": "v",
+        "label": "Angabe",
+        "widget": "string"
+       }
+      ]
+     },
+     {
+      "name": "galerieTitel",
+      "label": "Galerie-Ausschnitt: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "galerieText",
+      "label": "Galerie-Ausschnitt: Text",
+      "widget": "string"
+     },
+     {
+      "name": "galerieAuswahl",
+      "label": "Galerie-Ausschnitt: Bildnummern",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      },
+      "hint": "z. B. 09-geburtstag"
+     }
+    ]
+   }
+  ]
+ },
+ "termine": {
+  "name": "termine",
+  "label": "Termine",
+  "description": "Kaffee-Finkerl, Dorfmarkt und alles, wo du persönlich anzutreffen bist. Abgelaufene Termine verschwinden von selbst.",
+  "files": [
+   {
+    "name": "termineDatei",
+    "label": "Termine",
+    "file": "src/_data/termine.json",
+    "fields": [
+     {
+      "name": "titel",
+      "label": "Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "schlusssatz",
+      "label": "Satz unter den Terminen",
+      "widget": "string"
+     },
+     {
+      "name": "orte",
+      "label": "Orte",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "beschreibung",
+        "label": "Beschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "termine",
+        "label": "Termine",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "datum",
+          "label": "Datum",
+          "widget": "string",
+          "hint": "Danach verschwindet der Termin automatisch von der Seite."
+         },
+         {
+          "name": "anzeige",
+          "label": "So steht es auf der Seite",
+          "widget": "string",
+          "hint": "So steht es auf der Seite, z. B. So, 20. September"
+         }
+        ]
+       }
+      ],
+      "summary": "{{fields.name}}"
+     }
+    ]
+   }
+  ]
+ },
+ "sortiment": {
+  "name": "sortiment",
+  "label": "Sortiment und Preise",
+  "description": "Alle Produkte, Preise, Allergene und die Weihnachtsbäckerei.",
+  "files": [
+   {
+    "name": "sortimentDatei",
+    "label": "Sortiment und Preise",
+    "file": "src/_data/sortiment.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Google: Seitentitel",
+      "widget": "string",
+      "hint": "Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis."
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Google: Beschreibung",
+      "widget": "text",
+      "hint": "Etwa 155 Zeichen. Der graue Text darunter."
+     },
+     {
+      "name": "heroKicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Große Überschrift",
+      "widget": "string",
+      "hint": "Ein <br> macht einen Zeilenumbruch."
+     },
+     {
+      "name": "heroText",
+      "label": "Begrüßungstext",
+      "widget": "text"
+     },
+     {
+      "name": "moussetitel",
+      "label": "Abschnitt 1: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "moussetoertchen",
+      "label": "Moussetörtchen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "allergene",
+        "label": "Allergene",
+        "widget": "string",
+        "hint": "Buchstaben mit Punkt trennen, z. B. A · C · G"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Bildbeschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "abPreis",
+        "label": "Ab-Preis (Zahl)",
+        "widget": "string"
+       },
+       {
+        "name": "groessen",
+        "label": "Größen-Zeile",
+        "widget": "string"
+       },
+       {
+        "name": "fotoSchnitt",
+        "label": "Foto angeschnitten",
+        "widget": "image",
+        "hint": "Erscheint beim Drüberfahren oder Antippen."
+       },
+       {
+        "name": "saison",
+        "label": "Nur zur Saison zeigen (Weihnachten)",
+        "widget": "boolean",
+        "required": false
+       },
+       {
+        "name": "beiname",
+        "label": "Beiname (z. B. Winterwunder I)",
+        "widget": "string",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.name}}"
+     },
+     {
+      "name": "moussePreise",
+      "label": "Preise Moussetörtchen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "groesse",
+        "label": "Größe",
+        "widget": "string"
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       }
+      ]
+     },
+     {
+      "name": "mousseHinweis",
+      "label": "Hinweis unter den Preisen",
+      "widget": "text"
+     },
+     {
+      "name": "tortenTitel",
+      "label": "Abschnitt 2: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "tortenSub",
+      "label": "Abschnitt 2: Einleitung",
+      "widget": "string"
+     },
+     {
+      "name": "torten",
+      "label": "Torten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "allergene",
+        "label": "Allergene",
+        "widget": "string",
+        "hint": "Buchstaben mit Punkt trennen, z. B. A · C · G"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Bildbeschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "groessen",
+        "label": "Größen-Zeile",
+        "widget": "string"
+       },
+       {
+        "name": "fotoSchnitt",
+        "label": "Foto angeschnitten",
+        "widget": "image",
+        "hint": "Erscheint beim Drüberfahren oder Antippen."
+       },
+       {
+        "name": "abPreis",
+        "label": "Ab-Preis (Zahl)",
+        "widget": "string"
+       },
+       {
+        "name": "groessenText",
+        "label": "Größen, Text auf der Karte",
+        "widget": "string"
+       },
+       {
+        "name": "fotoVariante",
+        "label": "Weiteres Foto (Variante)",
+        "widget": "image",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.name}}"
+     },
+     {
+      "name": "tortenPreise",
+      "label": "Preise Torten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "groesse",
+        "label": "Größe",
+        "widget": "string"
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       }
+      ]
+     },
+     {
+      "name": "tortenHinweis",
+      "label": "Hinweis unter den Preisen",
+      "widget": "text"
+     },
+     {
+      "name": "kleinTitel",
+      "label": "Abschnitt 3: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "klein",
+      "label": "Kleines zum Bestellen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "id",
+        "label": "Kennung (nicht ändern)",
+        "widget": "string"
+       },
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "neu",
+        "label": "Als „Neu“ markieren",
+        "widget": "boolean"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "allergene",
+        "label": "Allergene",
+        "widget": "string",
+        "hint": "Buchstaben mit Punkt trennen, z. B. A · C · G"
+       },
+       {
+        "name": "preise",
+        "label": "Preise",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "groesse",
+          "label": "Groesse",
+          "widget": "string"
+         },
+         {
+          "name": "zusatz",
+          "label": "Zusatz (z. B. ∅ 12 cm)",
+          "widget": "string"
+         },
+         {
+          "name": "preis",
+          "label": "Preis",
+          "widget": "string"
+         }
+        ]
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoSchnitt",
+        "label": "Foto angeschnitten",
+        "widget": "image",
+        "hint": "Erscheint beim Drüberfahren oder Antippen.",
+        "required": false
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Bildbeschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "sorten",
+        "label": "Sorten",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "widget": "text"
+         },
+         {
+          "name": "allergene",
+          "label": "Allergene",
+          "widget": "string"
+         }
+        ],
+        "summary": "{{fields.name}}",
+        "required": false
+       },
+       {
+        "name": "varianten",
+        "label": "Sorten im Fenster",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "widget": "text"
+         },
+         {
+          "name": "allergene",
+          "label": "Allergene",
+          "widget": "string"
+         },
+         {
+          "name": "menge",
+          "label": "Menge",
+          "widget": "string"
+         },
+         {
+          "name": "preis",
+          "label": "Preis",
+          "widget": "string"
+         },
+         {
+          "name": "foto",
+          "label": "Foto",
+          "widget": "image"
+         },
+         {
+          "name": "fotoOffen",
+          "label": "Foto offen / ausgepackt",
+          "widget": "image"
+         }
+        ],
+        "summary": "{{fields.name}}",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.name}}"
+     },
+     {
+      "name": "wunschTitel",
+      "label": "Abschnitt 4: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "wunschText",
+      "label": "Abschnitt 4: Text",
+      "widget": "text"
+     },
+     {
+      "name": "wunschExtras",
+      "label": "Extras für Wunschtorten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "wunschPreisSatz",
+      "label": "Satz zum Preisrahmen",
+      "widget": "text"
+     },
+     {
+      "name": "wissenTitel",
+      "label": "Abschnitt 5: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "wissen",
+      "label": "Gut zu wissen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "allergenLegende",
+      "label": "Allergen-Erklärung ganz unten",
+      "widget": "text"
+     },
+     {
+      "name": "faqTitel",
+      "label": "Abschnitt 6: Überschrift Häufige Fragen",
+      "widget": "string"
+     },
+     {
+      "name": "faq",
+      "label": "Häufige Fragen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "frage",
+        "label": "Frage",
+        "widget": "string"
+       },
+       {
+        "name": "antwort",
+        "label": "Antwort",
+        "widget": "text"
+       }
+      ]
+     },
+     {
+      "name": "antwortBlock",
+      "label": "Text „Auf einen Blick“ (für Google und KI-Suchen)",
+      "widget": "text"
+     },
+     {
+      "name": "wunschFoto",
+      "label": "Wunschtorte — Foto",
+      "widget": "image"
+     },
+     {
+      "name": "wunschFotoAlt",
+      "label": "Wunschtorte — Bildbeschreibung",
+      "widget": "string"
+     },
+     {
+      "name": "platzhalterHinweis",
+      "label": "Hinweis unter den Torten (leer lassen)",
+      "widget": "string",
+      "required": false,
+      "hint": "Leer lassen, sobald eigene Fotos da sind."
+     },
+     {
+      "name": "rasterHinweis",
+      "label": "Hinweis zum Preisraster",
+      "widget": "text"
+     },
+     {
+      "name": "wunschAnkerTitel",
+      "label": "Wunschtorte — Preis-Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "wunschAnker",
+      "label": "Wunschtorte — Preis groß",
+      "widget": "string"
+     },
+     {
+      "name": "wunschAnkerText",
+      "label": "Wunschtorte — Preis-Erklärung",
+      "widget": "text"
+     },
+     {
+      "name": "wunschBasisTitel",
+      "label": "Wunschtorte — Überschrift Basis",
+      "widget": "string"
+     },
+     {
+      "name": "wunschBasis",
+      "label": "Wunschtorte — Basis-Varianten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "wunschDekorTitel",
+      "label": "Wunschtorte — Überschrift Dekor",
+      "widget": "string"
+     },
+     {
+      "name": "weihnachten",
+      "label": "Weihnachtsbäckerei",
+      "widget": "object",
+      "fields": [
+       {
+        "name": "an",
+        "label": "Anzeigen",
+        "widget": "boolean"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "intro",
+        "label": "Einleitung",
+        "widget": "text"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Bildbeschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "packungen",
+        "label": "Verpackungen",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "titel",
+          "label": "Überschrift",
+          "widget": "string"
+         },
+         {
+          "name": "text",
+          "label": "Beschreibung",
+          "widget": "text",
+          "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+         },
+         {
+          "name": "preise",
+          "label": "Preise",
+          "widget": "list",
+          "fields": [
+           {
+            "name": "menge",
+            "label": "Menge",
+            "widget": "string"
+           },
+           {
+            "name": "preis",
+            "label": "Preis",
+            "widget": "string"
+           }
+          ]
+         },
+         {
+          "name": "foto",
+          "label": "Foto",
+          "widget": "image"
+         },
+         {
+          "name": "kurz",
+          "label": "Kurzname",
+          "widget": "string"
+         }
+        ],
+        "summary": "{{fields.titel}}"
+       },
+       {
+        "name": "dazuTitel",
+        "label": "Überschrift „Dazu“",
+        "widget": "string"
+       },
+       {
+        "name": "dazu",
+        "label": "Dazu aus der Backstube",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "preise",
+          "label": "Preise",
+          "widget": "list",
+          "fields": [
+           {
+            "name": "menge",
+            "label": "Menge",
+            "widget": "string"
+           },
+           {
+            "name": "preis",
+            "label": "Preis",
+            "widget": "string"
+           }
+          ]
+         },
+         {
+          "name": "foto",
+          "label": "Foto",
+          "widget": "image"
+         },
+         {
+          "name": "fotoSchnitt",
+          "label": "Foto angeschnitten",
+          "widget": "image",
+          "hint": "Erscheint beim Drüberfahren oder Antippen."
+         },
+         {
+          "name": "zweitesFoto",
+          "label": "Bezeichnung zweites Foto",
+          "widget": "string"
+         }
+        ],
+        "summary": "{{fields.name}}"
+       },
+       {
+        "name": "hinweis",
+        "label": "Hinweis",
+        "widget": "string"
+       },
+       {
+        "name": "kicker",
+        "label": "Kleine Dachzeile",
+        "widget": "string"
+       },
+       {
+        "name": "highlightTitel",
+        "label": "Hervorhebung: Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "highlightText",
+        "label": "Hervorhebung: Text",
+        "widget": "text"
+       },
+       {
+        "name": "kekse",
+        "label": "Kekssorten",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "text",
+          "label": "Text",
+          "widget": "text",
+          "required": false
+         },
+         {
+          "name": "foto",
+          "label": "Foto",
+          "widget": "image"
+         },
+         {
+          "name": "fotoAlt",
+          "label": "Was ist auf dem Foto zu sehen?",
+          "widget": "string"
+         }
+        ],
+        "summary": "{{fields.name}}"
+       },
+       {
+        "name": "kekseAllergene",
+        "label": "Allergene Weihnachtsbäckerei",
+        "widget": "string"
+       },
+       {
+        "name": "keksdoseTitel",
+        "label": "Kekse bestellen: Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "keksdoseText",
+        "label": "Kekse bestellen: Text",
+        "widget": "text"
+       },
+       {
+        "name": "dazuHinweis",
+        "label": "Hinweis unter „Dazu“",
+        "widget": "string"
+       },
+       {
+        "name": "sortenTitel",
+        "label": "Kekssorten: Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "sortenText",
+        "label": "Kekssorten: Text",
+        "widget": "string"
+       }
+      ],
+      "collapsed": true
+     },
+     {
+      "name": "tortenGroesseKurz",
+      "label": "Größen kurz",
+      "widget": "string"
+     },
+     {
+      "name": "druck",
+      "label": "Essbarer Fotodruck (Hervorhebung)",
+      "widget": "object",
+      "fields": [
+       {
+        "name": "an",
+        "label": "Anzeigen",
+        "widget": "boolean"
+       },
+       {
+        "name": "kicker",
+        "label": "Kleine Dachzeile",
+        "widget": "string"
+       },
+       {
+        "name": "titel",
+        "label": "Titel",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Text",
+        "widget": "text"
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "string"
+       },
+       {
+        "name": "preisZusatz",
+        "label": "Zusatz zum Preis",
+        "widget": "string"
+       },
+       {
+        "name": "punkte",
+        "label": "Aufzählung",
+        "widget": "list",
+        "field": {
+         "name": "wert",
+         "label": "Eintrag",
+         "widget": "string"
+        }
+       },
+       {
+        "name": "hinweis",
+        "label": "Hinweis",
+        "widget": "text"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Was ist auf dem Foto zu sehen?",
+        "widget": "string"
+       }
+      ],
+      "collapsed": true
+     }
+    ]
+   }
+  ]
+ },
+ "galerie": {
+  "name": "galerie",
+  "label": "Galerie",
+  "description": "Fotos der Galerie mit Kategorie. Neues Foto: unten bei „Bilder“ hinzufügen, Kategorie-Kennung wie bei den anderen eintragen (geburtstag, taufe, feste, anschnitt).",
+  "files": [
+   {
+    "name": "galerieDatei",
+    "label": "Galerie",
+    "file": "src/_data/galerie.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Seo Titel",
+      "widget": "string"
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Seo Beschreibung",
+      "widget": "text"
+     },
+     {
+      "name": "heroKicker",
+      "label": "Hero Kicker",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Hero Titel",
+      "widget": "string"
+     },
+     {
+      "name": "heroText",
+      "label": "Hero Text",
+      "widget": "text"
+     },
+     {
+      "name": "kategorien",
+      "label": "Kategorien",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "id",
+        "label": "Kennung (nicht ändern)",
+        "widget": "string"
+       },
+       {
+        "name": "titel",
+        "label": "Titel",
+        "widget": "string"
+       },
+       {
+        "name": "anlass",
+        "label": "Anlass für die Anfrage",
+        "widget": "string"
+       },
+       {
+        "name": "kurz",
+        "label": "Kurzname",
+        "widget": "string",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "ctaTitel",
+      "label": "Aufruf: Dachzeile",
+      "widget": "string"
+     },
+     {
+      "name": "ctaText",
+      "label": "Aufruf: Text",
+      "widget": "text"
+     },
+     {
+      "name": "bilder",
+      "label": "Bilder",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "datei",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "kat",
+        "label": "Kategorie (Kennung)",
+        "widget": "string"
+       },
+       {
+        "name": "alt",
+        "label": "Bildbeschreibung",
+        "widget": "string"
+       },
+       {
+        "name": "anlass",
+        "label": "Anlass für die Anfrage",
+        "widget": "string",
+        "required": false
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ueberMich": {
+  "name": "ueberMich",
+  "label": "Über mich",
+  "description": "Die Seite über Anjuta.",
+  "files": [
+   {
+    "name": "ueberMichDatei",
+    "label": "Über mich",
+    "file": "src/_data/ueberMich.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Google: Seitentitel",
+      "widget": "string",
+      "hint": "Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis."
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Google: Beschreibung",
+      "widget": "text",
+      "hint": "Etwa 155 Zeichen. Der graue Text darunter."
+     },
+     {
+      "name": "heroKicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Große Überschrift",
+      "widget": "string",
+      "hint": "Ein <br> macht einen Zeilenumbruch."
+     },
+     {
+      "name": "heroSiegel",
+      "label": "Zeile mit den Auszeichnungen",
+      "widget": "string"
+     },
+     {
+      "name": "heroText1",
+      "label": "Erster Absatz",
+      "widget": "text"
+     },
+     {
+      "name": "heroText2",
+      "label": "Zweiter Absatz",
+      "widget": "text"
+     },
+     {
+      "name": "heroFoto",
+      "label": "Foto oben rechts",
+      "widget": "image"
+     },
+     {
+      "name": "heroFotoAlt",
+      "label": "Bildbeschreibung für Blinde und Google",
+      "widget": "string"
+     },
+     {
+      "name": "auszeichnungen",
+      "label": "Auszeichnungen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "zeichen",
+        "label": "Zeichen in der Medaille",
+        "widget": "string",
+        "hint": "Ein Buchstabe, eine Ziffer oder ★"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "wegTitel",
+      "label": "Abschnitt: Überschrift Mein Weg",
+      "widget": "string"
+     },
+     {
+      "name": "weg",
+      "label": "Stationen auf deinem Weg",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "wann",
+        "label": "Zeit oder Anlass",
+        "widget": "string"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "herzTitel",
+      "label": "Herzensprojekt — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "herzZitat",
+      "label": "Herzensprojekt — Zitat",
+      "widget": "string"
+     },
+     {
+      "name": "herzText",
+      "label": "Herzensprojekt — Text",
+      "widget": "text"
+     },
+     {
+      "name": "zutatenTitel",
+      "label": "Zutaten — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "zutaten",
+      "label": "Zutaten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "zeichen",
+        "label": "Zeichen in der Medaille",
+        "widget": "string",
+        "hint": "Ein Buchstabe, eine Ziffer oder ★"
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "schlussTitel",
+      "label": "Abschluss — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "schlussText",
+      "label": "Abschluss — Text",
+      "widget": "text"
+     },
+     {
+      "name": "schlussFoto",
+      "label": "Abschluss — Foto",
+      "widget": "image"
+     },
+     {
+      "name": "schlussFotoAlt",
+      "label": "Schlussfoto — Bildbeschreibung",
+      "widget": "string"
+     },
+     {
+      "name": "antwortBlock",
+      "label": "Text „Auf einen Blick“ (für Google und KI-Suchen)",
+      "widget": "text"
+     },
+     {
+      "name": "auszeichnungTitel",
+      "label": "Wettbewerbe — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "auszeichnungIntro",
+      "label": "Wettbewerbe — Einleitung",
+      "widget": "text"
+     },
+     {
+      "name": "ballett",
+      "label": "Ballett-Abschnitt",
+      "widget": "object",
+      "fields": [
+       {
+        "name": "an",
+        "label": "Anzeigen",
+        "widget": "boolean"
+       },
+       {
+        "name": "kicker",
+        "label": "Kleine Dachzeile",
+        "widget": "string"
+       },
+       {
+        "name": "titel",
+        "label": "Titel",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Text",
+        "widget": "text"
+       },
+       {
+        "name": "zitat",
+        "label": "Zitat",
+        "widget": "string"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       },
+       {
+        "name": "fotoAlt",
+        "label": "Was ist auf dem Foto zu sehen?",
+        "widget": "string"
+       }
+      ],
+      "collapsed": true
+     }
+    ]
+   }
+  ]
+ },
+ "bewertungen": {
+  "name": "bewertungen",
+  "label": "Bewertungen",
+  "description": "Die Google-Bewertungen auf der Startseite. Bitte wörtlich übernehmen.",
+  "files": [
+   {
+    "name": "bewertungenDatei",
+    "label": "Bewertungen",
+    "file": "src/_data/bewertungen.json",
+    "fields": [
+     {
+      "name": "hinweis",
+      "label": "Hinweis",
+      "widget": "string"
+     },
+     {
+      "name": "stimmen",
+      "label": "Stimmen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "wer",
+        "label": "Wer hat es gesagt",
+        "widget": "string",
+        "hint": "z. B. Eva P. · Google-Bewertung"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "kontaktseite": {
+  "name": "kontaktseite",
+  "label": "Kontakt-Seite",
+  "files": [
+   {
+    "name": "kontaktseiteDatei",
+    "label": "Kontakt-Seite",
+    "file": "src/_data/kontakt.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Seo Titel",
+      "widget": "string"
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Seo Beschreibung",
+      "widget": "text"
+     },
+     {
+      "name": "heroKicker",
+      "label": "Hero Kicker",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Hero Titel",
+      "widget": "string"
+     },
+     {
+      "name": "heroText",
+      "label": "Hero Text",
+      "widget": "text"
+     },
+     {
+      "name": "betreffe",
+      "label": "Betreffe zur Auswahl",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "anfrageHinweis",
+      "label": "Hinweis auf die Anfrage",
+      "widget": "text"
+     },
+     {
+      "name": "dankeTitel",
+      "label": "Danke-Seite: Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "dankeText",
+      "label": "Danke-Seite: Text",
+      "widget": "string"
+     },
+     {
+      "name": "instagram",
+      "label": "Instagram-Link",
+      "widget": "string"
+     }
+    ]
+   }
+  ]
+ },
+ "anfrage": {
+  "name": "anfrage",
+  "label": "Anfrage-Formular",
+  "description": "Auswahlmöglichkeiten und Preise in der Anfrage.",
+  "files": [
+   {
+    "name": "anfrageDatei",
+    "label": "Anfrage-Formular",
+    "file": "src/_data/anfrage.json",
+    "fields": [
+     {
+      "name": "seoTitel",
+      "label": "Google: Seitentitel",
+      "widget": "string",
+      "hint": "Etwa 60 Zeichen. Erscheint als blaue Überschrift im Google-Ergebnis."
+     },
+     {
+      "name": "seoBeschreibung",
+      "label": "Google: Beschreibung",
+      "widget": "text",
+      "hint": "Etwa 155 Zeichen. Der graue Text darunter."
+     },
+     {
+      "name": "heroKicker",
+      "label": "Kleine Zeile über der Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "heroTitel",
+      "label": "Große Überschrift",
+      "widget": "string",
+      "hint": "Ein <br> macht einen Zeilenumbruch."
+     },
+     {
+      "name": "heroText",
+      "label": "Begrüßungstext",
+      "widget": "text"
+     },
+     {
+      "name": "anlaesse",
+      "label": "Auswahl \"Anlass",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "sorten",
+      "label": "Sorten",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "zusatz",
+        "label": "Kleiner Zusatz",
+        "widget": "string",
+        "hint": "z. B. ab € 28,-"
+       }
+      ],
+      "summary": "{{fields.name}}"
+     },
+     {
+      "name": "groessen",
+      "label": "Größen-Zeile",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "geschmaecker",
+      "label": "Auswahl \"Geschmack",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "extras",
+      "label": "Auswahl \"Extras",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "vorlaufKlassiker",
+      "label": "Vorlauf Klassiker in Tagen",
+      "widget": "number",
+      "value_type": "int"
+     },
+     {
+      "name": "vorlaufWunschtorte",
+      "label": "Vorlauf Wunschtorten in Tagen",
+      "widget": "number",
+      "value_type": "int"
+     },
+     {
+      "name": "terminHinweis",
+      "label": "Hinweis beim Wunschtermin",
+      "widget": "text"
+     },
+     {
+      "name": "abschlussHinweis",
+      "label": "Hinweis unter dem Absende-Knopf",
+      "widget": "text"
+     },
+     {
+      "name": "dankeTitel",
+      "label": "Danke-Seite — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "dankeText",
+      "label": "Danke-Seite — Text",
+      "widget": "text"
+     },
+     {
+      "name": "antwortBlock",
+      "label": "Text „Auf einen Blick“ (für Google und KI-Suchen)",
+      "widget": "text"
+     },
+     {
+      "name": "abholzeitLabel",
+      "label": "Frage nach der Abholzeit",
+      "widget": "string"
+     },
+     {
+      "name": "abholzeiten",
+      "label": "Abholzeiten",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Eintrag",
+       "widget": "string"
+      }
+     },
+     {
+      "name": "abholzeitHinweis",
+      "label": "Hinweis zur Abholzeit",
+      "widget": "text"
+     },
+     {
+      "name": "lieferzeitHinweis",
+      "label": "Hinweis zur Lieferzeit",
+      "widget": "string"
+     },
+     {
+      "name": "preisAnkerTitel",
+      "label": "Preisanker — Überschrift",
+      "widget": "string"
+     },
+     {
+      "name": "preisAnker",
+      "label": "Preisanker — Text",
+      "widget": "text"
+     },
+     {
+      "name": "gaeste",
+      "label": "Auswahl Gäste (Wunschtorte)",
+      "widget": "list",
+      "field": {
+       "name": "wert",
+       "label": "Wert",
+       "widget": "number",
+       "value_type": "int"
+      }
+     },
+     {
+      "name": "wunschStile",
+      "label": "Wunschtorte — Ausführungen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "id",
+        "label": "Kennung (nicht ändern)",
+        "widget": "string",
+        "hint": "Wird intern verwendet, bitte nicht ändern."
+       },
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "text",
+        "label": "Beschreibung",
+        "widget": "text",
+        "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
+       },
+       {
+        "name": "abPreis",
+        "label": "Ab-Preis (Zahl)",
+        "widget": "number",
+        "value_type": "int"
+       },
+       {
+        "name": "proPortion",
+        "label": "Preis pro Portion (Zahl)",
+        "widget": "number",
+        "value_type": "float"
+       },
+       {
+        "name": "abPersonen",
+        "label": "Erst ab Personen",
+        "widget": "number",
+        "value_type": "int",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "wunschDekor",
+      "label": "Wunschtorte — Dekor zum Ankreuzen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "titel",
+        "label": "Überschrift",
+        "widget": "string"
+       },
+       {
+        "name": "preis",
+        "label": "Preis",
+        "widget": "number",
+        "value_type": "float"
+       },
+       {
+        "name": "ab",
+        "label": "„ab“ vor dem Preis",
+        "widget": "boolean"
+       },
+       {
+        "name": "hinweis",
+        "label": "Hinweis",
+        "widget": "string",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.titel}}"
+     },
+     {
+      "name": "kekse",
+      "label": "Weihnachtsbäckerei zum Bestellen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "gruppe",
+        "label": "Gruppe",
+        "widget": "string"
+       },
+       {
+        "name": "hinweis",
+        "label": "Hinweis",
+        "widget": "string",
+        "required": false
+       },
+       {
+        "name": "artikel",
+        "label": "Artikel",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "preis",
+          "label": "Preis",
+          "widget": "number",
+          "value_type": "float"
+         }
+        ],
+        "summary": "{{fields.name}}"
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image"
+       }
+      ]
+     },
+     {
+      "name": "klein",
+      "label": "Kleines zum Bestellen",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "gruppe",
+        "label": "Gruppe",
+        "widget": "string"
+       },
+       {
+        "name": "hinweis",
+        "label": "Hinweis",
+        "widget": "string",
+        "required": false
+       },
+       {
+        "name": "artikel",
+        "label": "Artikel",
+        "widget": "list",
+        "fields": [
+         {
+          "name": "name",
+          "label": "Name",
+          "widget": "string"
+         },
+         {
+          "name": "preis",
+          "label": "Preis",
+          "widget": "number",
+          "value_type": "float"
+         },
+         {
+          "name": "foto",
+          "label": "Foto",
+          "widget": "image",
+          "required": false
+         }
+        ],
+        "summary": "{{fields.name}}"
+       },
+       {
+        "name": "sortenwahl",
+        "label": "Sorten zur Auswahl",
+        "widget": "list",
+        "field": {
+         "name": "wert",
+         "label": "Eintrag",
+         "widget": "string"
+        },
+        "required": false
+       },
+       {
+        "name": "foto",
+        "label": "Foto",
+        "widget": "image",
+        "required": false
+       },
+       {
+        "name": "nurOhneWeihnachten",
+        "label": "Nur außerhalb der Weihnachtszeit",
+        "widget": "boolean",
+        "required": false
+       }
+      ]
+     },
+     {
+      "name": "vorlaufKekse",
+      "label": "Vorlauf Kekse in Tagen",
+      "widget": "number",
+      "value_type": "int"
+     }
+    ]
+   }
+  ]
+ },
+ "kontakt": {
+  "name": "kontakt",
+  "label": "Kontaktdaten",
+  "description": "Adresse, Telefon und E-Mail. Erscheinen im Fuß jeder Seite, im Impressum und bei Google.",
+  "files": [
+   {
+    "name": "kontaktDatei",
+    "label": "Kontaktdaten",
+    "file": "src/_data/site.json",
+    "fields": [
+     {
+      "name": "name",
+      "label": "Name",
+      "widget": "string"
+     },
+     {
+      "name": "claim",
+      "label": "Leitsatz",
+      "widget": "string"
+     },
+     {
+      "name": "inhaberin",
+      "label": "Inhaberin",
+      "widget": "string"
+     },
+     {
+      "name": "kategorie",
+      "label": "Art des Betriebs",
+      "widget": "string"
+     },
+     {
+      "name": "strasse",
+      "label": "Straße und Hausnummer",
+      "widget": "string"
+     },
+     {
+      "name": "plz",
+      "label": "Postleitzahl",
+      "widget": "string"
+     },
+     {
+      "name": "ort",
+      "label": "Ort",
+      "widget": "string"
+     },
+     {
+      "name": "ortsteil",
+      "label": "Bezirksteil",
+      "widget": "string"
+     },
+     {
+      "name": "land",
+      "label": "Länderkürzel",
+      "widget": "string",
+      "hint": "AT für Österreich"
+     },
+     {
+      "name": "telefon",
+      "label": "Telefon zum Anzeigen",
+      "widget": "string"
+     },
+     {
+      "name": "telefonLink",
+      "label": "Telefon zum Anklicken",
+      "widget": "string",
+      "hint": "Internationale Schreibweise, z. B. +4367762084787"
+     },
+     {
+      "name": "email",
+      "label": "E-Mail",
+      "widget": "string"
+     },
+     {
+      "name": "url",
+      "label": "Adresse der Website",
+      "widget": "string"
+     },
+     {
+      "name": "geoLat",
+      "label": "Breitengrad",
+      "widget": "string"
+     },
+     {
+      "name": "geoLon",
+      "label": "Längengrad",
+      "widget": "string"
+     },
+     {
+      "name": "googleMaps",
+      "label": "Link zu Google Maps",
+      "widget": "string"
+     },
+     {
+      "name": "presse",
+      "label": "Bekannt aus",
+      "widget": "list",
+      "fields": [
+       {
+        "name": "name",
+        "label": "Name",
+        "widget": "string"
+       },
+       {
+        "name": "url",
+        "label": "Adresse der Website",
+        "widget": "string",
+        "required": false
+       }
+      ],
+      "summary": "{{fields.name}}"
+     },
+     {
+      "name": "kurzbeschreibung",
+      "label": "Kurzbeschreibung für Google",
+      "widget": "text"
+     },
+     {
+      "name": "gruendung",
+      "label": "Gründungsdatum",
+      "widget": "string"
+     },
+     {
+      "name": "abholung",
+      "label": "Abholung (Text)",
+      "widget": "string"
+     },
+     {
+      "name": "lieferzonen",
+      "label": "Lieferzonen (Text)",
+      "widget": "string"
+     },
+     {
+      "name": "vorlaufKlassiker",
+      "label": "Vorlauf Klassiker in Tagen",
+      "widget": "string"
+     },
+     {
+      "name": "vorlaufWunschtorte",
+      "label": "Vorlauf Wunschtorten in Tagen",
+      "widget": "string"
+     },
+     {
+      "name": "uid",
+      "label": "UID-Nummer (fürs Impressum)",
+      "widget": "string",
+      "required": false
+     }
+    ]
+   }
+  ]
+ }
+}

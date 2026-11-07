@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Süßer Fink · Redaktion</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="redaktion.css?v=1">
+</head>
+<body>
+
+<!-- Anmeldung -->
+<section id="vLogin" class="login hidden">
+  <div class="login-box">
+    <img src="/assets/img/logo-suesser-fink.png" alt="Süßer Fink" class="login-logo">
+    <h1>Redaktion</h1>
+    <p>Hier änderst du Texte, Termine, Fotos und Preise deiner Website.</p>
+    <button class="btn btn-acc btn-gross" id="bLogin">Anmelden</button>
+    <p class="login-klein">Die Anmeldung läuft über GitHub. Beim allerersten Mal fragt GitHub auf Englisch nach der Erlaubnis, dort auf <b>„Authorize“</b> klicken. Danach merkt sich der Browser die Anmeldung.</p>
+    <p class="login-fehler hidden" id="loginFehler"></p>
+  </div>
+</section>
+
+<!-- Portal -->
+<div id="vApp" class="hidden">
+  <div class="top">
+    <div class="brand"><img src="/assets/img/logo-suesser-fink.png" alt="">Süßer Fink<b>&nbsp;· Redaktion</b></div>
+    <div class="user">
+      <a href="/" target="_blank" rel="noopener" class="top-link weg">Website ansehen ↗</a>
+      <button class="top-link" id="bLogout">Abmelden</button>
+      <span class="av" id="av">A</span>
+    </div>
+  </div>
+  <div class="app">
+    <nav class="side" id="side"></nav>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="laden" id="laden"><div class="spinner"></div><span id="ladenTxt">Einen Moment …</span></div>
+<div class="toast" id="toast"></div>
+<div class="modal hidden" id="modal"><div class="modal-box"><p id="modalTxt"></p><div class="modal-btns"><button class="btn btn-sec" id="modalNein">Abbrechen</button><button class="btn btn-acc" id="modalJa">OK</button></div></div></div>
+
+<script src="redaktion.js?v=1"></script>
+</body>
+</html>

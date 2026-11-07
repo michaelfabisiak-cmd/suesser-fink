@@ -90,3 +90,6 @@ def check(d, fields, pf):
 for c in cols[1:]:
     fl = c['files'][0]; check(json.load(open(fl['file'])), fl['fields'], fl['file'])
 print('ok', len(cols), 'Sammlungen')
+# Feldbeschreibung auch für das eigene Redaktions-Portal unter /redaktion/
+json.dump({c['name']: c for c in cols}, open('src/redaktion/schema.json', 'w'), ensure_ascii=False, indent=1)
+print('schema.json für /redaktion/ geschrieben')

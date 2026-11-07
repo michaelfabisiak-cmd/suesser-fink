@@ -10,9 +10,11 @@ module.exports = function (eleventyConfig) {
 
   // Das Redaktions-Portal wird 1:1 kopiert, nicht als Vorlage verarbeitet
   eleventyConfig.ignores.add("src/admin/**");
+  eleventyConfig.ignores.add("src/redaktion/**");
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  eleventyConfig.addPassthroughCopy({ "src/redaktion": "redaktion" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
