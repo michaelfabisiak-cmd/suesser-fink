@@ -45,26 +45,32 @@ eleventyComputed:
       <p class="sub">{{ w.intro }}</p>
     </div>
 
+    <div class="kekse-vorstellung">
+      <h2 class="kd-h">{{ w.sortenTitel }}</h2>
+      <p class="kd-intro">{{ w.sortenText }}</p>
+      <ul class="kv-grid">
+        {% for k in w.kekse %}
+        <li class="kv"><img src="{{ k.foto }}" alt="{{ k.fotoAlt or k.name }}" width="720" height="720" loading="lazy">
+          <span class="kv-t">{{ k.name }}</span>{% if k.text %}<span class="kv-x">{{ k.text }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="note">Allergene in der Weihnachtsbäckerei: {{ w.kekseAllergene }}. Frag mich gerne nach einer bestimmten Sorte.</p>
+    </div>
+
     <div id="keksdose" class="keksdose-sek">
       <h2 class="kd-h">{{ w.keksdoseTitel }}</h2>
       <p class="kd-intro">{{ w.keksdoseText }}</p>
       <script>
       window.SF_KEKSE = {
-        titel: {{ w.keksdoseTitel | dump | safe }},
         kekse: {{ w.kekse | dump | safe }},
-        verpackungen: {{ anfrage.verpackungen | dump | safe }},
-        hinweisSorten: {{ anfrage.keksHinweisSorten | dump | safe }},
-        packungen: {{ w.packungen | dump | safe }},
-        schritt: {{ anfrage.keksSchritt or 100 }}
+        packungen: {{ w.packungen | dump | safe }}
       };
       </script>
       <div id="keksdoseBox">
         <noscript>
-          <ul class="wh-sorten">{% for k in w.kekse %}<li>{{ k.name }}</li>{% endfor %}</ul>
           <p class="center">Bestell deine Kekse gerne telefonisch unter <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a>.</p>
         </noscript>
       </div>
-      <p class="note">Allergene in der Weihnachtsbäckerei: {{ w.kekseAllergene }}. Frag mich gerne nach einer bestimmten Sorte.</p>
     </div>
 
     <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>

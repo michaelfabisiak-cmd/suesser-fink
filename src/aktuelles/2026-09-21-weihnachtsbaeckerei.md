@@ -12,8 +12,8 @@ Ab sofort kannst du deine Weihnachtsbäckerei bei mir vorbestellen. Zehn Sorten 
 - im Goldkarton: 300 g € 18,50 · 500 g € 29,50 · 1000 g € 54,-
 - in der weihnachtlichen Keksdose zum Verschenken: 250 g € 22,50 · 450 g € 34,- · 900 g € 58,-
 
-Im Sortiment stelle ich dir jede Sorte einzeln vor. Dort kannst du dir deine Keksdose selbst zusammenstellen, zum Beispiel 300 g Vanillekipferl und 200 g Linzeraugen, oder du nimmst einfach die bunte Mischung. Dazu gibt es Christstollen, Zimtsterne, Elisenlebkuchen und Aranzini-Honiglebkuchen.
+Im Sortiment stelle ich dir alle zehn Sorten vor. Am beliebtesten ist die bunte Mischung. Du kannst aber auch deine Lieblingssorten wählen, ich teile sie dann gleichmäßig auf deine Packung auf. Dazu gibt es Christstollen, Zimtsterne, Elisenlebkuchen und Aranzini-Honiglebkuchen.
 
 Weil ich alles frisch backe, bestell am besten rechtzeitig.
 
-[Keksdose zusammenstellen](/sortiment/#keksdose)
+[Kekse bestellen](/sortiment/#keksdose)

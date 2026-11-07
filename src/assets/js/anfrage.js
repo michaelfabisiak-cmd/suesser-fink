@@ -40,8 +40,7 @@
   function sorteNach(name) { for (var i = 0; i < SORTEN.length; i++) if (SORTEN[i].name === name) return SORTEN[i]; return name === BERATUNG.name ? BERATUNG : null; }
   var weihnachtenAn = !!(SO.weihnachten && SO.weihnachten.an);
   var KEKSDATEN = weihnachtenAn ? {
-    titel: SO.weihnachten.keksdoseTitel, kekse: SO.weihnachten.kekse || [], verpackungen: A.verpackungen || [],
-    hinweisSorten: A.keksHinweisSorten || '', packungen: SO.weihnachten.packungen || [], schritt: A.keksSchritt || 100
+    kekse: SO.weihnachten.kekse || [], packungen: SO.weihnachten.packungen || []
   } : null;
   function kleinGruppen() { return (A.klein || []).filter(function (g) { return !(g.nurOhneWeihnachten && weihnachtenAn); }); }
   var BACKSTUBE = weihnachtenAn ? ((A.kekse || [])[2] || null) : null;
@@ -50,13 +49,13 @@
      S.phase 'item' = gerade wird etwas ausgewählt, 'ende' = Übersicht, Termin, Kontakt, Prüfen. */
   function leerItem() {
     return { weg: '', sorte: '', personen: '', personenFrei: '', aufschrift: false, aufschriftText: '', anlass: '', stil: '', dekor: {},
-      wunschText: '', geschmack: '', laktose: false, gluten: false, allergien: '', menge: {}, gugelSorte: '', keks: { g: {}, verpackung: '', mix: {}, mixPreis: {} }, bearbeite: '', pos: -1 };
+      wunschText: '', geschmack: '', laktose: false, gluten: false, allergien: '', menge: {}, gugelSorte: '', keks: K.keksNorm(), bearbeite: '', pos: -1 };
   }
   var GLOBAL = ['termin', 'uebergabe', 'zeit', 'zeitAnders', 'adresse', 'lieferzeit', 'name', 'mail', 'tel', 'nachricht', 'dsgvo'];
   function leer() { var s = leerItem(); s.phase = 'item'; GLOBAL.forEach(function (k) { s[k] = k === 'dsgvo' ? false : ''; }); return s; }
   var S = leer(), idx = 0, fehlerText = '', tiefe = 0, kd = null;
   function speichern() { try { sessionStorage.setItem(KEY, JSON.stringify({ S: S, idx: idx })); } catch (e) { } }
-  function laden() { try { var x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.S) { S = Object.assign(leer(), x.S); idx = x.idx || 0; } } catch (e) { } }
+  function laden() { try { var x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.S) { S = Object.assign(leer(), x.S); S.keks = K.keksNorm(S.keks && S.keks.verp !== undefined ? S.keks : null); idx = x.idx || 0; } } catch (e) { } }
   function itemZuruecksetzen() { var g = {}; GLOBAL.forEach(function (k) { g[k] = S[k]; }); S = Object.assign(leerItem(), g); S.phase = 'item'; }
 
   /* ---------- Wege und Schritte ---------- */
@@ -91,7 +90,7 @@
       var s = 0, any = false;
       var gruppen = S.weg === 'klein' ? kleinGruppen() : (BACKSTUBE ? [BACKSTUBE] : []);
       gruppen.forEach(function (g) { g.artikel.forEach(function (a) { var q = S.menge[a.name] || 0; if (q) { any = true; s += q * a.preis; } }); });
-      if (S.weg === 'kekse') Object.keys(S.keks.mix || {}).forEach(function (k) { var q = S.keks.mix[k]; if (q) { any = true; s += q * (S.keks.mixPreis[k] || 0); } });
+      if (S.weg === 'kekse' && K.keksFertig(S.keks)) { any = true; s += S.keks.preis * S.keks.anzahl; }
       if (any) r.summe = s; return r;
     }
     return r;
@@ -130,8 +129,7 @@
       });
     }
     if (S.weg === 'kekse') {
-      if (Object.keys(S.keks.g || {}).some(function (k) { return S.keks.g[k]; })) out.push(K.keksItem(S.keks));
-      Object.keys(S.keks.mix || {}).forEach(function (k) { var q = S.keks.mix[k]; if (q) out.push(K.artikel(k + ', bunte Mischung', S.keks.mixPreis[k], q, { gruppe: 'kekse', vorlauf: A.vorlaufKekse || 4 })); });
+      if (K.keksFertig(S.keks)) out.push(K.keksItem(S.keks));
       if (BACKSTUBE) BACKSTUBE.artikel.forEach(function (a) { var q = S.menge[a.name] || 0; if (q) out.push(K.artikel(a.name, a.preis, q, { gruppe: 'kekse', vorlauf: A.vorlaufKekse || 4 })); });
     }
     return out;
@@ -147,7 +145,7 @@
   function bearbeiten(id) {
     var it = K.get(id); if (!it || !it.data) return;
     var pos = K.index(id); K.remove(id);
-    if (it.art === 'keksdose') { itemZuruecksetzen(); S.weg = 'kekse'; S.keks = JSON.parse(JSON.stringify(it.data)); S.keks.mix = S.keks.mix || {}; S.keks.mixPreis = S.keks.mixPreis || {}; }
+    if (it.art === 'keksdose') { itemZuruecksetzen(); S.weg = 'kekse'; S.keks = K.keksNorm(it.data); }
     else { itemZuruecksetzen(); Object.assign(S, JSON.parse(JSON.stringify(it.data))); }
     S.pos = pos; S.phase = 'item'; S.bearbeite = id;
     geh(1);
@@ -273,7 +271,7 @@
     var kleinAb = ab(kleinGruppen().reduce(function (a, g) { return a.concat(g.artikel.map(function (x) { return x.preis; })); }, []));
     var n = alleItems().length;
     var h = kopf(n ? 'Was darf noch dazu?' : 'Was darf ich für dich backen?', n ? 'Du kannst so viel in deine Anfrage legen, wie du möchtest.' : 'Tipp einfach an, was am besten passt. Später kannst du noch mehr dazulegen, zum Beispiel eine zweite Torte oder Kekse.') + '<div class="af-grid af-grid-2">';
-    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Deine Keksdose mit zehn Sorten, Stollen, Zimtsterne, Lebkuchen.', 'ab € 18,50', 'af-card-saison');
+    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse als bunte Mischung, Stollen, Zimtsterne, Lebkuchen.', 'ab € 18,50', 'af-card-saison');
     h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Du wählst Sorte und Größe.', 'ab € 27,-');
     h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Deine Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit, auch mit Fotodruck. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
     h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (weihnachtenAn ? '' : ', Teebäckerei') + '.', 'ab ' + eur(kleinAb));
@@ -357,7 +355,7 @@
     return h;
   };
   R.keksdose = function () {
-    return kopf('Deine Keksdose', 'Leg mit Plus deine Lieblingssorten in die Dose, je 100 g. Oder nimm weiter unten die bunte Mischung.') + '<div id="afKeksdose"></div>';
+    return kopf('Deine Kekse', 'Erst die Verpackung, dann die Größe. Hinein kommt die bunte Mischung oder deine Lieblingssorten.') + '<div id="afKeksdose"></div>';
   };
   R.backstube = function () {
     var h = kopf('Darf noch etwas dazu?', 'Christstollen, Zimtsterne und Lebkuchen frisch aus meiner Backstube. Das ist freiwillig, du kannst auch einfach weiter.');
@@ -439,7 +437,7 @@
   };
 
   /* ---------- Prüfen, ob es weitergehen darf ---------- */
-  function keksdoseHatWas() { return Object.keys(S.keks.g || {}).some(function (k) { return S.keks.g[k]; }) || Object.keys(S.keks.mix || {}).some(function (k) { return S.keks.mix[k]; }); }
+  function keksdoseHatWas() { return K.keksFertig(S.keks); }
   function pruefe(step) {
     switch (step) {
       case 'start': return S.weg ? '' : 'Bitte wähl aus, was ich für dich backen darf.';
@@ -457,8 +455,13 @@
         var gg = kleinGruppen().filter(function (g) { return g.sortenwahl; })[0];
         if (gg && gg.artikel.some(function (a) { return S.menge[a.name] && !/Quartett/.test(a.name); }) && !S.gugelSorte) return 'Welche Gugelhupf-Sorte darf es sein?';
         return '';
-      case 'keksdose': return '';
-      case 'backstube': return keksdoseHatWas() || itemPreis().summe ? '' : 'Deine Keksdose ist noch leer. Leg Kekse hinein oder wähl hier etwas aus.';
+      case 'keksdose':
+        if (!K.keksBegonnen(S.keks)) return '';
+        if (!S.keks.verp) return 'Bitte wähl die Verpackung.';
+        if (!S.keks.groesse) return 'Bitte wähl die Größe.';
+        if (S.keks.inhalt === 'auswahl' && !S.keks.sorten.length) return 'Bitte tipp mindestens eine Sorte an, oder nimm die bunte Mischung.';
+        return '';
+      case 'backstube': return keksdoseHatWas() || itemPreis().summe ? '' : 'Du hast noch keine Kekse gewählt. Geh einen Schritt zurück oder wähl hier etwas aus.';
       case 'korb': return alleItems().length ? '' : 'Leg zuerst etwas in deine Anfrage.';
       case 'termin':
         if (!S.termin) return 'Bitte wähl ein Datum.';
@@ -486,7 +489,7 @@
     stage.innerHTML = '<div class="af-panel">' + R[step]() + '</div>' + (fehlerText ? '<p class="af-err" role="alert">' + esc(fehlerText) + '</p>' : '');
     var slot = document.getElementById('afFileSlot'); if (slot) slot.appendChild(fileInput);
     var box = document.getElementById('afKeksdose');
-    if (box && KEKSDATEN) kd = K.keksdose(box, { daten: KEKSDATEN, modus: 'anfrage', zustand: S.keks, schritt: KEKSDATEN.schritt, onChange: function (z) { S.keks = z; seite(); speichern(); } });
+    if (box && KEKSDATEN) kd = K.keksdose(box, { daten: KEKSDATEN, modus: 'anfrage', zustand: S.keks, onChange: function (z) { S.keks = z; if (fehlerText) { fehlerText = ''; var fe = stage.querySelector('.af-err'); if (fe) fe.remove(); } seite(); speichern(); } });
     /* Fortschritt: Auswahl zählt als ein Abschnitt, danach Anfrage, Termin, Kontakt, Prüfen */
     var bar = document.getElementById('afBar'), txt = document.getElementById('afStepTxt');
     if (S.phase === 'item') {

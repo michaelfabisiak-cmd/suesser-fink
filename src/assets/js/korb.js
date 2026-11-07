@@ -108,118 +108,100 @@
   }
   K.fotoWechsel = fotoWechsel;
 
-  /* ---------- Keksdose ----------
-     Wird im Sortiment und in der Anfrage verwendet. opts.modus 'seite' zeigt den eigenen Knopf. */
+  /* ---------- Kekse bestellen ----------
+     Ablauf nach Anjutas Wunsch (07.11.2026): 1 Verpackung, 2 Größe, 3 Inhalt.
+     Inhalt ist die bunte Mischung (Standard) oder eigene Sorten ohne Grammangabe,
+     Anjuta teilt sie gleichmäßig auf die Packung auf. Preis = Packungspreis.
+     Wird im Sortiment (modus 'seite', eigener Knopf) und in der Anfrage verwendet. */
+  K.keksNorm = function (z) {
+    z = z || {};
+    return { verp: z.verp || '', groesse: z.groesse || '', preis: +z.preis || 0, inhalt: z.inhalt || 'mischung', sorten: Array.isArray(z.sorten) ? z.sorten : [], anzahl: Math.max(1, +z.anzahl || 1) };
+  };
+  K.keksFertig = function (z) { return !!(z && z.verp && z.groesse && (z.inhalt !== 'auswahl' || (z.sorten && z.sorten.length))); };
+  K.keksBegonnen = function (z) { return !!(z && (z.verp || z.groesse || (z.sorten && z.sorten.length))); };
   K.keksdose = function (box, opts) {
-    var D = opts.daten, schritt = opts.schritt || 100;
-    var st = opts.zustand || { g: {}, verpackung: '', notiz: '' };
-    function gesamt() { var s = 0; Object.keys(st.g).forEach(function (k) { s += st.g[k] || 0; }); return s; }
-    function fuell() { return Math.min(1, gesamt() / 1000); }
-    function dose() {
-      var f = fuell(), h = Math.round(70 * f);
-      return '<svg class="kd-svg" viewBox="0 0 120 110" aria-hidden="true"><defs><clipPath id="kdClip"><path d="M14 32h92v58c0 7-20.6 12-46 12S14 97 14 90z"/></clipPath>' +
-        '<pattern id="kdMuster" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="4.2" fill="#C99A5B"/><circle cx="11.5" cy="9" r="3.4" fill="#8A5A34"/><circle cx="3" cy="11" r="2.4" fill="#E5C68F"/></pattern></defs>' +
-        '<g clip-path="url(#kdClip)"><rect x="14" y="' + (102 - h) + '" width="92" height="' + (h + 4) + '" fill="url(#kdMuster)" class="kd-fill"/></g>' +
-        '<path d="M14 32h92v58c0 7-20.6 12-46 12S14 97 14 90z" fill="none" stroke="#5C1A23" stroke-width="2.4"/>' +
-        '<ellipse cx="60" cy="32" rx="46" ry="10" fill="#FFFDF6" stroke="#5C1A23" stroke-width="2.4"/>' +
-        '<path d="M14 46c0 6 20.6 10 46 10s46-4 46-10" fill="none" stroke="#C2955A" stroke-width="1.6"/>' +
-        '<path d="M60 10l2.6 5.4 6 .9-4.3 4.2 1 5.9L60 23.6l-5.3 2.8 1-5.9-4.3-4.2 6-.9z" fill="#C2955A" transform="translate(0 -4)"/></svg>';
-    }
-    function karten() {
-      var h = '<div class="kd-grid">';
-      D.kekse.forEach(function (k) {
-        var g = st.g[k.name] || 0;
-        h += '<div class="kd-keks' + (g ? ' on' : '') + '"><div class="kd-bild"><img src="' + esc(k.foto) + '" alt="' + esc(k.fotoAlt || k.name) + '" loading="lazy" width="720" height="720">' +
-          (g ? '<span class="kd-badge">' + g + ' g</span>' : '') + '</div>' +
-          '<div class="kd-t">' + esc(k.name) + '</div><p class="kd-x">' + esc(k.text) + '</p>' +
-          '<div class="kd-step"><button type="button" data-kd="minus" data-k="' + esc(k.name) + '" aria-label="' + esc(k.name) + ': ' + schritt + ' g weniger"' + (g ? '' : ' disabled') + '>−</button>' +
-          '<output>' + (g ? g + ' g' : '0 g') + '</output>' +
-          '<button type="button" data-kd="plus" data-k="' + esc(k.name) + '" aria-label="' + esc(k.name) + ': ' + schritt + ' g mehr">+</button></div></div>';
-      });
-      return h + '</div>';
-    }
-    function panel() {
-      var s = gesamt(), gew = Object.keys(st.g).filter(function (k) { return st.g[k]; });
-      var h = '<div class="kd-panel-in"><div class="kd-panel-t">' + esc(D.titel || 'Deine Keksdose') + '</div>' + dose() +
-        '<div class="kd-summe"><strong>' + s + ' g</strong>' + (s ? ' · ' + gew.length + (gew.length === 1 ? ' Sorte' : ' Sorten') : '') + '</div>';
-      if (!s) h += '<p class="kd-leer">Noch leer. Tipp bei einer Sorte auf Plus.</p>';
-      else {
-        h += '<ul class="kd-liste">'; gew.forEach(function (k) { h += '<li><span>' + esc(k) + '</span><span>' + st.g[k] + ' g</span></li>'; }); h += '</ul>';
-        h += '<div class="kd-verp"><span class="kd-lbl">Verpackt in</span><div class="kd-pills">';
-        (D.verpackungen || []).forEach(function (v) { h += '<button type="button" data-kd="verp" data-v="' + esc(v) + '" class="' + (st.verpackung === v ? 'sel' : '') + '" aria-pressed="' + (st.verpackung === v) + '">' + esc(v) + '</button>'; });
-        h += '</div></div><p class="kd-hint">' + esc(D.hinweisSorten || '') + '</p>';
-        if (opts.modus === 'seite') h += '<button type="button" class="btn btn-primary kd-add" data-kd="add">In die Anfrage legen</button><button type="button" class="kd-reset" data-kd="reset">Dose leeren</button>';
-        else h += '<button type="button" class="kd-reset" data-kd="reset">Dose leeren</button>';
-      }
-      return h + '</div>';
-    }
-    function mix() {
-      var h = '<div class="kd-mix"><div class="kd-mix-t"><span class="kicker">Lieber die bunte Mischung?</span><p>Aus allen zehn Sorten, am beliebtesten.</p></div><div class="kd-mix-grid">';
+    var D = opts.daten, st = K.keksNorm(opts.zustand), alle = (D.kekse || []).length;
+    function pack() { return (D.packungen || []).filter(function (p) { return p.kurz === st.verp; })[0] || null; }
+    function abPreis(p) { var m = null; p.preise.forEach(function (q) { var n = num(q.preis); if (m === null || n < m) m = n; }); return m; }
+    function nr(n, fertig) { return '<span class="kd2-nr' + (fertig ? ' ok' : '') + '" aria-hidden="true">' + (fertig ? '✓' : n) + '</span>'; }
+    function schritt1() {
+      var h = '<div class="kd2-step">' + nr(1, !!st.verp) + '<div class="kd2-body"><h3 class="kd2-h">Wie soll ich deine Kekse verpacken?</h3><div class="kd2-verp">';
       (D.packungen || []).forEach(function (p) {
-        h += '<div class="kd-pack">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="" loading="lazy" width="720" height="720">' : '') + '<div class="kd-pack-t">' + esc(p.titel) + '</div><div class="kd-pack-p">';
-        p.preise.forEach(function (q) {
-          var anzahl = (st.mix || {})[p.kurz + ' ' + q.menge] || 0;
-          h += '<button type="button" data-kd="mix" data-n="' + esc(p.kurz + ' ' + q.menge) + '" data-p="' + num(q.preis) + '" class="' + (anzahl ? 'sel' : '') + '"><span>' + esc(q.menge) + '</span><b>' + esc(q.preis) + '</b>' +
-            (opts.modus === 'seite' ? '<i aria-hidden="true">+</i>' : (anzahl ? '<i>' + anzahl + ' ×</i>' : '<i aria-hidden="true">+</i>')) + '</button>';
-        });
-        h += '</div></div>';
+        var sel = st.verp === p.kurz;
+        h += '<button type="button" data-kd="verp" data-v="' + esc(p.kurz) + '" class="kd2-vk' + (sel ? ' sel' : '') + '" aria-pressed="' + sel + '">' +
+          (p.foto ? '<img src="' + esc(p.foto) + '" alt="" loading="lazy" width="720" height="720">' : '') +
+          '<span class="kd2-vt">' + esc(p.kurz) + '</span><span class="kd2-vx">' + esc(p.text || '') + '</span><span class="kd2-vp">ab ' + eur(abPreis(p)) + '</span></button>';
       });
-      return h + '</div>' + (opts.modus !== 'seite' && st.mix && Object.keys(st.mix).some(function (k) { return st.mix[k]; }) ? '<button type="button" class="kd-reset" data-kd="mixreset">Mischung zurücksetzen</button>' : '') + '</div>';
+      return h + '</div></div></div>';
+    }
+    function schritt2() {
+      var p = pack();
+      var h = '<div class="kd2-step' + (p ? '' : ' aus') + '">' + nr(2, !!st.groesse) + '<div class="kd2-body"><h3 class="kd2-h">Wie viel darf es sein?</h3>';
+      if (!p) return h + '<p class="kd2-wait">Wähl zuerst die Verpackung.</p></div></div>';
+      h += '<div class="kd2-gr">';
+      p.preise.forEach(function (q) {
+        var sel = st.groesse === q.menge;
+        h += '<button type="button" data-kd="gr" data-m="' + esc(q.menge) + '" data-p="' + num(q.preis) + '" class="' + (sel ? 'sel' : '') + '" aria-pressed="' + sel + '"><span>' + esc(q.menge) + '</span><b>' + esc(q.preis) + '</b></button>';
+      });
+      return h + '</div></div></div>';
+    }
+    function schritt3() {
+      var bereit = !!st.groesse;
+      var h = '<div class="kd2-step' + (bereit ? '' : ' aus') + '">' + nr(3, K.keksFertig(st)) + '<div class="kd2-body"><h3 class="kd2-h">Was kommt hinein?</h3>';
+      if (!bereit) return h + '<p class="kd2-wait">Wähl zuerst die Größe.</p></div></div>';
+      var mix = st.inhalt !== 'auswahl';
+      h += '<div class="kd2-inh">' +
+        '<button type="button" data-kd="inh" data-v="mischung" class="kd2-ik' + (mix ? ' sel' : '') + '" aria-pressed="' + mix + '"><span class="kd2-tag">Am beliebtesten</span><span class="kd2-it">Bunte Mischung</span><span class="kd2-ix">Alle ' + (['','eine','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf'][alle] || alle) + ' Sorten, schön gemischt.</span></button>' +
+        '<button type="button" data-kd="inh" data-v="auswahl" class="kd2-ik' + (!mix ? ' sel' : '') + '" aria-pressed="' + !mix + '"><span class="kd2-it">Meine Lieblingssorten</span><span class="kd2-ix">Du wählst die Sorten, ich teile sie gleichmäßig auf.</span></button></div>';
+      if (!mix) {
+        h += '<div class="kd2-sorten" role="group" aria-label="Sorten wählen">';
+        D.kekse.forEach(function (k) {
+          var on = st.sorten.indexOf(k.name) > -1;
+          h += '<button type="button" data-kd="sorte" data-k="' + esc(k.name) + '" class="kd2-s' + (on ? ' on' : '') + '" aria-pressed="' + on + '">' +
+            '<img src="' + esc(k.foto) + '" alt="" loading="lazy" width="720" height="720"><span>' + esc(k.name) + '</span><i aria-hidden="true">' + (on ? '✓' : '+') + '</i></button>';
+        });
+        h += '</div><p class="kd2-hint">' + (st.sorten.length ? st.sorten.length + (st.sorten.length === 1 ? ' Sorte' : ' Sorten') + ' gewählt. Ich teile sie gleichmäßig auf deine ' + esc(st.groesse) + ' auf.' : 'Tipp die Sorten an, die hinein sollen.') + '</p>';
+      }
+      return h + '</div></div>';
+    }
+    function summe() {
+      if (!K.keksFertig(st)) return '';
+      var t = st.verp + ' ' + st.groesse + ' · ' + (st.inhalt === 'auswahl' ? st.sorten.length + (st.sorten.length === 1 ? ' Sorte' : ' Sorten') : 'bunte Mischung');
+      var h = '<div class="kd2-sum"><div class="kd2-sum-t"><span class="kd2-lbl">Deine Kekse</span><b>' + esc(t) + '</b></div>' +
+        '<div class="kd2-anz"><button type="button" data-kd="minus" aria-label="Eine Packung weniger"' + (st.anzahl > 1 ? '' : ' disabled') + '>−</button><output>' + st.anzahl + ' ×</output><button type="button" data-kd="plus" aria-label="Eine Packung mehr">+</button></div>' +
+        '<div class="kd2-preis">' + eur(st.preis * st.anzahl) + '</div>';
+      if (opts.modus === 'seite') h += '<button type="button" class="btn btn-primary kd2-add" data-kd="add">In die Anfrage legen</button>';
+      return h + '</div>';
     }
     function render() {
       var y = window.pageYOffset;
-      box.innerHTML = '<div class="kd"><div class="kd-main">' + karten() + '<div class="kd-mbar" hidden></div></div><aside class="kd-panel" aria-live="polite">' + panel() + '</aside></div>' + mix();
-      mbar();
+      box.innerHTML = '<div class="kd2">' + schritt1() + schritt2() + schritt3() + summe() + '</div>';
       if (opts.onChange) opts.onChange(st);
       window.scrollTo(0, y);
     }
-    function mbar() {
-      var m = box.querySelector('.kd-mbar'); if (!m) return; var s = gesamt();
-      m.hidden = !s;
-      m.innerHTML = '<span><b>' + s + ' g</b> in deiner Dose</span>' + (opts.modus === 'seite' ? '<button type="button" data-kd="add">In die Anfrage</button>' : '<button type="button" data-kd="zurdose">Ansehen</button>');
-    }
-    function nurPanel() {
-      var p = box.querySelector('.kd-panel'); if (p) p.innerHTML = panel(); mbar();
-      if (opts.onChange) opts.onChange(st);
-    }
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-kd]'); if (!b) return;
-      var a = b.dataset.kd, k = b.dataset.k;
-      if (a === 'plus') { st.g[k] = (st.g[k] || 0) + schritt; if (!st.verpackung && D.verpackungen) st.verpackung = D.verpackungen[0]; }
-      if (a === 'minus') { st.g[k] = Math.max(0, (st.g[k] || 0) - schritt); if (!st.g[k]) delete st.g[k]; }
-      if (a === 'verp') { st.verpackung = b.dataset.v; return nurPanel(); }
-      if (a === 'zurdose') { var pn = box.querySelector('.kd-panel'); if (pn) pn.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      if (a === 'reset') { st.g = {}; st.verpackung = ''; }
-      if (a === 'mixreset') { st.mix = {}; }
-      if (a === 'mix') {
-        if (opts.modus === 'seite') { K.add(K.artikel(b.dataset.n + ', bunte Mischung', +b.dataset.p, 1, { gruppe: 'kekse', vorlauf: 4 })); toast(b.dataset.n + ', bunte Mischung, liegt in deiner Anfrage.'); return; }
-        st.mix = st.mix || {}; st.mix[b.dataset.n] = (st.mix[b.dataset.n] || 0) + 1; st.mixPreis = st.mixPreis || {}; st.mixPreis[b.dataset.n] = +b.dataset.p;
-      }
-      if (a === 'add') {
-        K.add(K.keksItem(st)); toast('Deine Keksdose liegt in der Anfrage.');
-        st.g = {}; st.verpackung = '';
-      }
-      if (a === 'plus' || a === 'minus') {
-        /* nur die betroffene Karte und das Panel neu zeichnen, damit nichts springt */
-        var card = b.closest('.kd-keks'), g = st.g[k] || 0;
-        card.classList.toggle('on', !!g);
-        card.querySelector('output').textContent = g + ' g';
-        card.querySelector('[data-kd="minus"]').disabled = !g;
-        var bd = card.querySelector('.kd-badge'); if (g) { if (!bd) { bd = document.createElement('span'); bd.className = 'kd-badge'; card.querySelector('.kd-bild').appendChild(bd); } bd.textContent = g + ' g'; } else if (bd) bd.remove();
-        return nurPanel();
-      }
+      var a = b.dataset.kd;
+      if (a === 'verp') { if (st.verp !== b.dataset.v) { st.verp = b.dataset.v; st.groesse = ''; st.preis = 0; } }
+      if (a === 'gr') { st.groesse = b.dataset.m; st.preis = +b.dataset.p; }
+      if (a === 'inh') st.inhalt = b.dataset.v;
+      if (a === 'sorte') { var i = st.sorten.indexOf(b.dataset.k); if (i > -1) st.sorten.splice(i, 1); else st.sorten.push(b.dataset.k); }
+      if (a === 'plus') st.anzahl++;
+      if (a === 'minus') st.anzahl = Math.max(1, st.anzahl - 1);
+      if (a === 'add') { K.add(K.keksItem(st)); toast('Deine Kekse liegen in der Anfrage.'); st = K.keksNorm(); }
       render();
     });
     render();
-    return { zustand: function () { return st; }, neu: function (z) { st = z; render(); } };
+    return { zustand: function () { return st; }, neu: function (z) { st = K.keksNorm(z); render(); } };
   };
-  /* Aus dem Keksdosen-Zustand einen Eintrag machen */
-  K.keksItem = function (st) {
-    var z = [], s = 0;
-    Object.keys(st.g).forEach(function (k) { if (st.g[k]) { z.push([k, st.g[k] + ' g']); s += st.g[k]; } });
-    if (st.verpackung) z.push(['Verpackung', st.verpackung]);
-    if (st.notiz) z.push(['Wunsch', st.notiz]);
-    return { art: 'keksdose', titel: 'Keksdose nach Wunsch, ' + s + ' g', zeilen: z, preis: null, ab: false, vorlauf: 4, gruppe: 'kekse', data: JSON.parse(JSON.stringify(st)) };
+  /* Aus der Keks-Auswahl einen Eintrag machen */
+  K.keksItem = function (z) {
+    var st = K.keksNorm(z), zeilen = [];
+    zeilen.push(['Verpackung', st.verp]);
+    zeilen.push(['Größe', st.groesse]);
+    zeilen.push(['Inhalt', st.inhalt === 'auswahl' ? st.sorten.join(', ') + ' (gleichmäßig aufgeteilt)' : 'Bunte Mischung aus allen Sorten']);
+    var titel = (st.anzahl > 1 ? st.anzahl + ' × ' : '') + 'Kekse ' + (st.verp === 'Keksdose' ? 'in der Keksdose' : 'im ' + st.verp) + ' ' + st.groesse + ', ' + (st.inhalt === 'auswahl' ? 'eigene Auswahl' : 'bunte Mischung');
+    return { art: 'keksdose', titel: titel, zeilen: zeilen, preis: st.preis * st.anzahl, ab: false, vorlauf: 4, gruppe: 'kekse', data: JSON.parse(JSON.stringify(st)) };
   };
 
   /* ---------- Fenster (z. B. Bruchschokolade) ---------- */
@@ -260,7 +242,7 @@
     var gesendet = false; try { gesendet = sessionStorage.getItem('sf-gesendet') === '1'; } catch (e) { }
     if (location.pathname === '/danke/' && gesendet) { K.leeren(); try { sessionStorage.removeItem('sf-gesendet'); } catch (e) { } }
     var kd = document.getElementById('keksdoseBox');
-    if (kd && window.SF_KEKSE) K.keksdose(kd, { daten: window.SF_KEKSE, modus: 'seite', schritt: window.SF_KEKSE.schritt || 100 });
+    if (kd && window.SF_KEKSE) K.keksdose(kd, { daten: window.SF_KEKSE, modus: 'seite' });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('storage', function (e) { if (e.key === KEY) { lesen(); zaehler(); } });

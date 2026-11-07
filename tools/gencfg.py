@@ -16,7 +16,7 @@ NEU = {  # Beschriftungen für neue Felder
  'beiname':('Beiname (z. B. Winterwunder I)',None),'groessenText':('Größen, Text auf der Karte',None),'tortenGroesseKurz':('Größen kurz',None),
  'preise':('Preise',None),'zusatz':('Zusatz (z. B. ∅ 12 cm)',None),'sorten':('Sorten',None),'varianten':('Sorten im Fenster',None),'menge':('Menge',None),'id':('Kennung (nicht ändern)',None),
  'druck':('Essbarer Fotodruck (Hervorhebung)',None),'an':('Anzeigen',None),'kicker':('Kleine Dachzeile',None),'punkte':('Aufzählung',None),'preisZusatz':('Zusatz zum Preis',None),'hinweis':('Hinweis',None),
- 'kekse':('Kekssorten',None),'kekseAllergene':('Allergene Weihnachtsbäckerei',None),'keksdoseTitel':('Keksdose: Überschrift',None),'keksdoseText':('Keksdose: Text',None),
+ 'kekse':('Kekssorten',None),'kekseAllergene':('Allergene Weihnachtsbäckerei',None),'keksdoseTitel':('Kekse bestellen: Überschrift',None),'keksdoseText':('Kekse bestellen: Text',None),'sortenTitel':('Kekssorten: Überschrift',None),'sortenText':('Kekssorten: Text',None),
  'highlightTitel':('Hervorhebung: Überschrift',None),'highlightText':('Hervorhebung: Text',None),'dazuHinweis':('Hinweis unter „Dazu“',None),'zweitesFoto':('Bezeichnung zweites Foto',None),'kurz':('Kurzname',None),
  'ballett':('Ballett-Abschnitt',None),'zitat':('Zitat',None),'galerieTitel':('Galerie-Ausschnitt: Überschrift',None),'galerieText':('Galerie-Ausschnitt: Text',None),'galerieAuswahl':('Galerie-Ausschnitt: Bildnummern','z. B. 09-geburtstag'),
  'keksSchritt':('Keksdose: Gramm pro Klick',None),'keksHinweisSorten':('Keksdose: Hinweis zum Preis',None),'verpackungen':('Verpackungen zur Auswahl',None),'sortenwahl':('Sorten zur Auswahl',None),'nurOhneWeihnachten':('Nur außerhalb der Weihnachtszeit',None),

@@ -10,7 +10,7 @@
   "neuAn": true,
   "neuKicker": "Weihnachten 2026",
   "neuTitel": "Meine Weihnachtsbäckerei ist da",
-  "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Stell dir deine Keksdose selbst zusammen oder nimm die bunte Mischung, dazu Christstollen, Zimtsterne und Lebkuchen.",
+  "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Am liebsten als bunte Mischung im Goldkarton oder in der Keksdose, dazu Christstollen, Zimtsterne und Lebkuchen.",
   "neuPreis": "ab € 18,50",
   "neuPreisZusatz": "300 g im Goldkarton · in der Keksdose ab € 22,50",
   "neuFoto": "/assets/img/weihnachten/keksdose-offen.jpg",
@@ -32,7 +32,7 @@
   "bestellHinweis": "Dauert keine 2 Minuten. Ich melde mich spätestens am nächsten Werktag.",
   "antwortBlock": "Süßer Fink ist ein Meisterbetrieb in Wien-Oberlaa. Konditormeisterin Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit, auch für 100 Gäste und mehr. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
   "neuLink": "/sortiment/#weihnachten",
-  "neuButton": "Keksdose zusammenstellen",
+  "neuButton": "Kekse bestellen",
   "vorteile": [
     {
       "icon": "herz",
@@ -61,7 +61,7 @@
     {
       "icon": "stern",
       "titel": "Weihnachtsbäckerei",
-      "text": "Zehn Sorten Kekse für deine Keksdose, Stollen und Lebkuchen.",
+      "text": "Zehn Sorten Kekse als bunte Mischung, Stollen und Lebkuchen.",
       "preis": "ab € 18,50",
       "link": "/sortiment/#weihnachten",
       "saison": true

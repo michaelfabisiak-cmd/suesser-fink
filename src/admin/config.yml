@@ -708,6 +708,7 @@ collections:
         - name: text
           label: Text
           widget: text
+          required: false
         - name: foto
           label: Foto
           widget: image
@@ -719,13 +720,19 @@ collections:
         label: Allergene Weihnachtsbäckerei
         widget: string
       - name: keksdoseTitel
-        label: 'Keksdose: Überschrift'
+        label: 'Kekse bestellen: Überschrift'
         widget: string
       - name: keksdoseText
-        label: 'Keksdose: Text'
+        label: 'Kekse bestellen: Text'
         widget: text
       - name: dazuHinweis
         label: Hinweis unter „Dazu“
+        widget: string
+      - name: sortenTitel
+        label: 'Kekssorten: Überschrift'
+        widget: string
+      - name: sortenText
+        label: 'Kekssorten: Text'
         widget: string
       collapsed: true
     - name: tortenGroesseKurz
@@ -1285,20 +1292,6 @@ collections:
       label: Vorlauf Kekse in Tagen
       widget: number
       value_type: int
-    - name: keksSchritt
-      label: 'Keksdose: Gramm pro Klick'
-      widget: number
-      value_type: int
-    - name: keksHinweisSorten
-      label: 'Keksdose: Hinweis zum Preis'
-      widget: text
-    - name: verpackungen
-      label: Verpackungen zur Auswahl
-      widget: list
-      field:
-        name: wert
-        label: Eintrag
-        widget: string
 - name: kontakt
   label: Kontaktdaten
   description: Adresse, Telefon und E-Mail. Erscheinen im Fuß jeder Seite, im Impressum und bei Google.

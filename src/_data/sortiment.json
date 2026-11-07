@@ -490,13 +490,13 @@
   "weihnachten": {
     "an": true,
     "titel": "Weihnachtsbäckerei",
-    "intro": "Zehn Sorten aus meiner Backstube. Schau dir jede Sorte an, leg deine Lieblinge in die Keksdose oder nimm einfach die bunte Mischung.",
+    "intro": "Zehn Sorten aus meiner Backstube, frisch auf Bestellung gebacken. Am liebsten als bunte Mischung, im Goldkarton oder in der Keksdose.",
     "foto": "/assets/img/weihnachten/keksdose-offen.jpg",
     "fotoAlt": "Weihnachtliche Keksdose von Süßer Fink, offen und mit Teebäckerei gefüllt",
     "packungen": [
       {
         "titel": "Kekse im Goldkarton",
-        "text": "Bunte Mischung oder deine Lieblingssorten.",
+        "text": "Schlicht und schön, für die eigene Kaffeetafel.",
         "preise": [
           {
             "menge": "300 g",
@@ -593,73 +593,75 @@
     "hinweis": "Ich backe alles frisch auf Bestellung. Preise gültig für Weihnachten 2026.",
     "kicker": "Weihnachten 2026",
     "highlightTitel": "Meine Weihnachtsbäckerei ist da",
-    "highlightText": "Zehn Sorten Kekse, Christstollen, Zimtsterne und Lebkuchen, alles frisch auf Bestellung gebacken. Stell dir deine Keksdose selbst zusammen.",
+    "highlightText": "Zehn Sorten Kekse als bunte Mischung, dazu Christstollen, Zimtsterne und Lebkuchen. Alles frisch auf Bestellung gebacken.",
     "kekse": [
       {
         "name": "Vanillekipferl",
-        "text": "Der Klassiker: mürb, nussig und in Vanillezucker gewälzt.",
+        "text": "",
         "foto": "/assets/img/kekse/vanillekipferl.jpg",
         "fotoAlt": "Vanillekipferl von Süßer Fink"
       },
       {
         "name": "Ischler",
-        "text": "Zwei mürbe Mandeltaler mit Marmelade, halb in Schokolade getunkt.",
+        "text": "",
         "foto": "/assets/img/kekse/ischler.jpg",
         "fotoAlt": "Ischler von Süßer Fink"
       },
       {
         "name": "Linzeraugen",
-        "text": "Mürber Linzerteig mit Ribiselmarmelade und Staubzucker obenauf.",
+        "text": "",
         "foto": "/assets/img/kekse/linzeraugen.jpg",
         "fotoAlt": "Linzeraugen von Süßer Fink"
       },
       {
         "name": "Pistazientaler",
-        "text": "Zarte Taler mit gerösteten Pistazien und weißer Schokolade.",
+        "text": "",
         "foto": "/assets/img/kekse/pistazientaler.jpg",
         "fotoAlt": "Pistazientaler von Süßer Fink"
       },
       {
         "name": "Linzerkipferl",
-        "text": "Gespritzte Kipferl aus Linzerteig, die Enden in Schokolade.",
+        "text": "",
         "foto": "/assets/img/kekse/linzerkipferl.jpg",
         "fotoAlt": "Linzerkipferl von Süßer Fink"
       },
       {
         "name": "Eisenbahner",
-        "text": "Mürbteig mit Marzipanrand und fruchtiger Marmelade in der Mitte.",
+        "text": "",
         "foto": "/assets/img/kekse/eisenbahner.jpg",
         "fotoAlt": "Eisenbahner von Süßer Fink"
       },
       {
         "name": "Lebkuchen-Polos",
-        "text": "Weicher Lebkuchen mit Füllung, in Schokolade gehüllt.",
+        "text": "",
         "foto": "/assets/img/kekse/lebkuchen-polos.jpg",
         "fotoAlt": "Lebkuchen-Polos von Süßer Fink"
       },
       {
         "name": "Nougatschnitten",
-        "text": "Schichten aus Nussteig und feinem Nougat, in Schokolade.",
+        "text": "",
         "foto": "/assets/img/kekse/nougatschnitten.jpg",
         "fotoAlt": "Nougatschnitten von Süßer Fink"
       },
       {
         "name": "Schoko-Orangen-Neros",
-        "text": "Schokoladiges Gebäck mit Orangenaroma und Schokoglasur.",
+        "text": "",
         "foto": "/assets/img/kekse/schoko-orangen-neros.jpg",
         "fotoAlt": "Schoko-Orangen-Neros von Süßer Fink"
       },
       {
         "name": "Marillensterne",
-        "text": "Mürbe Sterne mit Marillenmarmelade, ein Stück Sommer im Advent.",
+        "text": "",
         "foto": "/assets/img/kekse/marillensterne.jpg",
         "fotoAlt": "Marillensterne von Süßer Fink"
       }
     ],
     "kekseAllergene": "A · C · F · G · H",
-    "keksdoseTitel": "Deine Keksdose",
-    "keksdoseText": "Tipp bei jeder Sorte auf Plus, dann kommen 100 g davon in deine Dose. Oder nimm einfach die bunte Mischung aus allen zehn Sorten.",
-    "dazuHinweis": "Dazu passen die Linzertorte und die zwei Winterwunder aus meinen Moussetörtchen."
+    "keksdoseTitel": "Deine Kekse bestellen",
+    "keksdoseText": "Erst die Verpackung, dann die Größe. Hinein kommt die bunte Mischung oder deine Lieblingssorten, gleichmäßig aufgeteilt.",
+    "dazuHinweis": "Dazu passen die Linzertorte und die zwei Winterwunder aus meinen Moussetörtchen.",
+    "sortenTitel": "Meine zehn Sorten",
+    "sortenText": "Das alles steckt in der bunten Mischung."
   },
   "tortenGroesseKurz": "Von 6 Portionen bis zur Torte für 100 Gäste",
   "druck": {

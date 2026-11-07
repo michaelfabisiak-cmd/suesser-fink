@@ -306,12 +306,5 @@
       ]
     }
   ],
-  "vorlaufKekse": 4,
-  "keksSchritt": 100,
-  "keksHinweisSorten": "Bei deiner eigenen Auswahl nenne ich dir den genauen Preis in meiner Antwort. Als Richtwert: 300 g kosten € 18,50, 500 g € 29,50, 1000 g € 54,-.",
-  "verpackungen": [
-    "Goldkarton",
-    "Keksdose",
-    "egal, bitte beraten"
-  ]
+  "vorlaufKekse": 4
 }
