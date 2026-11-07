@@ -678,7 +678,7 @@
   /* ---------- Übersicht: „Was möchtest du heute machen?“ ---------- */
   function startAnsicht() {
     laden(true, 'Einen Moment …');
-    return Promise.all([holeDatei(SORT), gh('/repos/' + REPO + '/commits?per_page=6&sha=' + BRANCH).catch(function () { return []; })]).then(function (r) {
+    return Promise.all([holeDatei(SORT), gh('/repos/' + REPO + '/commits?per_page=30&sha=' + BRANCH).catch(function () { return []; })]).then(function (r) {
       laden(false);
       var sort = r[0].daten, commits = r[1], main = $('main'); main.innerHTML = '';
       var vorname = String((USER && USER.name) || '').split(' ')[0];
@@ -702,10 +702,12 @@
       ]);
       var zuletzt = el('div', { 'class': 'card' }, [el('h3', { text: 'Zuletzt gespeichert' })]);
       var liste = el('ul', { 'class': 'zuletzt' });
-      (commits || []).forEach(function (c) {
+      var INHALT = /^(Neuer Beitrag|Beitrag |Neues Produkt|Produkt |Preise |Galerie |Weihnachtsbäckerei |Inhalt geändert|Gelöscht|.+ geändert \(Redaktion\))/;
+      (commits || []).filter(function (c) { return INHALT.test(String(c.commit.message)); }).slice(0, 5).forEach(function (c) {
         var msg = String(c.commit.message).split('\n')[0].replace(/\s*\[skip ci\]/, ''), d = new Date(c.commit.author.date);
         liste.appendChild(el('li', {}, [el('span', { text: msg.replace(/ \(Redaktion\)$/, '') }), el('small', { text: d.toLocaleDateString('de-AT', { day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) + ' Uhr' })]));
       });
+      if (!liste.children.length) liste.appendChild(el('li', {}, [el('span', { text: 'Noch nichts. Hier siehst du später, was du zuletzt geändert hast.' })]));
       zuletzt.appendChild(liste);
       main.appendChild(el('section', { 'class': 'start' }, [
         el('h1', { 'class': 'start-h', text: 'Hallo' + (vorname ? ' ' + vorname : '') + '!' }),
