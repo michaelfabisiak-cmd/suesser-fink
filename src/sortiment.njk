@@ -264,7 +264,7 @@ eleventyComputed:
       <h3 class="blocktitel">{{ sortiment.wunschBasisTitel }}</h3>
       <div class="extras">
         {% for b in sortiment.wunschBasis %}
-        <div class="extra"><h3>{{ b.titel }}</h3><p>{{ b.text }}</p><div class="pr">{{ b.preis }}</div></div>
+        {% set st = anfrage.wunschStile[loop.index0] %}<div class="extra"><h3>{{ b.titel }}</h3><p>{{ b.text }}</p><div class="pr">{% if st %}{% if st.abPersonen %}ab {{ st.proPortion | eurotext }} pro Portion{% else %}ab {{ st.abPreis | eurotext }} für {{ sortiment.tortenPreise[0].groesse }}{% endif %}{% else %}{{ b.preis }}{% endif %}</div></div>
         {% endfor %}
       </div>
 

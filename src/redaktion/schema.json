@@ -857,18 +857,6 @@
       "widget": "string"
      },
      {
-      "name": "platzhalterHinweis",
-      "label": "Hinweis unter den Torten (leer lassen)",
-      "widget": "string",
-      "required": false,
-      "hint": "Leer lassen, sobald eigene Fotos da sind."
-     },
-     {
-      "name": "rasterHinweis",
-      "label": "Hinweis zum Preisraster",
-      "widget": "text"
-     },
-     {
       "name": "wunschAnkerTitel",
       "label": "Wunschtorte — Preis-Überschrift",
       "widget": "string"
@@ -903,11 +891,6 @@
         "label": "Beschreibung",
         "widget": "text",
         "hint": "Ohne Anführungszeichen, die setzt die Seite selbst."
-       },
-       {
-        "name": "preis",
-        "label": "Preis",
-        "widget": "string"
        }
       ],
       "summary": "{{fields.titel}}"
@@ -1125,11 +1108,6 @@
        }
       ],
       "collapsed": true
-     },
-     {
-      "name": "tortenGroesseKurz",
-      "label": "Größen kurz",
-      "widget": "string"
      },
      {
       "name": "druck",
@@ -1698,55 +1676,6 @@
       }
      },
      {
-      "name": "sorten",
-      "label": "Sorten",
-      "widget": "list",
-      "fields": [
-       {
-        "name": "name",
-        "label": "Name",
-        "widget": "string"
-       },
-       {
-        "name": "zusatz",
-        "label": "Kleiner Zusatz",
-        "widget": "string",
-        "hint": "z. B. ab € 28,-"
-       }
-      ],
-      "summary": "{{fields.name}}"
-     },
-     {
-      "name": "groessen",
-      "label": "Größen-Zeile",
-      "widget": "list",
-      "field": {
-       "name": "wert",
-       "label": "Eintrag",
-       "widget": "string"
-      }
-     },
-     {
-      "name": "geschmaecker",
-      "label": "Auswahl \"Geschmack",
-      "widget": "list",
-      "field": {
-       "name": "wert",
-       "label": "Eintrag",
-       "widget": "string"
-      }
-     },
-     {
-      "name": "extras",
-      "label": "Auswahl \"Extras",
-      "widget": "list",
-      "field": {
-       "name": "wert",
-       "label": "Eintrag",
-       "widget": "string"
-      }
-     },
-     {
       "name": "vorlaufKlassiker",
       "label": "Vorlauf Klassiker in Tagen",
       "widget": "number",
@@ -1757,16 +1686,6 @@
       "label": "Vorlauf Wunschtorten in Tagen",
       "widget": "number",
       "value_type": "int"
-     },
-     {
-      "name": "terminHinweis",
-      "label": "Hinweis beim Wunschtermin",
-      "widget": "text"
-     },
-     {
-      "name": "abschlussHinweis",
-      "label": "Hinweis unter dem Absende-Knopf",
-      "widget": "text"
      },
      {
       "name": "dankeTitel",
@@ -1784,11 +1703,6 @@
       "widget": "text"
      },
      {
-      "name": "abholzeitLabel",
-      "label": "Frage nach der Abholzeit",
-      "widget": "string"
-     },
-     {
       "name": "abholzeiten",
       "label": "Abholzeiten",
       "widget": "list",
@@ -1797,26 +1711,6 @@
        "label": "Eintrag",
        "widget": "string"
       }
-     },
-     {
-      "name": "abholzeitHinweis",
-      "label": "Hinweis zur Abholzeit",
-      "widget": "text"
-     },
-     {
-      "name": "lieferzeitHinweis",
-      "label": "Hinweis zur Lieferzeit",
-      "widget": "string"
-     },
-     {
-      "name": "preisAnkerTitel",
-      "label": "Preisanker — Überschrift",
-      "widget": "string"
-     },
-     {
-      "name": "preisAnker",
-      "label": "Preisanker — Text",
-      "widget": "text"
      },
      {
       "name": "gaeste",
@@ -1980,11 +1874,6 @@
       "widget": "string"
      },
      {
-      "name": "kategorie",
-      "label": "Art des Betriebs",
-      "widget": "string"
-     },
-     {
       "name": "strasse",
       "label": "Straße und Hausnummer",
       "widget": "string"
@@ -2076,23 +1965,8 @@
       "widget": "string"
      },
      {
-      "name": "abholung",
-      "label": "Abholung (Text)",
-      "widget": "string"
-     },
-     {
       "name": "lieferzonen",
       "label": "Lieferzonen (Text)",
-      "widget": "string"
-     },
-     {
-      "name": "vorlaufKlassiker",
-      "label": "Vorlauf Klassiker in Tagen",
-      "widget": "string"
-     },
-     {
-      "name": "vorlaufWunschtorte",
-      "label": "Vorlauf Wunschtorten in Tagen",
       "widget": "string"
      },
      {

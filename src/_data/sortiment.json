@@ -1,6 +1,6 @@
 {
   "seoTitel": "Torten und Preise · Sortiment · Süßer Fink Wien-Oberlaa",
-  "seoBeschreibung": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion, Weihnachtsbäckerei ab € 18,50. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+  "seoBeschreibung": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis}, Wunschtorten ab {Wunschtortenpreis} pro Portion, Weihnachtsbäckerei ab {Kekspreis}. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
   "heroKicker": "Sortiment und Preise",
   "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
   "heroText": "Hier findest du meine Klassiker mit allen Preisen und darunter, was eine Wunschtorte kostet. Deine Größe ist nicht dabei? Ich backe dir jede Größe, von 3 Portionen bis zur Torte für 100 Gäste.",
@@ -369,7 +369,7 @@
     },
     {
       "titel": "Lieferung",
-      "text": "Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25. Auch zu Heurigen, Restaurants und zu deiner Location."
+      "text": "{Lieferpreise}. Auch zu Heurigen, Restaurants und zu deiner Location."
     },
     {
       "titel": "Besonderheiten",
@@ -389,11 +389,11 @@
     },
     {
       "frage": "Was kostet eine Torte bei Süßer Fink?",
-      "antwort": "Torten kosten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen. Größere Torten rechne ich dir gerne aus. Moussetörtchen beginnen bei € 27, Linzertorte bei € 8,50, Bruchschokolade bei € 10,50."
+      "antwort": "Torten kosten {Torten-Preisliste}. Größere Torten rechne ich dir gerne aus. Moussetörtchen beginnen bei {Moussepreis}, Linzertorte bei {Preis Linzertorte}, Bruchschokolade bei {Preis Bruchschokolade}."
     },
     {
       "frage": "Was kostet eine Wunschtorte?",
-      "antwort": "Ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Der Preis setzt sich aus zwei Teilen zusammen: die Torte selbst, je nachdem ob klassisch, in Buttercreme oder in Fondant, und das Dekor als eigener Posten. Beides steht mit Preisen auf dieser Seite. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen."
+      "antwort": "Ab {Wunschtortenpreis} pro Portion, je nach Aufwand. Für 20 Gäste sind das rund {Wunschtorte für 20 Gäste}. Der Preis setzt sich aus zwei Teilen zusammen: die Torte selbst, je nachdem ob klassisch, in Buttercreme oder in Fondant, und das Dekor als eigener Posten. Beides steht mit Preisen auf dieser Seite. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen."
     },
     {
       "frage": "Für wie viele Personen reicht welche Tortengröße?",
@@ -409,7 +409,7 @@
     },
     {
       "frage": "Wo kann ich abholen und lieferst du auch?",
-      "antwort": "Abholung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa, von 9 bis 11 Uhr oder von 15 bis 18 Uhr. Lieferung bis 5 km € 10, bis 10 km € 20, bis 15 km € 25, darüber auf Anfrage. Auch direkt zum Heurigen oder zu deiner Location."
+      "antwort": "Abholung in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa, von 9 bis 11 Uhr oder von 15 bis 18 Uhr. Lieferung {Lieferpreise}, darüber auf Anfrage. Auch direkt zum Heurigen oder zu deiner Location."
     },
     {
       "frage": "Was ist der Unterschied zwischen Klassikern und Wunschtorten?",
@@ -420,35 +420,29 @@
       "antwort": "Ich, Anjuta Fink. Ich bin Konditormeisterin und backe jede Torte selbst in meiner Backstube in Wien-Oberlaa. Süßer Fink ist ein geprüfter Meisterbetrieb. Deshalb ist die Zahl der Torten pro Tag begrenzt."
     }
   ],
-  "antwortBlock": "Preise bei Süßer Fink: Torten € 28 für 6 Portionen, € 45 für 10, € 54 für 12, € 61 für 14, € 70 für 16, € 87 für 20, € 109 für 25, € 130 für 30 und € 150 für 35 Portionen, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen € 27 für 6, € 42 für 10, € 58 für 14, € 82 für 20 Portionen. Wunschtorten ab € 6,50 pro Portion, für 20 Gäste rund € 130. Essbarer Fotodruck € 12 pro A4-Druck. Linzertorte € 8,50 und € 14,50, Gugelhupf € 12,50, Bruchschokolade ab € 10,50. Zu Weihnachten: Kekse im Goldkarton ab € 18,50 für 300 g, in der Keksdose ab € 22,50, Christstollen ab € 10,50. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "antwortBlock": "Preise bei Süßer Fink: Torten {Torten-Preisliste}, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen {Mousse-Preisliste}. Wunschtorten ab {Wunschtortenpreis} pro Portion, für 20 Gäste rund {Wunschtorte für 20 Gäste}. Essbarer Fotodruck {Fotodruckpreis} pro A4-Druck. Linzertorte {Preise Linzertorte}, Gugelhupf {Preis Gugelhupf}, Bruchschokolade ab {Preis Bruchschokolade}. Zu Weihnachten: Kekse im Goldkarton ab {Kekspreis} für 300 g, in der Keksdose ab {Keksdosenpreis}, Christstollen ab {Preis Christstollen}. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
   "wunschFoto": "/assets/img/torten/wunschtorte-hochzeit.jpg",
   "wunschFotoAlt": "Hochzeitstorte von Süßer Fink, als Wunschtorte gebacken",
-  "platzhalterHinweis": "",
-  "rasterHinweis": "Die Preise auf den Karten gelten für 6 Portionen. Alle Größen findest du in der Preistabelle.",
   "wunschAnkerTitel": "Was eine Wunschtorte kostet",
-  "wunschAnker": "ab € 6,50 pro Portion",
-  "wunschAnkerText": "Je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen.",
+  "wunschAnker": "ab {Wunschtortenpreis} pro Portion",
+  "wunschAnkerText": "Je nach Aufwand. Für 20 Gäste sind das rund {Wunschtorte für 20 Gäste}. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen.",
   "wunschBasisTitel": "Die Basis",
   "wunschBasis": [
     {
       "titel": "Klassisch",
-      "text": "Wie meine Sorten im Sortiment, mit Dekor nach deinem Anlass.",
-      "preis": "ab € 28,- für 6 Portionen"
+      "text": "Wie meine Sorten im Sortiment, mit Dekor nach deinem Anlass."
     },
     {
       "titel": "In Buttercreme eingestrichen",
-      "text": "Einfarbig glatt. Mehrfarbig gegen Aufpreis von € 0,50 pro Portion.",
-      "preis": "ab € 33,- für 6 Portionen"
+      "text": "Einfarbig glatt. Mehrfarbig gegen Aufpreis von € 0,50 pro Portion."
     },
     {
       "titel": "In Fondant eingedeckt",
-      "text": "Die glatte Oberfläche für Motiv- und Thementorten.",
-      "preis": "ab € 38,- für 6 Portionen"
+      "text": "Die glatte Oberfläche für Motiv- und Thementorten."
     },
     {
       "titel": "Mehrstöckig",
-      "text": "Ab 20 Portionen bis zur Hochzeitstorte für 100 Gäste und mehr, inklusive Stützen und abgedecktem Transportkarton.",
-      "preis": "ab € 6,- pro Portion"
+      "text": "Ab 20 Portionen bis zur Hochzeitstorte für 100 Gäste und mehr, inklusive Stützen und abgedecktem Transportkarton."
     }
   ],
   "wunschDekorTitel": "Das Dekor kommt dazu",
@@ -628,7 +622,6 @@
     "sortenTitel": "Meine zehn Sorten",
     "sortenText": "Das alles steckt in der bunten Mischung."
   },
-  "tortenGroesseKurz": "Von 6 Portionen bis zur Torte für 100 Gäste",
   "druck": {
     "an": true,
     "kicker": "Beliebt für jede Feier",

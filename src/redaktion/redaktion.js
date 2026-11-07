@@ -25,10 +25,10 @@
     { id: 'ueberMich', label: 'Über mich', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6', seite: '/ueber-mich/', datei: 'ueberMich' },
     { id: 'bewertungen', label: 'Bewertungen', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4', seite: '/', datei: 'bewertungen', offen: true },
     { id: 'sortimentTexte', label: 'Sortiment-Seite', icon: 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', seite: '/sortiment/', datei: 'sortiment',
-      ohne: ['moussetoertchen', 'moussePreise', 'torten', 'tortenPreise', 'klein', 'wunschBasis', 'wunschExtras', 'wunschAnker', 'weihnachten.an', 'weihnachten.kekse', 'weihnachten.dazu', 'weihnachten.packungen', 'druck.preis'],
+      ohne: ['moussetoertchen', 'moussePreise', 'torten', 'tortenPreise', 'klein', 'wunschBasis.preis', 'wunschExtras.preis', 'wunschAnker', 'weihnachten.an', 'weihnachten.kekse', 'weihnachten.dazu', 'weihnachten.packungen', 'druck.preis'],
       hinweis: 'Überschriften und Texte der Sortiment-Seite. Produkte und Preise änderst du links bei „Produkte“ und „Preise“.' },
     { gruppe: 'Selten gebraucht' },
-    { id: 'kontakt', label: 'Kontaktdaten', icon: 'M6 4h4l2 5-2.5 1.5a11 11 0 005 5L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2', seite: '/impressum/', datei: 'kontakt',
+    { id: 'kontakt', ohne: ['lieferzonen'], label: 'Kontaktdaten', icon: 'M6 4h4l2 5-2.5 1.5a11 11 0 005 5L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2', seite: '/impressum/', datei: 'kontakt',
       hinweis: 'Adresse, Telefon und E-Mail erscheinen im Fuß jeder Seite und im Impressum. Bitte nur ändern, wenn sich wirklich etwas geändert hat.' },
     { id: 'kontaktseite', label: 'Kontakt-Seite', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', seite: '/kontakt/', datei: 'kontaktseite' },
     { id: 'anfrage', label: 'Anfrage-Formular', icon: 'M7 4h10v16H7zM10 8h4M10 12h4M10 16h2', seite: '/anfrage/', datei: 'anfrage', ohne: ['wunschStile', 'wunschDekor'],
@@ -478,7 +478,7 @@
       var neuO = !wert || typeof wert !== 'object'; if (neuO) wert = {};
       var aendernO = function () { if (obj[key] !== wert) obj[key] = wert; aendern(); };
       var inO = el('div', { 'class': 'grp-in' }, [hint]);
-      (f.fields || []).forEach(function (x) { if (OHNE.indexOf(pfad + '.' + x.name) > -1) return; inO.appendChild(feldBauen(x, wert, x.name, aendernO, tiefe + 1, pfad + '.' + x.name)); });
+      (f.fields || []).forEach(function (x) { if (OHNE.indexOf(pfad + '.' + x.name) > -1 || TECHNIK.test(x.name)) return; inO.appendChild(feldBauen(x, wert, x.name, aendernO, tiefe + 1, pfad + '.' + x.name)); });
       return el('details', { 'class': 'grp', open: tiefe > 0 ? true : false }, [el('summary', { html: label }), inO]);
     }
     if (w === 'list') return listeBauen(f, obj, key, aendern, tiefe, label, hint);
@@ -493,7 +493,8 @@
       if (key === 'datum' && 'anzeige' in obj) { var a = anzeigeAusDatum(inp.value); if (a) { obj.anzeige = a; var nb = inp.closest('.item-body, .grp-in'); var af = nb && nb.querySelector('[data-key="anzeige"]'); if (af) af.value = a; } }
     });
     inp.setAttribute('data-key', key);
-    return el('div', { 'class': 'f' }, [el('label', { 'for': id, html: label }), inp, hint]);
+    var ph = /\{[A-ZÄÖÜ][^{}]{1,40}\}/.test(String(wert || '')) ? el('div', { 'class': 'h ph-hinweis', text: 'Was in {geschweiften Klammern} steht, setzt die Website automatisch aus deinen Preisen ein. Bitte so lassen.' }) : null;
+    return el('div', { 'class': 'f' }, [el('label', { 'for': id, html: label }), inp, hint, ph]);
   }
   function listeBauen(f, obj, key, aendern, tiefe, label, hint) {
     /* fehlende Listen erst anlegen, wenn wirklich ein Eintrag dazukommt */
@@ -514,7 +515,7 @@
           inner.appendChild(zeile); return;
         }
         var body = el('div', { 'class': 'item-body' });
-        if (f.fields) f.fields.forEach(function (x) { body.appendChild(feldBauen(x, v, x.name, function () { aendern(); titel.textContent = zusammenfassung(f, v, i); }, tiefe + 1)); });
+        if (f.fields) f.fields.filter(function (x) { return !TECHNIK.test(x.name); }).forEach(function (x) { body.appendChild(feldBauen(x, v, x.name, function () { aendern(); titel.textContent = zusammenfassung(f, v, i); }, tiefe + 1)); });
         else body.appendChild(feldBauen(unter, arr, i, aendern, tiefe + 1));
         var titel = el('span', { 'class': 'it', text: zusammenfassung(f, v, i) });
         var item = el('div', { 'class': 'item' + (i === offenIdx ? '' : ' zu') });
@@ -543,7 +544,10 @@
       laden(false);
       var daten = JSON.parse(d.text), sha = d.sha, main = $('main'); main.innerHTML = '';
       var form = el('div', { 'class': 'form' });
-      function aendern() { setzeDirty(true); }
+      function aendern() {
+        if (n.id === 'kontakt' && daten.telefon) { var t = String(daten.telefon).replace(/[^\d+]/g, ''); daten.telefonLink = t.charAt(0) === '+' ? t : t.charAt(0) === '0' ? '+43' + t.slice(1) : t; }
+        setzeDirty(true);
+      }
       OHNE = n.ohne || [];
       var technik = [];
       datei.fields.forEach(function (f) {
@@ -677,7 +681,7 @@
     }, function (e) { pfade.forEach(function (p) { CACHE[p] = null; }); speicherFehler(e); throw e; });
   }
   function weg(objekt, pfad) { return pfad.split('.').reduce(function (o, k) { return o ? o[k] : undefined; }, objekt); }
-  var SORT = 'src/_data/sortiment.json', ANF = 'src/_data/anfrage.json', START = 'src/_data/startseite.json', GAL = 'src/_data/galerie.json';
+  var SORT = 'src/_data/sortiment.json', ANF = 'src/_data/anfrage.json', START = 'src/_data/startseite.json', GAL = 'src/_data/galerie.json', SITE = 'src/_data/site.json';
 
   /* ---------- Übersicht: „Was möchtest du heute machen?“ ---------- */
   function startAnsicht() {
@@ -905,11 +909,11 @@
   /* ---------- Preise: alles auf einer Seite ---------- */
   function preise() {
     laden(true, 'Preise werden geladen …');
-    CACHE[SORT] = null; CACHE[ANF] = null;
-    return Promise.all([holeDatei(SORT), holeDatei(ANF)]).then(function () {
+    CACHE[SORT] = null; CACHE[ANF] = null; CACHE[SITE] = null;
+    return Promise.all([holeDatei(SORT), holeDatei(ANF), holeDatei(SITE)]).then(function () {
       laden(false);
       var s = CACHE[SORT].daten, a = CACHE[ANF].daten, main = $('main'); main.innerHTML = '';
-      var geaendert = { s: false, a: false };
+      var geaendert = { s: false, a: false, k: false };
       function aS() { geaendert.s = true; setzeDirty(true); }
       function aA() { geaendert.a = true; setzeDirty(true); }
       function block(titel, sub, kids) { return el('section', { 'class': 'card pblock' }, [el('h2', { text: titel }), sub ? el('p', { 'class': 'h', text: sub }) : null].concat(kids)); }
@@ -935,29 +939,36 @@
       (w.packungen || []).forEach(function (pk) { wk.push(el('h3', { text: 'Kekse ' + (pk.kurz === 'Keksdose' ? 'in der Keksdose' : 'im ' + (pk.kurz || pk.titel)) })); wk.push(zeilenTabelle(pk.preise = pk.preise || [], [{ key: 'menge', titel: 'Menge', ph: 'z. B. 300 g' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe')); });
       (w.dazu || []).forEach(function (x) { wk.push(el('h3', { text: x.name })); wk.push(zeilenTabelle(x.preise = x.preise || [], [{ key: 'menge', titel: 'Menge' }, { key: 'preis', titel: 'Preis', art: 'preis' }], aS, 'Weitere Größe')); });
       inhalt.appendChild(block('Weihnachtsbäckerei', w.an ? 'Ist gerade auf der Website zu sehen.' : 'Ist gerade ausgeblendet. Du kannst die Preise trotzdem schon vorbereiten.', wk));
-      /* Wunschtorten */
+      /* Wunschtorten: eine Quelle für Website und Anfrage */
       var wu = [];
-      wu.push(feldBauen({ name: 'wunschAnker', label: 'Großer Preis oben', widget: 'string', hint: 'z. B. ab € 6,50 pro Portion' }, s, 'wunschAnker', aS, 1));
-      wu.push(el('h3', { text: 'Die Grundformen' }));
-      (s.wunschBasis || []).forEach(function (b) { wu.push(feldBauen({ name: 'preis', label: b.titel, widget: 'string' }, b, 'preis', aS, 1)); });
-      wu.push(el('h3', { text: 'Dekor und Extras' }));
-      (s.wunschExtras || []).forEach(function (b) { wu.push(feldBauen({ name: 'preis', label: b.titel, widget: 'string' }, b, 'preis', aS, 1)); });
-      if (s.druck) wu.push(el('h3', { text: 'Essbarer Fotodruck' }), feldBauen({ name: 'preis', label: 'Preis pro A4-Druck', widget: 'string' }, s.druck, 'preis', aS, 1));
-      inhalt.appendChild(block('Wunschtorten: so steht es auf der Website', 'Diese Preise lesen die Kundinnen auf der Sortiment-Seite.', wu));
-      /* Richtpreis-Rechner der Anfrage */
-      var rr = [];
-      rr.push(el('h3', { text: 'Grundformen' }));
-      rr.push(zeilenTabelle(a.wunschStile = a.wunschStile || [], [{ key: 'titel', titel: 'Grundform' }, { key: 'abPreis', titel: 'Mindestpreis', art: 'zahl' }, { key: 'proPortion', titel: 'pro Portion', art: 'zahl' }], aA, 'Weitere Grundform'));
-      rr.push(el('h3', { text: 'Dekor zum Ankreuzen' }));
-      rr.push(zeilenTabelle(a.wunschDekor = a.wunschDekor || [], [{ key: 'titel', titel: 'Dekor' }, { key: 'preis', titel: 'Preis', art: 'zahl' }], aA, 'Weiteres Dekor'));
-      inhalt.appendChild(block('Wunschtorten: Richtpreis in der Anfrage', 'Damit rechnet die Anfrage einen ungefähren Preis aus („ab ca.“). Den genauen Preis nennst immer du. Bitte gleich halten mit den Preisen darüber.', rr));
+      wu.push(el('h3', { text: 'Grundformen' }));
+      wu.push(el('p', { 'class': 'h', text: 'Gilt für beides: die Preise auf der Sortiment-Seite und den ungefähren Preis, den die Anfrage ausrechnet. Der Preis pro Portion der ersten Zeile steht überall als „Wunschtorten ab …“.' }));
+      wu.push(zeilenTabelle(a.wunschStile = a.wunschStile || [], [{ key: 'titel', titel: 'Grundform' }, { key: 'abPreis', titel: 'Mindestpreis', art: 'zahl' }, { key: 'proPortion', titel: 'pro Portion', art: 'zahl' }], aA, 'Weitere Grundform'));
+      wu.push(el('h3', { text: 'Dekor: so steht es auf der Website' }));
+      (s.wunschExtras || []).forEach(function (b) { if (/fotodruck/i.test(b.titel)) return; wu.push(feldBauen({ name: 'preis', label: b.titel, widget: 'string' }, b, 'preis', aS, 1)); });
+      wu.push(el('h3', { text: 'Dekor: zum Ankreuzen in der Anfrage' }));
+      wu.push(el('p', { 'class': 'h', text: 'Damit rechnet die Anfrage den ungefähren Preis. Bitte gleich halten mit der Liste darüber.' }));
+      var dekorOhneDruck = (a.wunschDekor = a.wunschDekor || []);
+      wu.push(zeilenTabelle(dekorOhneDruck, [{ key: 'titel', titel: 'Dekor' }, { key: 'preis', titel: 'ab Preis', art: 'zahl' }], aA, 'Weiteres Dekor'));
+      if (s.druck) wu.push(el('h3', { text: 'Essbarer Fotodruck' }), feldBauen({ name: 'preis', label: 'Preis pro A4-Druck', widget: 'string', hint: 'Gilt überall: im Fotodruck-Abschnitt, in der Dekor-Liste und in der Anfrage.' }, s.druck, 'preis', function () { aS(); aA(); }, 1));
+      inhalt.appendChild(block('Wunschtorten', null, wu));
+      /* Lieferung */
+      var site = CACHE[SITE].daten;
+      inhalt.appendChild(block('Lieferung', 'Erscheint bei „Gut zu wissen“, in den häufigen Fragen und auf der Startseite.', [
+        feldBauen({ name: 'lieferzonen', label: 'Lieferpreise', widget: 'string', hint: 'z. B. bis 5 km € 10, bis 10 km € 20, bis 15 km € 25' }, site, 'lieferzonen', function () { geaendert.k = true; setzeDirty(true); }, 1)]));
       function speichern() {
-        var pf = []; if (geaendert.s) pf.push(SORT); if (geaendert.a) pf.push(ANF);
+        /* Fotodruck: ein Preis für alle drei Stellen */
+        if (s.druck && s.druck.preis) {
+          (s.wunschExtras || []).forEach(function (b) { if (/fotodruck/i.test(b.titel) && b.preis !== s.druck.preis) { b.preis = s.druck.preis; geaendert.s = true; } });
+          var zd = preisZahl(s.druck.preis); (a.wunschDekor || []).forEach(function (d) { if (/fotodruck|lebensmitteldruck/i.test(d.titel) && zd != null && d.preis !== zd) { d.preis = zd; geaendert.a = true; } });
+        }
+        var pf = []; if (geaendert.s) pf.push(SORT); if (geaendert.a) pf.push(ANF); if (geaendert.k) pf.push(SITE);
         if (!pf.length) return;
-        speichereDateien('Preise geändert (Redaktion)', pf).then(function () { geaendert.s = geaendert.a = false; toast('Gespeichert. In etwa einer Minute stehen die neuen Preise auf der Website.'); }).catch(function () { });
+        speichereDateien('Preise geändert (Redaktion)', pf).then(function () { geaendert.s = geaendert.a = geaendert.k = false; toast('Gespeichert. In etwa einer Minute stehen die neuen Preise auf der Website.'); }).catch(function () { });
       }
       main.appendChild(kopfLeiste('Preise', null, speichern));
-      main.appendChild(el('p', { 'class': 'ebar-sub', text: 'Alle Preise auf einer Seite. Erst alles ändern, dann einmal oben auf „Speichern“. Die Website passt sich überall an, auch in der Anfrage.' }));
+      main.appendChild(el('p', { 'class': 'ebar-sub', text: 'Alle Preise auf einer Seite. Erst alles ändern, dann einmal oben auf „Speichern“.' }));
+      main.appendChild(el('div', { 'class': 'info info-gruen' }, [el('b', { text: 'Du musst Preise nur hier ändern. ' }), document.createTextNode('Die Website setzt sie automatisch überall ein: auf den Produktkarten, in der Anfrage, in den häufigen Fragen, auf der Startseite und in den Angaben für Google.')]));
       main.appendChild(inhalt);
       setzeDirty(false);
     });
@@ -966,8 +977,17 @@
   /* ---------- Galerie: Fotoraster ---------- */
   function galerie(filter) {
     laden(true, 'Galerie wird geladen …');
-    return holeDatei(GAL).then(function (d) {
+    CACHE[START] = null;
+    return Promise.all([holeDatei(GAL), holeDatei(START)]).then(function (r) {
       laden(false);
+      var d = r[0], startD = CACHE[START].daten, startGeaendert = false;
+      startD.galerieAuswahl = startD.galerieAuswahl || [];
+      function aufStart(b) { return startD.galerieAuswahl.some(function (x) { return x && b.datei.indexOf(x) > -1; }); }
+      function setzeStart(b, an) {
+        startD.galerieAuswahl = startD.galerieAuswahl.filter(function (x) { return !(x && b.datei.indexOf(x) > -1); });
+        if (an) startD.galerieAuswahl.push(b.datei);
+        startGeaendert = true; setzeDirty(true);
+      }
       var g = d.daten, bilder = g.bilder = g.bilder || [], kats = g.kategorien || [], main = $('main'); main.innerHTML = '';
       var aktiv = filter || 'alle', neuKat = kats[0] ? kats[0].id : '';
       function katName(id) { var k = kats.filter(function (x) { return x.id === id; })[0]; return k ? (k.kurz || k.titel) : id; }
@@ -981,7 +1001,7 @@
         raster.innerHTML = '';
         bilder.forEach(function (b, i) {
           if (aktiv !== 'alle' && b.kat !== aktiv) return;
-          raster.appendChild(el('button', { 'class': 'gb', onclick: function () { fotoBearbeiten(i); } }, [el('img', { src: fotoBild(b.datei), alt: b.alt || '', loading: 'lazy', onerror: function () { this.style.visibility = 'hidden'; } }), FOTOS[b.datei] ? el('span', { 'class': 'gb-neu', text: 'Neu, noch nicht gespeichert' }) : (aktiv === 'alle' ? el('span', { text: katName(b.kat) }) : null)]));
+          raster.appendChild(el('button', { 'class': 'gb', onclick: function () { fotoBearbeiten(i); } }, [el('img', { src: fotoBild(b.datei), alt: b.alt || '', loading: 'lazy', onerror: function () { this.style.visibility = 'hidden'; } }), FOTOS[b.datei] ? el('span', { 'class': 'gb-neu', text: 'Neu, noch nicht gespeichert' }) : (aktiv === 'alle' ? el('span', { text: katName(b.kat) }) : null), aufStart(b) ? el('i', { 'class': 'gb-stern', title: 'Auf der Startseite', text: '★' }) : null]));
         });
       }
       /* mehrere Fotos auf einmal */
@@ -1009,8 +1029,9 @@
           el('img', { src: fotoBild(b.datei), alt: '' }),
           el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: 'Kategorie' }), sel]),
           el('div', { 'class': 'f' }, [el('span', { 'class': 'lbl', text: 'Was ist zu sehen? (freiwillig)' }), alt, el('div', { 'class': 'h', text: 'Hilft Google und Menschen, die nicht sehen können.' })]),
+          schalter('Auch auf der Startseite zeigen', aufStart(b), function (v) { setzeStart(b, v); }, 'Die Startseite zeigt eine kleine Auswahl deiner Galerie. Ausgewählte Fotos haben hier einen Stern ★. Gerade ausgewählt: ' + startD.galerieAuswahl.length + '.'),
           el('div', { 'class': 'modal-btns gm-btns' }, [
-            el('button', { 'class': 'btn btn-red', text: 'Foto entfernen', onclick: function () { frage('Dieses Foto aus der Galerie entfernen?', 'Entfernen').then(function (ja) { if (ja) { bilder.splice(i, 1); setzeDirty(true); zu(); } }); } }),
+            el('button', { 'class': 'btn btn-red', text: 'Foto entfernen', onclick: function () { frage('Dieses Foto aus der Galerie entfernen?', 'Entfernen').then(function (ja) { if (ja) { if (aufStart(b)) setzeStart(b, false); bilder.splice(i, 1); setzeDirty(true); zu(); } }); } }),
             i > 0 ? el('button', { 'class': 'btn btn-sec', text: 'Ganz nach vorne', onclick: function () { bilder.unshift(bilder.splice(i, 1)[0]); setzeDirty(true); zu(); } }) : null,
             el('button', { 'class': 'btn btn-acc', text: 'Fertig', onclick: function () { if (sel.value !== b.kat || alt.value !== (b.alt || '')) { b.kat = sel.value; b.alt = alt.value; setzeDirty(true); } zu(); } })
           ])
@@ -1019,7 +1040,7 @@
         document.body.appendChild(box);
       }
       function speichern() {
-        speichereDateien('Galerie geändert (Redaktion)', [GAL], fotoDateien(g)).then(function () { toast('Gespeichert. In etwa einer Minute ist die Galerie aktuell.'); }).catch(function () { CACHE[GAL] = null; });
+        speichereDateien('Galerie geändert (Redaktion)', startGeaendert ? [GAL, START] : [GAL], fotoDateien(g)).then(function () { startGeaendert = false; toast('Gespeichert. In etwa einer Minute ist die Galerie aktuell.'); }).catch(function () { CACHE[GAL] = null; });
       }
       main.appendChild(kopfLeiste('Galerie', null, speichern));
       main.appendChild(el('p', { 'class': 'ebar-sub', text: 'Tipp auf ein Foto, um die Kategorie zu ändern oder es zu entfernen. Erst alles ändern, dann einmal speichern.' }));

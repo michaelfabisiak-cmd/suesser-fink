@@ -321,3 +321,7 @@ details.grp>summary small{font-weight:400;color:var(--mut);margin-left:auto}
 .vk-buehne{position:sticky;top:120px}
 .gb-neu{background:var(--gold)!important}
 .badge-saison{background:#e8f0e8;color:#2f5d34}
+.gb-stern{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:14px}
+.info-gruen{background:#f3faf3;border-color:#cfe8cf;color:#2f5d34}
+.ph-hinweis{color:#2f5d34}
+.gmodal .sw input{width:auto}

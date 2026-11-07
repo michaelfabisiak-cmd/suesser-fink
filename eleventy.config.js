@@ -18,6 +18,15 @@ module.exports = function (eleventyConfig) {
     if (!n.length) return "";
     return (n.length > 1 ? n.slice(0, -1).join(", ") + " oder " + n[n.length - 1] : n[0]) + " Portionen";
   });
+  // Preis-Platzhalter wie {Tortenpreis} in allen Seiten mit den aktuellen Preisen füllen
+  const platzhalter = require("./preis-platzhalter.js");
+  let werte = null;
+  eleventyConfig.on("eleventy.before", () => { werte = platzhalter.berechnen(); });
+  eleventyConfig.addTransform("preisPlatzhalter", function (inhalt) {
+    const pfad = this.page && this.page.outputPath;
+    if (!pfad || !/\.(html|xml)$/.test(pfad)) return inhalt;
+    return platzhalter.ersetzen(inhalt, werte || platzhalter.berechnen());
+  });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/redaktion": "redaktion" });
@@ -56,6 +65,7 @@ module.exports = function (eleventyConfig) {
     crypto.createHash("md5").update(fs.readFileSync("src/assets/js/korb.js")).update(fs.readFileSync("src/assets/js/anfrage.js")).digest("hex").slice(0, 8)
   );
 
+  eleventyConfig.addFilter("eurotext", (z) => { const n = Number(z); if (isNaN(n)) return ""; return "€ " + (n % 1 === 0 ? n + ",-" : n.toFixed(2).replace(".", ",")); });
   eleventyConfig.addFilter("zaehle", (arr, key, val) => (Array.isArray(arr) ? arr.filter((x) => x[key] === val).length : 0));
   eleventyConfig.addFilter("jahr", () => new Date().getFullYear());
 

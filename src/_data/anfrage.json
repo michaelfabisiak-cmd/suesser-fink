@@ -12,64 +12,15 @@
     "Firmenfeier",
     "Einfach so"
   ],
-  "sorten": [
-    {
-      "name": "Torte",
-      "zusatz": "ab € 28,-"
-    },
-    {
-      "name": "Moussetörtchen",
-      "zusatz": "ab € 27,-"
-    },
-    {
-      "name": "Wunschtorte",
-      "zusatz": "ab € 6,50 pro Portion"
-    },
-    {
-      "name": "Kleines aus der Backstube",
-      "zusatz": "ab € 3,-"
-    }
-  ],
-  "groessen": [
-    "3 bis 6",
-    "10 bis 12",
-    "14 bis 16",
-    "20 bis 25",
-    "30 bis 35",
-    "Weiß ich noch nicht"
-  ],
-  "geschmaecker": [
-    "Schokolade",
-    "Frucht",
-    "Topfen und Obers",
-    "Überrasch mich"
-  ],
-  "extras": [
-    "Botschaft auf der Torte, handgeschrieben in Schokolade (ab € 7,50)",
-    "Zahl oder Name ausgestochen (ab € 5,-)",
-    "Modellierte Figur (ab € 20,-)",
-    "Modellierte oder echte Blumen (ab € 5,-)",
-    "Caketopper (ab € 10,-)",
-    "Essbarer Lebensmitteldruck, Foto oder Motiv (€ 12,-)",
-    "Laktosefrei oder ohne glutenhaltige Zutaten (€ 0,50 pro Portion, mindestens € 5)",
-    "Lieferung statt Abholung (ab € 10 je nach Zone)"
-  ],
   "vorlaufKlassiker": 4,
   "vorlaufWunschtorte": 14,
-  "terminHinweis": "Für Klassiker aus dem Sortiment brauche ich 4 Tage Vorlauf, für Wunschtorten am besten 2 Wochen. Es wird knapper? Frag gerne trotzdem, oft kann ich deinen Wunsch noch erfüllen. Ob dein Termin wirklich frei ist, bestätige ich dir persönlich.",
-  "abschlussHinweis": "Sobald ich deine Anfrage gelesen habe, melde ich mich mit allen Details und deinem Preis. Spätestens am nächsten Werktag.",
   "dankeTitel": "Deine Anfrage ist bei mir.",
   "dankeText": "Ich schaue mir deine Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und deinem Preis.",
   "antwortBlock": "So bestellst du bei Süßer Fink: Anfrage online über dieses Formular, telefonisch unter 0677 620 84 787 oder per Mail an office@suesser-fink.at. In eine Anfrage passen mehrere Dinge, zum Beispiel Torte und Kekse. Anjuta Fink antwortet spätestens am nächsten Werktag mit Preis und Terminbestätigung. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",
-  "abholzeitLabel": "Wann möchtest du abholen?",
   "abholzeiten": [
     "9 bis 11 Uhr",
     "15 bis 18 Uhr"
   ],
-  "abholzeitHinweis": "Das sind meine üblichen Zeiten. Passt dir beides nicht, schreib es gerne dazu, dann finden wir etwas.",
-  "lieferzeitHinweis": "Bei Lieferung stimmen wir die Uhrzeit persönlich ab.",
-  "preisAnkerTitel": "Was eine Wunschtorte kostet",
-  "preisAnker": "ab € 6,50 pro Portion, je nach Aufwand. Für 20 Gäste sind das rund € 130. Den genauen Preis nenne ich dir gleich im ersten Gespräch, ohne Überraschungen.",
   "gaeste": [
     10,
     15,

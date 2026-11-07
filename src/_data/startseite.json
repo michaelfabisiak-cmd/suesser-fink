@@ -1,6 +1,6 @@
 {
   "seoTitel": "Torten mit weniger Zucker in Wien-Oberlaa · Süßer Fink",
-  "seoBeschreibung": "Weniger Zucker, voller Geschmack. Meisterbetrieb in Wien-Oberlaa: Torten ab € 28, Wunschtorten und Weihnachtsbäckerei auf Bestellung. Jetzt online anfragen.",
+  "seoBeschreibung": "Weniger Zucker, voller Geschmack. Meisterbetrieb in Wien-Oberlaa: Torten ab {Tortenpreis}, Wunschtorten und Weihnachtsbäckerei auf Bestellung. Jetzt online anfragen.",
   "heroKicker": "Auftragskonditorei in Wien-Oberlaa",
   "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
   "heroSiegel": "Geprüfter Meisterbetrieb · handgemacht in Oberlaa",
@@ -11,8 +11,8 @@
   "neuKicker": "Weihnachten 2026",
   "neuTitel": "Meine Weihnachtsbäckerei ist da",
   "neuText": "Zehn Sorten aus meiner Backstube, von Vanillekipferl bis Marillensterne. Am liebsten als bunte Mischung im Goldkarton oder in der Keksdose, dazu Christstollen, Zimtsterne und Lebkuchen.",
-  "neuPreis": "ab € 18,50",
-  "neuPreisZusatz": "300 g im Goldkarton · in der Keksdose ab € 22,50",
+  "neuPreis": "ab {Kekspreis}",
+  "neuPreisZusatz": "300 g im Goldkarton · in der Keksdose ab {Keksdosenpreis}",
   "neuFoto": "/assets/img/weihnachten/keksdose-offen.jpg",
   "neuFotoAlt": "Weihnachtliche Keksdose von Süßer Fink, offen und gefüllt mit Teebäckerei",
   "bestellSchritte": [
@@ -30,7 +30,7 @@
     }
   ],
   "bestellHinweis": "Dauert keine 2 Minuten. Ich melde mich spätestens am nächsten Werktag.",
-  "antwortBlock": "Süßer Fink ist ein Meisterbetrieb in Wien-Oberlaa. Konditormeisterin Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab € 28 für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit, auch für 100 Gäste und mehr. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
+  "antwortBlock": "Süßer Fink ist ein Meisterbetrieb in Wien-Oberlaa. Konditormeisterin Anjuta Fink backt Torten mit weniger Zucker: Klassiker aus dem Sortiment ab {Tortenpreis} für 6 Portionen und Wunschtorten für Geburtstag, Taufe oder Hochzeit, auch für 100 Gäste und mehr. Bestellt wird online oder telefonisch, abgeholt wird in der Hinteren Liesingbachstraße 25. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 oder von 15 bis 18 Uhr.",
   "neuLink": "/sortiment/#weihnachten",
   "neuButton": "Kekse bestellen",
   "vorteile": [
@@ -46,8 +46,8 @@
     },
     {
       "icon": "torte",
-      "titel": "Klassiker ab € 28",
-      "text": "Wunschtorten ab € 6,50 pro Portion"
+      "titel": "Klassiker ab {Tortenpreis}",
+      "text": "Wunschtorten ab {Wunschtortenpreis} pro Portion"
     },
     {
       "icon": "wagen",
@@ -62,7 +62,7 @@
       "icon": "stern",
       "titel": "Weihnachtsbäckerei",
       "text": "Zehn Sorten Kekse als bunte Mischung, Stollen und Lebkuchen.",
-      "preis": "ab € 18,50",
+      "preis": "ab {Kekspreis}",
       "link": "/sortiment/#weihnachten",
       "saison": true
     },
@@ -70,21 +70,21 @@
       "icon": "torte",
       "titel": "Torten und Moussetörtchen",
       "text": "Meine Klassiker mit fixen Preisen, von 6 Portionen bis zur großen Feier.",
-      "preis": "ab € 27,-",
+      "preis": "ab {Klassiker ab}",
       "link": "/sortiment/#torten"
     },
     {
       "icon": "wunsch",
       "titel": "Deine Wunschtorte",
       "text": "Für Geburtstag, Taufe oder Hochzeit, auch mit essbarem Fotodruck.",
-      "preis": "ab € 6,50 pro Portion",
+      "preis": "ab {Wunschtortenpreis} pro Portion",
       "link": "/sortiment/#wunschtorten"
     },
     {
       "icon": "gugelhupf",
       "titel": "Etwas Kleines",
       "text": "Gugelhupf, Linzertorte und Bruchschokolade.",
-      "preis": "ab € 3,-",
+      "preis": "ab {Kleines ab}",
       "link": "/sortiment/#klein"
     }
   ],
@@ -108,11 +108,11 @@
     },
     {
       "k": "Preise",
-      "v": "Torten ab € 28 für 6 Portionen, Moussetörtchen ab € 27, Wunschtorten ab € 6,50 pro Portion, Torten für 100 Gäste und mehr auf Anfrage"
+      "v": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis}, Wunschtorten ab {Wunschtortenpreis} pro Portion, Torten für 100 Gäste und mehr auf Anfrage"
     },
     {
       "k": "Lieferung",
-      "v": "bis 5 km € 10, bis 10 km € 20, bis 15 km € 25"
+      "v": "{Lieferpreise}"
     },
     {
       "k": "Bestellen",
