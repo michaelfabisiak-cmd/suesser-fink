@@ -70,37 +70,15 @@ npm run build    # baut nach _site/
 
 ## Inbetriebnahme, Schritt für Schritt
 
-### 1. GitHub-Repo anlegen
-Neues **privates** Repo, z. B. `suesser-fink`. Diesen Ordner hineinschieben:
-
-```bash
-git init && git add . && git commit -m "Website Süßer Fink"
-git branch -M main
-git remote add origin https://github.com/DEIN-BENUTZER/suesser-fink.git
-git push -u origin main
-```
-
-### 2. Netlify mit dem Repo verbinden
-Netlify → *Add new site* → *Import from Git* → Repo wählen.
-Build-Befehl und Publish-Ordner stehen schon in `netlify.toml`, Netlify erkennt sie.
-
-### 3. Login-Dienst für das Portal einrichten
-Das Portal meldet sich über GitHub an. Dafür braucht es einen kleinen Vermittler,
-weil Netlify seinen eigenen Login-Dienst (Netlify Identity) abgekündigt hat.
-
-1. GitHub → *Settings* → *Developer settings* → *OAuth Apps* → *New OAuth App*
-   - Homepage-URL: `https://www.suesser-fink.at`
-   - Authorization callback URL: `https://DEIN-WORKER.workers.dev/callback`
-   - Client ID und Client Secret notieren
-2. Cloudflare → Workers → neuen Worker aus `sveltia/sveltia-cms-auth` anlegen
-   (fertige Vorlage, Ein-Klick-Deploy im Repo beschrieben)
-3. Im Worker als Variablen hinterlegen: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`,
-   `ALLOWED_DOMAINS = www.suesser-fink.at`
-4. In `src/admin/config.yml` eintragen:
-   - `repo:` dein GitHub-Benutzer plus Repo-Name
-   - `base_url:` die Adresse des Workers
-
-Kosten: keine. Beide Dienste laufen im Gratis-Kontingent.
+### 1. bis 3. Erledigt am 07.11.2026
+- **Repo:** `michaelfabisiak-cmd/suesser-fink` (privat), Branch `main`.
+- **Netlify:** Projekt `suesserfink` baut bei jedem Push auf `main` automatisch (Einstellungen aus `netlify.toml`).
+  **Netlify Drop ab jetzt nicht mehr verwenden**, das würde Änderungen aus dem Portal überschreiben.
+- **Login:** GitHub-OAuth-App „Süßer Fink Redaktions-Portal“ (Callback `https://api.netlify.com/auth/done`),
+  eingetragen in Netlify unter *Project configuration → Security → OAuth*. Kein Cloudflare-Worker nötig,
+  Sveltia nutzt auf Netlify den eingebauten OAuth-Dienst. In `config.yml` daher kein `base_url`.
+- **Kosten:** jede Veröffentlichung 15 Netlify-Credits. Commits nur an der Doku mit `[skip ci]` in der
+  Nachricht lösen keinen Build aus.
 
 ### 4. Anjuta einen Zugang geben
 Sie braucht ein GitHub-Konto (kostenlos, nur E-Mail und Passwort) und muss als
