@@ -556,61 +556,61 @@
     "kekse": [
       {
         "name": "Vanillekipferl",
-        "text": "",
+        "text": "Der Klassiker – mit echter Bourbon-Vanille und aromatischen Walnüssen.",
         "foto": "/assets/img/kekse/vanillekipferl.jpg",
         "fotoAlt": "Vanillekipferl von Süßer Fink"
       },
       {
         "name": "Ischler",
-        "text": "",
+        "text": "In dunkler Schokolade getunktes Haselnussplätzchen mit Ribiselmarmelade.",
         "foto": "/assets/img/kekse/ischler.jpg",
         "fotoAlt": "Ischler von Süßer Fink"
       },
       {
         "name": "Linzeraugen",
-        "text": "",
+        "text": "Angezuckerter Haselnussbutter-Mürbteig mit süß-säuerlicher Himbeermarmelade.",
         "foto": "/assets/img/kekse/linzeraugen.jpg",
         "fotoAlt": "Linzeraugen von Süßer Fink"
       },
       {
         "name": "Pistazientaler",
-        "text": "",
+        "text": "In weißer Schokolade veredeltes Kekserl mit aromatischen Pistazienkernen.",
         "foto": "/assets/img/kekse/pistazientaler.jpg",
         "fotoAlt": "Pistazientaler von Süßer Fink"
       },
       {
         "name": "Linzerkipferl",
-        "text": "",
+        "text": "Mürbe Kakaokipferl mit aromatischer Himbeermarmelade und zarter weißer Schokolade.",
         "foto": "/assets/img/kekse/linzerkipferl.jpg",
         "fotoAlt": "Linzerkipferl von Süßer Fink"
       },
       {
         "name": "Eisenbahner",
-        "text": "",
+        "text": "Ein Gedicht aus Himbeermarmelade, Butter-Mürbteig und feinstem Marzipan.",
         "foto": "/assets/img/kekse/eisenbahner.jpg",
         "fotoAlt": "Eisenbahner von Süßer Fink"
       },
       {
         "name": "Lebkuchen-Polos",
-        "text": "",
+        "text": "Vanillekekse mit zart schmelzender Lebkuchen-Ganache.",
         "foto": "/assets/img/kekse/lebkuchen-polos.jpg",
         "fotoAlt": "Lebkuchen-Polos von Süßer Fink"
       },
       {
         "name": "Nougatschnitten",
-        "text": "",
+        "text": "Butter-Mürbteig, Haselnussnougat, erfrischende Ribiselmarmelade und feinstes Marzipan.",
         "foto": "/assets/img/kekse/nougatschnitten.jpg",
         "fotoAlt": "Nougatschnitten von Süßer Fink"
       },
       {
         "name": "Schoko-Orangen-Neros",
-        "text": "",
+        "text": "Fruchtige Orange trifft auf himmlische dunkle Schokolade.",
         "foto": "/assets/img/kekse/schoko-orangen-neros.jpg",
         "fotoAlt": "Schoko-Orangen-Neros von Süßer Fink"
       },
       {
         "name": "Marillensterne",
-        "text": "",
+        "text": "Zimtbutter-Mürbteig mit süßer Marillenmarmelade.",
         "foto": "/assets/img/kekse/marillensterne.jpg",
         "fotoAlt": "Marillensterne von Süßer Fink"
       }
