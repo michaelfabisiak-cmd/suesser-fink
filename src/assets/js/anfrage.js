@@ -302,7 +302,7 @@
     var ab = function (arr) { return arr.length ? Math.min.apply(null, arr) : 0; };
     var kleinAb = ab(kleinGruppen().reduce(function (a, g) { return a.concat(g.artikel.map(function (x) { return x.preis; })); }, []));
     var n = alleItems().length;
-    var h = kopf(n ? 'Was darf noch dazu?' : 'Was darf ich für dich backen?', n ? 'Du kannst so viel in deine Anfrage legen, wie du möchtest.' : 'Tipp einfach an, was am besten passt. Später kannst du noch mehr dazulegen, zum Beispiel eine zweite Torte oder Kekse.') + '<div class="af-grid af-grid-2">';
+    var h = kopf(n ? 'Was darf noch dazu?' : 'Was darf ich für dich backen?', n ? 'Du kannst so viel dazunehmen, wie du möchtest.' : 'Tipp einfach an, was am besten passt. Später kannst du noch mehr dazulegen, zum Beispiel eine zweite Torte oder Kekse.') + '<div class="af-grid af-grid-2">';
     if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse als bunte Mischung, Stollen, Zimtsterne, Lebkuchen.', 'ab € 18,50', 'af-card-saison');
     h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Du wählst Sorte und Größe.', 'ab € 27,-');
     h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Deine Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit, auch mit Fotodruck. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
@@ -546,7 +546,7 @@
       txt.textContent = 'Schritt ' + (idx + 1) + ' von 4 · ' + TITEL[step];
     }
     btnBack.style.visibility = (S.phase === 'item' && idx === 0 && !alleItems().length) || (S.phase === 'ende' && idx === 0) ? 'hidden' : 'visible';
-    btnNext.textContent = step === 'pruefen' ? 'Anfrage absenden' : letzterItemSchritt() ? 'In die Anfrage legen' : step === 'korb' ? 'Weiter zu Termin' : 'Weiter';
+    btnNext.textContent = step === 'pruefen' ? 'Anfrage absenden' : letzterItemSchritt() ? 'Übernehmen & weiter' : step === 'korb' ? 'Weiter zu Termin' : 'Weiter';
     btnNext.classList.toggle('af-send', step === 'pruefen' || letzterItemSchritt());
     navPreis.classList.toggle('af-hide-m', step === 'pruefen');
     seite(); speichern();

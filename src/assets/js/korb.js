@@ -170,7 +170,7 @@
       var h = '<div class="kd2-sum"><div class="kd2-sum-t"><span class="kd2-lbl">Deine Kekse</span><b>' + esc(t) + '</b></div>' +
         '<div class="kd2-anz"><button type="button" data-kd="minus" aria-label="Eine Packung weniger"' + (st.anzahl > 1 ? '' : ' disabled') + '>−</button><output>' + st.anzahl + ' ×</output><button type="button" data-kd="plus" aria-label="Eine Packung mehr">+</button></div>' +
         '<div class="kd2-preis">' + eur(st.preis * st.anzahl) + '</div>';
-      if (opts.modus === 'seite') h += '<button type="button" class="btn btn-primary kd2-add" data-kd="add">In die Anfrage legen</button>';
+      if (opts.modus === 'seite') h += '<button type="button" class="btn btn-primary kd2-add" data-kd="add">Zur Anfrage hinzufügen</button>';
       return h + '</div>';
     }
     function render(still) {

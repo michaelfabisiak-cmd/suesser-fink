@@ -91,7 +91,7 @@ eleventyComputed:
         <ul class="preiszeilen">
           {% for q in x.preise %}
           <li><span class="pz-g">{{ q.menge }}</span><span class="pz-p">{{ q.preis }}</span>
-            <button type="button" class="pz-add" aria-label="{{ x.name }} {{ q.menge }} in die Anfrage legen" data-korb-add='{{ {"name": x.name + " " + q.menge, "preis": q.preis | euro, "gruppe": "kekse"} | dump }}'>+</button></li>
+            <button type="button" class="pz-add" aria-label="{{ x.name }} {{ q.menge }} zur Anfrage hinzufügen" data-korb-add='{{ {"name": x.name + " " + q.menge, "preis": q.preis | euro, "gruppe": "kekse"} | dump }}'>+</button></li>
           {% endfor %}
         </ul>
       </div>
@@ -185,7 +185,7 @@ eleventyComputed:
           <ul class="preiszeilen">
             {% for q in k.preise %}
             <li><span class="pz-g">{{ q.groesse }}{% if q.zusatz %}<small>{{ q.zusatz }}</small>{% endif %}</span><span class="pz-p">{{ q.preis }}</span>
-              <button type="button" class="pz-add" aria-label="{{ k.name }} {{ q.groesse }} in die Anfrage legen"
+              <button type="button" class="pz-add" aria-label="{{ k.name }} {{ q.groesse }} zur Anfrage hinzufügen"
                 data-korb-add='{{ {"name": k.name + " " + q.groesse, "preis": q.preis | euro, "sorteVon": ("sorte-" + kid) if (k.sorten and q.groesse != "Mini-Quartett") else ""} | dump }}'>+</button></li>
             {% endfor %}
           </ul>
@@ -220,7 +220,7 @@ eleventyComputed:
         <span class="al">Allergene {{ v.allergene }}</span>
         <div class="var-add">
           <div class="mini-step"><button type="button" data-stepper="m-{{ loop.index }}" data-d="-" aria-label="weniger">−</button><input id="m-{{ loop.index }}" value="1" inputmode="numeric" aria-label="Anzahl {{ v.name }}" readonly><button type="button" data-stepper="m-{{ loop.index }}" data-d="+" aria-label="mehr">+</button></div>
-          <button type="button" class="btn btn-primary var-btn" data-korb-add='{{ {"name": v.name + " " + v.menge, "preis": v.preis | euro, "mengeVon": "m-" + loop.index} | dump }}'>In die Anfrage</button>
+          <button type="button" class="btn btn-primary var-btn" data-korb-add='{{ {"name": v.name + " " + v.menge, "preis": v.preis | euro, "mengeVon": "m-" + loop.index} | dump }}'>Zur Anfrage hinzufügen</button>
         </div>
       </div>
       {% endfor %}
