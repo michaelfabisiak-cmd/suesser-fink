@@ -18,6 +18,7 @@
 
   function $(i) { return document.getElementById(i); }
   function esc(s) { return R().esc(s); }
+  function brot(t) { if (window.SFBrot) window.SFBrot(t); }
   function key() { try { return localStorage.getItem(KEY_NAME) || ''; } catch (e) { return ''; } }
 
   /* ---------- Verbindung zum Script ---------- */
@@ -175,8 +176,9 @@
       '<label class="zf-sw" id="zfKal"><input type="checkbox" id="zfKalBox" checked> In meinen Google Kalender eintragen</label>' +
       '<div class="zf-senden"><small>Geht von office@suesser-fink.at raus, eine Kopie landet in deinem Gmail.</small><button class="btn btn-acc" id="zfSend">Senden</button></div></div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);
+    brot([['Anfragen', 'anfragen'], a.name]);
 
-    $('zfZurueck').onclick = zeichneListe;
+    $('zfZurueck').onclick = function () { brot(['Anfragen']); zeichneListe(); };
     var rech = null;
     function setz(t) {
       art = t;
@@ -384,7 +386,7 @@
 
     function gehZu(id, f) {
       if (f) FILTER = f;
-      var b = document.querySelector('#side button[data-id="' + id + '"]'); if (b) b.click(); else (id === 'woche' ? woche() : id === 'nachrichten' ? nachrichten() : liste());
+      if (window.SFGehe) window.SFGehe(id); else (id === 'woche' ? woche() : id === 'nachrichten' ? nachrichten() : liste());
     }
     [].forEach.call(document.querySelectorAll('[data-go]'), function (x) { x.onclick = function (e) { e.preventDefault(); gehZu(x.dataset.go, x.dataset.f); }; });
     [].forEach.call(document.querySelectorAll('.zf-neu [data-nr], .zf-nf [data-nr], .zf-lf'), function (x) {
@@ -471,8 +473,9 @@
       '<p class="zf-gruss">Darunter kommt automatisch dein Foto mit „Deine Anjuta“.</p>' +
       '<div class="zf-senden"><small>Geht von office@suesser-fink.at raus, eine Kopie landet in deinem Gmail.</small><button class="btn btn-acc" id="zfNSend">Antwort senden</button></div></div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);
+    brot([['Nachrichten', 'nachrichten'], m.name]);
     var ta = $('zfNTxt'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
-    $('zfNZurueck').onclick = zeichneNachrichten;
+    $('zfNZurueck').onclick = function () { brot(['Nachrichten']); zeichneNachrichten(); };
     $('zfNErl').onclick = function () {
       var neu = m.status === 'Erledigt' ? 'Neu' : 'Erledigt';
       aktion({ aktion: 'nachricht_status', zeile: m.zeile, mail: m.mail, status: neu }).then(function (r) {

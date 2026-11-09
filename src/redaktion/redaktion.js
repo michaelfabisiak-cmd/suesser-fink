@@ -1,5 +1,5 @@
-/* Süßer Fink · Redaktion
-   Eigenes Redaktions-Portal für Anjuta. Liest und schreibt die Inhaltsdateien im GitHub-Repo.
+/* Süßer Fink · Zentrale (inkl. Website-Redaktion)
+   Eigenes Portal für Anjuta. Liest und schreibt die Inhaltsdateien im GitHub-Repo.
    Anmeldung über den GitHub-OAuth-Dienst von Netlify (derselbe wie beim Sveltia-Portal unter /admin).
    Jedes Speichern ist genau EIN Commit, auch mit Fotos, damit Netlify nur einmal neu baut.
    Welche Felder es gibt, steht in schema.json (wird von tools/gencfg.py aus src/admin/config.yml erzeugt). */
@@ -13,26 +13,26 @@
 
   /* Seitenleiste. Gedacht in Aufgaben, nicht in Dateien: was Anjuta oft braucht, steht oben. */
   var NAV = [
-    { id: 'zentrale', label: 'Zentrale', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
-    { gruppe: 'Bestellungen' },
+    { id: 'zentrale', label: 'Zentrale', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5', haupt: true },
+    { gruppe: 'Bestellungen', art: 'best' },
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
-    { id: 'woche', label: 'Diese Woche', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
-    { gruppe: 'Website' },
-    { id: 'start', label: 'Website-Übersicht', icon: 'M4 5h16v14H4zM4 9h16' },
+    { id: 'woche', label: 'Wochenplan', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
+    { gruppe: 'Website bearbeiten', art: 'web' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
     { id: 'termine', label: 'Termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4', seite: '/aktuelles/', datei: 'termine', offen: true },
     { id: 'produkte', label: 'Produkte', icon: 'M4 18c0-3 3.6-5 8-5s8 2 8 5M4 18h16M12 13V9M10 9h4' },
     { id: 'preise', label: 'Preise', icon: 'M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10' },
     { id: 'galerie', label: 'Galerie', icon: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9h.01' },
-    { gruppe: 'Texte auf der Website' },
+    { gruppe: 'Texte der Website', art: 'txt' },
     { id: 'startseite', label: 'Startseite', icon: 'M4 11l8-7 8 7v9H4z', seite: '/', datei: 'startseite' },
     { id: 'ueberMich', label: 'Über mich', icon: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6', seite: '/ueber-mich/', datei: 'ueberMich' },
     { id: 'bewertungen', label: 'Bewertungen', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4', seite: '/', datei: 'bewertungen', offen: true },
     { id: 'sortimentTexte', label: 'Sortiment-Seite', icon: 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', seite: '/sortiment/', datei: 'sortiment',
       ohne: ['moussetoertchen', 'moussePreise', 'torten', 'tortenPreise', 'klein', 'wunschBasis.preis', 'wunschExtras.preis', 'wunschAnker', 'weihnachten.an', 'weihnachten.kekse', 'weihnachten.dazu', 'weihnachten.packungen', 'druck.preis'],
       hinweis: 'Überschriften und Texte der Sortiment-Seite. Produkte und Preise änderst du links bei „Produkte“ und „Preise“.' },
-    { gruppe: 'Selten gebraucht' },
+    { gruppe: 'Selten gebraucht', art: 'mehr', zu: true },
+    { id: 'start', label: 'Letzte Änderungen', icon: 'M4 5h16v14H4zM4 9h16' },
     { id: 'kontakt', ohne: ['lieferzonen'], label: 'Kontaktdaten', icon: 'M6 4h4l2 5-2.5 1.5a11 11 0 005 5L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 6a2 2 0 012-2', seite: '/impressum/', datei: 'kontakt',
       hinweis: 'Adresse, Telefon und E-Mail erscheinen im Fuß jeder Seite und im Impressum. Bitte nur ändern, wenn sich wirklich etwas geändert hat.' },
     { id: 'kontaktseite', label: 'Kontakt-Seite', icon: 'M4 6h16v12H4zM4 7l8 6 8-6', seite: '/kontakt/', datei: 'kontaktseite' },
@@ -252,21 +252,44 @@
 
   function seitenleiste() {
     var s = $('side'); s.innerHTML = '';
+    var box = s;
     NAV.forEach(function (b) {
-      if (b.gruppe) { s.appendChild(el('h6', { text: b.gruppe })); return; }
+      if (b.gruppe) {
+        if (b.zu) {
+          var d = el('details', { class: 'nav-gr ' + b.art }); d.appendChild(el('summary', { text: b.gruppe }));
+          s.appendChild(d); box = d;
+        } else { box = el('div', { class: 'nav-gr ' + b.art }); box.appendChild(el('h6', { text: b.gruppe })); s.appendChild(box); }
+        return;
+      }
       if (b.datei && !SCHEMA[b.datei]) return;
-      s.appendChild(el('button', {
-        'data-id': b.id, html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.icon + '"/></svg>' + esc(b.label),
+      box.appendChild(el('button', {
+        'data-id': b.id, class: b.haupt ? 'nav-haupt' : null,
+        html: '<span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + b.icon + '"/></svg></span><span class="nl">' + esc(b.label) + '</span>',
         onclick: function () { wechselErlaubt().then(function (ok) { if (ok) gehe(b.id); }); }
       }));
     });
+    s.appendChild(el('a', { class: 'nav-web', href: '/', target: '_blank', rel: 'noopener', html: 'Website ansehen <span>↗</span>' }));
   }
+  /* Brotkrümel über jeder Seite: immer ein Weg zurück zur Zentrale */
+  var HAUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/></svg>';
+  function brot(teile) {
+    var b = $('brot'); if (!b) return;
+    if (!teile) { b.classList.add('hidden'); b.innerHTML = ''; return; }
+    b.classList.remove('hidden');
+    b.innerHTML = '<a href="#zentrale" data-zu="zentrale">' + HAUS + 'Zentrale</a>' + teile.map(function (t) {
+      return '<span class="sep">›</span>' + (Array.isArray(t) ? '<a href="#' + esc(t[1]) + '" class="brot-zw" data-zu="' + esc(t[1]) + '">' + esc(t[0]) + '</a>' : '<span>' + esc(t) + '</span>');
+    }).join('');
+    [].forEach.call(b.querySelectorAll('[data-zu]'), function (x) { x.onclick = function (e) { e.preventDefault(); window.SFGehe(x.dataset.zu); }; });
+  }
+  window.SFBrot = brot;
+  window.SFGehe = function (id) { wechselErlaubt().then(function (ok) { if (ok) gehe(id); }); };
   function gehe(id, nachher) {
     AKTIV = id; FOTOS = {}; setzeDirty(false);
-    [].forEach.call($('side').querySelectorAll('button'), function (x) { x.classList.toggle('on', x.dataset.id === id); });
+    [].forEach.call($('side').querySelectorAll('button'), function (x) { x.classList.toggle('on', x.dataset.id === id); if (x.dataset.id === id && x.parentNode.tagName === 'DETAILS') x.parentNode.open = true; });
     try { history.replaceState(null, '', '#' + id); } catch (x) { }
     window.scrollTo(0, 0);
     var n = navNach(id), weg;
+    brot(id === 'zentrale' ? null : [n.label || id]);
     if (id === 'start') weg = startAnsicht();
     else if (id === 'aktuelles') weg = blogListe();
     else if (id === 'produkte') weg = produkte();
@@ -1084,6 +1107,7 @@
     var z = location.hash.slice(1); if (!SCHEMA || !navNach(z).id || z === AKTIV) return;
     wechselErlaubt().then(function (ok) { if (ok) gehe(z); else try { history.replaceState(null, '', '#' + AKTIV); } catch (x) { } });
   });
+  $('brand').addEventListener('click', function (e) { e.preventDefault(); if (SCHEMA) window.SFGehe('zentrale'); });
   $('bLogin').addEventListener('click', anmelden);
   $('bLogout').addEventListener('click', function () { wechselErlaubt().then(function (ok) { if (ok) { DIRTY = false; abmelden(); } }); });
   try { TOKEN = localStorage.getItem(TOKEN_KEY); } catch (x) { }
