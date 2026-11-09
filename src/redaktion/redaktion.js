@@ -14,7 +14,10 @@
   /* Seitenleiste. Gedacht in Aufgaben, nicht in Dateien: was Anjuta oft braucht, steht oben. */
   var NAV = [
     { id: 'start', label: 'Übersicht', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
-    { gruppe: 'Häufig' },
+    { gruppe: 'Bestellungen' },
+    { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
+    { id: 'woche', label: 'Diese Woche', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
+    { gruppe: 'Website' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
     { id: 'termine', label: 'Termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4', seite: '/aktuelles/', datei: 'termine', offen: true },
     { id: 'produkte', label: 'Produkte', icon: 'M4 18c0-3 3.6-5 8-5s8 2 8 5M4 18h16M12 13V9M10 9h4' },
@@ -64,6 +67,7 @@
 
   var toastT;
   function toast(m, fehler) { var t = $('toast'); t.textContent = m; t.classList.toggle('fehler', !!fehler); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, fehler ? 6000 : 3200); }
+  window.SFR = { esc: function (s) { return esc(s); }, toast: function (m, f) { return toast(m, f); }, laden: function (a, t) { return laden(a, t); }, frage: function (t, j, n) { return frage(t, j, n); } };
   function laden(an, txt) { $('laden').classList.toggle('aus', !an); if (txt) $('ladenTxt').textContent = txt; }
   function frage(text, ja, nein) {
     return new Promise(function (ok) {
@@ -266,6 +270,8 @@
     else if (id === 'produkte') weg = produkte();
     else if (id === 'preise') weg = preise();
     else if (id === 'galerie') weg = galerie();
+    else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
+    else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
     else weg = dateiEditor(n);
     weg.then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });
   }
@@ -1060,6 +1066,7 @@
       var av = $('av'); av.title = USER.name || USER.login;
       if (USER.avatar_url) av.innerHTML = '<img src="' + esc(USER.avatar_url) + '" alt="">'; else av.textContent = (USER.name || USER.login || 'A')[0].toUpperCase();
       seitenleiste();
+      if (window.SFAnfragen) window.SFAnfragen.zaehler();
       var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'start';
       gehe(ziel);
     }).catch(function (e) {
