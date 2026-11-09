@@ -62,7 +62,7 @@ module.exports = function (eleventyConfig) {
   });
   // Versionsstempel für Skripte
   eleventyConfig.addGlobalData("jsVersion", () =>
-    crypto.createHash("md5").update(fs.readFileSync("src/assets/js/korb.js")).update(fs.readFileSync("src/assets/js/anfrage.js")).digest("hex").slice(0, 8)
+    crypto.createHash("md5").update(fs.readFileSync("src/assets/js/korb.js")).update(fs.readFileSync("src/assets/js/anfrage.js")).update(fs.readFileSync("src/assets/js/senden.js")).digest("hex").slice(0, 8)
   );
 
   eleventyConfig.addFilter("eurotext", (z) => { const n = Number(z); if (isNaN(n)) return ""; return "€ " + (n % 1 === 0 ? n + ",-" : n.toFixed(2).replace(".", ",")); });

@@ -18,8 +18,7 @@ eleventyComputed:
 <section class="kontakt-sek">
   <div class="wrap">
     <div class="kontakt-grid">
-      <form class="box kontakt-form" name="kontakt" method="POST" action="/kontakt/danke/" data-netlify="true" netlify-honeypot="bot-field" id="kontaktForm">
-        <input type="hidden" name="form-name" value="kontakt">
+      <form class="box kontakt-form" name="kontakt" method="POST" action="/kontakt/danke/" id="kontaktForm" novalidate>
         <input type="hidden" name="subject" id="kSubject" value="Neue Nachricht über suesser-fink.at">
         <p class="hp"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label for="kName">Dein Name</label>
@@ -63,6 +62,8 @@ eleventyComputed:
   </div>
 </section>
 
+<script>window.SF_SCRIPT = {{ site.anfrageScript | dump | safe }};</script>
+<script src="/assets/js/senden.js?v={{ jsVersion }}"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search), b = q.get('betreff'), sel = document.getElementById('kBetreff');
@@ -71,8 +72,16 @@ eleventyComputed:
   f.addEventListener('submit', function(e){
     var n = f.Name.value.trim(), m = f.email.value.trim(), t = f.Nachricht.value.trim();
     var fehler = !n ? 'Bitte gib deinen Namen an.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m) ? 'Bitte prüf deine E-Mail-Adresse.' : !t ? 'Bitte schreib mir deine Nachricht.' : !f.Datenschutz.checked ? 'Bitte bestätige noch den Haken zum Datenschutz.' : '';
-    if (fehler) { e.preventDefault(); err.textContent = fehler; err.hidden = false; return; }
-    document.getElementById('kSubject').value = 'Nachricht · ' + sel.value + ' · ' + n;
+    e.preventDefault();
+    if (fehler) { err.textContent = fehler; err.hidden = false; return; }
+    err.hidden = true;
+    var btn = f.querySelector('.kontakt-btn'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    window.sfSenden('kontakt', { Name: n, email: m, Telefon: f.Telefon.value.trim(), Betreff: sel.value, Nachricht: t, 'bot-field': f['bot-field'].value }).then(function (r) {
+      if (r && r.ok) { location.href = '/kontakt/danke/'; return; }
+      btn.disabled = false; btn.textContent = txt;
+      err.textContent = (r && r.fehler && r.fehler.length > 20 ? r.fehler : 'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder ruf mich an: {{ site.telefon }}.');
+      err.hidden = false;
+    });
   });
 })();
 </script>

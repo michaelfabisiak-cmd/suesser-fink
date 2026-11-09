@@ -655,9 +655,21 @@
     var kurz = items.map(function (x) { return x.titel.replace(/^\d+ × /, ''); }).slice(0, 3).join(', ') + (items.length > 3 ? ' …' : '');
     set('fsubject', 'Anfrage · ' + kurz + (anl.length ? ' · ' + anl[0] : '') + (d ? ' · ' + d : '') + ' · ' + S.name.trim());
     if (fileInput.parentNode !== fileHome) fileHome.appendChild(fileInput);
+    var btnText = btnNext.textContent;
     btnNext.disabled = true; btnNext.textContent = 'Wird gesendet …';
-    try { sessionStorage.removeItem(KEY); sessionStorage.setItem('sf-gesendet', '1'); } catch (e) { }
-    HTMLFormElement.prototype.submit.call(form);
+    var daten = {};
+    Array.prototype.forEach.call(form.querySelectorAll('input[type=hidden], input[name=bot-field]'), function (el) { if (el.name) daten[el.name] = el.value; });
+    window.sfSenden('tortenanfrage', daten, fileInput.files && fileInput.files[0]).then(function (r) {
+      if (r && r.ok) {
+        try { sessionStorage.removeItem(KEY); sessionStorage.setItem('sf-gesendet', '1'); } catch (e) { }
+        location.href = '/danke/';
+        return;
+      }
+      btnNext.disabled = false; btnNext.textContent = btnText;
+      fehlerText = (r && r.fehler && r.fehler.length > 20 ? r.fehler + ' ' : 'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal ') +
+        'oder ruf mich an: ' + (D.site && D.site.telefon || '0677 620 84 787') + '. Deine Angaben bleiben gespeichert.';
+      render(false); var e = stage.querySelector('.af-err'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
   }
 
   /* ---------- Start ---------- */

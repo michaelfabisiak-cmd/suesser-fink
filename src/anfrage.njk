@@ -24,11 +24,10 @@ eleventyComputed:
 
 <div class="af-wrap">
   <form id="anfrageForm" name="tortenanfrage" method="POST" action="/danke/"
-        enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-    <input type="hidden" name="form-name" value="tortenanfrage">
+        enctype="multipart/form-data" novalidate>
     <input type="hidden" name="subject" id="fsubject" value="Neue Anfrage über suesser-fink.at">
     <p class="hp"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-    {# Diese Felder füllt das Skript. Netlify erkennt sie beim Deploy. #}
+    {# Diese Felder füllt das Skript, senden.js schickt sie an Anjutas Google-Script. #}
     <input type="hidden" name="Bestellart" id="hBestellart">
     <input type="hidden" name="Auswahl" id="hAuswahl">
     <input type="hidden" name="Anlass" id="hAnlass">
@@ -76,6 +75,8 @@ window.AF_DATA = {
   site: {telefon: {{ site.telefon | dump | safe }}, telefonLink: {{ site.telefonLink | dump | safe }}, strasse: {{ site.strasse | dump | safe }}}
 };
 </script>
+<script>window.SF_SCRIPT = {{ site.anfrageScript | dump | safe }};</script>
+<script src="/assets/js/senden.js?v={{ jsVersion }}"></script>
 <script src="/assets/js/korb.js?v={{ jsVersion }}"></script>
 <script src="/assets/js/anfrage.js?v={{ jsVersion }}"></script>
 
