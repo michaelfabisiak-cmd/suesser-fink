@@ -808,7 +808,7 @@ footer .small{border-top:1px solid rgba(251,244,228,.15);margin-top:30px;padding
   .kat-grid{grid-template-columns:1fr 1fr}
   .hl-in,.ut-in,.tblock-in{grid-template-columns:1fr}
   .hl-text{padding:34px 26px}
-  .ut-bild img{aspect-ratio:16/11}
+  .ut-bild img{aspect-ratio:16/11;object-position:50% 20%}
   .stimmen{grid-template-columns:1fr}
   .aktuell-grid{grid-template-columns:1fr}
   .fakten dl{grid-template-columns:1fr 1fr}
