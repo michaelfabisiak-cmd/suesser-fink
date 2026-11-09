@@ -42,23 +42,28 @@
   var CSS = '.sfw{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(251,244,228,.94);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}' +
     '.sfw.an{opacity:1}.sfw-box{max-width:380px;text-align:center;font-family:Jost,sans-serif;color:#3A2A24}' +
     '.sfw svg{width:150px;height:150px;display:block;margin:0 auto 10px}' +
-    '.sfw-l{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(0);animation:sfwL 4.2s infinite ease-out}' +
-    '.sfw-l2{animation-delay:.45s}.sfw-l3{animation-delay:.9s}.sfw-c{opacity:0;animation:sfwC 4.2s infinite;animation-delay:1.5s}' +
-    '.sfw-f{transform-box:fill-box;transform-origin:center bottom;animation:sfwF .5s infinite alternate ease-in-out}' +
-    '@keyframes sfwL{0%{transform:scaleY(0);opacity:1}12%,85%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}' +
-    '@keyframes sfwC{0%{opacity:0;transform:translateY(-14px)}10%,72%{opacity:1;transform:none}100%{opacity:0;transform:none}}' +
-    '@keyframes sfwF{from{transform:scale(.85,1)}to{transform:scale(1.1,.92)}}' +
+    '.sfw-w{transform-box:view-box;transform-origin:60px 78px;animation:sfwW 1.1s infinite linear}' +
+    '.sfw-d{opacity:0;animation:sfwD 1.1s infinite ease-out}.sfw-d2{animation-delay:.37s}.sfw-d3{animation-delay:.74s}' +
+    '.sfw-m{transform-box:fill-box;transform-origin:center;animation:sfwM 1.1s infinite ease-in-out}' +
+    '@keyframes sfwW{0%{transform:translate(-9px,0) rotate(-14deg)}25%{transform:translate(0,3px) rotate(0)}50%{transform:translate(9px,0) rotate(14deg)}75%{transform:translate(0,-3px) rotate(0)}100%{transform:translate(-9px,0) rotate(-14deg)}}' +
+    '@keyframes sfwD{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-26px)}}' +
+    '@keyframes sfwM{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.9)}}' +
     '.sfw-t{font-family:"Cormorant Garamond",serif;font-size:1.55rem;font-weight:600;color:#5C1A23;line-height:1.2;min-height:3.8rem;display:flex;align-items:center;justify-content:center;transition:opacity .3s}' +
     '.sfw-bar{height:5px;border-radius:5px;background:rgba(194,149,90,.22);overflow:hidden;margin:16px auto 12px;max-width:260px}' +
     '.sfw-bar i{display:block;height:100%;width:0;background:#C2955A;border-radius:5px;transition:width .6s ease-out}' +
     '.sfw-h{font-size:.9rem;opacity:.75}' +
-    '@media (prefers-reduced-motion:reduce){.sfw-l,.sfw-c,.sfw-f{animation:none;transform:none;opacity:1}}';
+    '@media (prefers-reduced-motion:reduce){.sfw-w,.sfw-d,.sfw-m{animation:none}}';
   var SVG = '<svg viewBox="0 0 120 120" aria-hidden="true">' +
-    '<ellipse cx="60" cy="104" rx="46" ry="6" fill="#C2955A" opacity=".35"/>' +
-    '<rect class="sfw-l" x="20" y="80" width="80" height="22" rx="6" fill="#5C1A23"/>' +
-    '<rect class="sfw-l sfw-l2" x="27" y="60" width="66" height="20" rx="6" fill="#D9B98A"/>' +
-    '<rect class="sfw-l sfw-l3" x="34" y="42" width="52" height="18" rx="6" fill="#FFFDF6" stroke="#D9B98A" stroke-width="2"/>' +
-    '<g class="sfw-c"><circle cx="60" cy="36" r="6" fill="#B3202E"/><path d="M60 30 q4 -8 10 -10" stroke="#5C7A2E" stroke-width="2" fill="none"/></g>' +
+    '<ellipse cx="60" cy="108" rx="40" ry="5" fill="#C2955A" opacity=".3"/>' +
+    '<circle class="sfw-d" style="--dx:-14px" cx="48" cy="70" r="3" fill="#FFFDF6" stroke="#D9B98A"/>' +
+    '<circle class="sfw-d sfw-d2" style="--dx:12px" cx="70" cy="70" r="2.5" fill="#FFFDF6" stroke="#D9B98A"/>' +
+    '<circle class="sfw-d sfw-d3" style="--dx:-4px" cx="60" cy="68" r="2" fill="#FFFDF6" stroke="#D9B98A"/>' +
+    '<ellipse class="sfw-m" cx="60" cy="74" rx="32" ry="6" fill="#FFFDF6" stroke="#D9B98A" stroke-width="1.5"/>' +
+    '<g class="sfw-w"><rect x="57" y="14" width="6" height="26" rx="3" fill="#5C1A23"/><rect x="58" y="38" width="4" height="6" fill="#C2955A"/>' +
+    '<path d="M60 44 C46 58 50 80 60 82 C70 80 74 58 60 44 Z M60 44 C53 60 55 79 60 82 C65 79 67 60 60 44" fill="none" stroke="#9A8F86" stroke-width="2"/></g>' +
+    '<path d="M24 74 h72 c-2 20 -16 32 -36 32 c-20 0 -34 -12 -36 -32 z" fill="#5C1A23"/>' +
+    '<path d="M22 72 h76" stroke="#C2955A" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M36 86 q24 10 48 0" stroke="#C2955A" stroke-width="1.5" fill="none" opacity=".6"/>' +
     '</svg>';
   var warte = null;
   function warteAn(formName) {
