@@ -70,7 +70,8 @@
 
   /* ---------- Einmalige Einrichtung pro Gerät ---------- */
   function einrichten(main, fehler) {
-    main.innerHTML = '<div class="zf"><h1>Anfragen</h1><div class="card zf-setup">' +
+    R().laden(false);
+    main.innerHTML = '<div class="zf"><h1>Zentrale</h1><div class="card zf-setup">' +
       '<b>Einmalig einrichten</b><p>Damit dieses Gerät deine Anfragen sehen darf, braucht es einmal den Zugangsschlüssel. Michael gibt ihn dir, er steht auch in deinem Sheet im Blatt „Einstellungen“.</p>' +
       (fehler ? '<p class="zf-fehler">' + esc(fehler) + '</p>' : '') +
       '<input type="password" id="zfKey" placeholder="Zugangsschlüssel" autocomplete="off"><button class="btn btn-acc" id="zfKeyOk">Speichern</button></div></div>';
