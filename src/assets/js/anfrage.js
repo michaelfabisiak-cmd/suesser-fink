@@ -57,8 +57,8 @@
         return { name: n, preis: num(q.preis) };
       }) };
       if (k.sorten && k.sorten.length) {
-        g.sortenwahl = k.sorten.filter(aktiv).map(function (x) { return x.name.replace(new RegExp('-?' + k.name + '$', 'i'), '').trim() || x.name; }).concat(['gemischt']);
-        g.hinweis = g.sortenwahl.slice(0, -1).join(', ') + '. Welche Sorte, wählst du gleich darunter.';
+        g.sortenwahl = k.sorten.filter(aktiv).map(function (x) { return x.name.replace(new RegExp('-?' + k.name + '$', 'i'), '').trim() || x.name; });
+        g.hinweis = g.sortenwahl.join(', ') + '. Bei Mini einzeln und Groß wählst du die Sorte gleich darunter, das Mini-Quartett hat alle vier.';
       }
       return g;
     }).filter(function (g) { return g.artikel.length; });
@@ -421,9 +421,15 @@
       karte('uebergabe', 'abholen', S.uebergabe === 'abholen', 'haus', 'Ich hole ab', D.site.strasse + ', 1100 Wien-Oberlaa. Kostenlos.', '') +
       karte('uebergabe', 'liefern', S.uebergabe === 'liefern', 'wagen', 'Bitte liefern', 'Bis 5 km € 10 · bis 10 km € 20 · bis 15 km € 25', '') + '</div>';
     if (S.uebergabe === 'abholen') {
-      h += '<h3 class="af-h3">Um wie viel Uhr holst du ab?</h3><div class="af-pills">';
-      (A.abholzeiten || []).forEach(function (z) { h += pill('zeit', z, S.zeit === z, z); });
-      h += pill('zeit', 'anders', S.zeit === 'anders', 'Andere Uhrzeit') + '</div>';
+      h += '<h3 class="af-h3">Um wie viel Uhr holst du ab?</h3><p class="af-hint">Wähl ein halbstündiges Zeitfenster, dann ist alles für dich bereit.</p>';
+      (A.abholzeiten || []).forEach(function (z) {
+        var sl = halbeStunden(z);
+        if (!sl.length) { h += '<div class="af-pills">' + pill('zeit', z, S.zeit === z, z) + '</div>'; return; }
+        h += '<div class="af-zeitgruppe"><span class="af-lbl">' + esc(z) + '</span><div class="af-pills">';
+        sl.forEach(function (x) { h += pill('zeit', x + ' Uhr', S.zeit === x + ' Uhr', x); });
+        h += '</div></div>';
+      });
+      h += '<div class="af-pills">' + pill('zeit', 'anders', S.zeit === 'anders', 'Andere Uhrzeit') + '</div>';
       if (S.zeit === 'anders') h += feld('afZeitA', 'Welche Uhrzeit passt dir?', 'zeitAnders', S.zeitAnders, 'text', 'z. B. 13 Uhr', true);
     }
     if (S.uebergabe === 'liefern') {
@@ -432,6 +438,14 @@
     }
     return h;
   };
+  function halbeStunden(fenster) {
+    var m = String(fenster).match(/(\d{1,2})(?:[:.](\d{2}))?\s*(?:bis|-|–)\s*(\d{1,2})(?:[:.](\d{2}))?/);
+    if (!m) return [];
+    var von = (+m[1]) * 60 + (+(m[2] || 0)), bis = (+m[3]) * 60 + (+(m[4] || 0)), out = [];
+    var f = function (t) { return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
+    for (var t = von; t + 30 <= bis; t += 30) out.push(f(t) + '–' + f(t + 30));
+    return out;
+  }
   function datumInfo() {
     if (!S.termin) return '';
     var t = tageBis(S.termin), v = vorlauf();

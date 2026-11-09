@@ -36,14 +36,18 @@ eleventyComputed:
 {% set w = sortiment.weihnachten %}
 {% if w.an %}
 <section class="weihnachten" id="weihnachten">
-  <div class="wh-sterne" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker wh-kicker">✦ {{ w.kicker }} ✦</span>
-      <span class="script">{{ w.titel }}</span>
-      <div class="goldline"></div>
-      <p class="sub">{{ w.intro }}</p>
+  <div class="wh-kopf">
+    <div class="wh-sterne" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker wh-kicker">✦ {{ w.kicker }} ✦</span>
+        <span class="script">{{ w.titel }}</span>
+        <div class="goldline"></div>
+        <p class="sub">{{ w.intro }}</p>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
 
     <div class="kekse-vorstellung">
       <h2 class="kd-h">{{ w.sortenTitel }}</h2>
@@ -175,8 +179,8 @@ eleventyComputed:
             <button type="button" class="btn btn-ghost kl-fenster" data-fenster="fenster-{{ kid }}">Alle {{ k.varianten | length }} Sorten ansehen</button>
           {% else %}
           {% if k.sorten %}
-          <label class="kl-sel-l" for="sorte-{{ kid }}">Sorte</label>
-          <select id="sorte-{{ kid }}" class="kl-sel">{% for s in k.sorten %}<option>{{ s.name | replace("-Gugelhupf","") }}</option>{% endfor %}<option>gemischt</option></select>
+          <label class="kl-sel-l" for="sorte-{{ kid }}">Sorte <small>für Mini einzeln und Groß</small></label>
+          <select id="sorte-{{ kid }}" class="kl-sel">{% for s in k.sorten %}<option>{{ s.name | replace("-Gugelhupf","") }}</option>{% endfor %}</select>
           {% endif %}
           <ul class="preiszeilen">
             {% for q in k.preise %}

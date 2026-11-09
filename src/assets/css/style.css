@@ -925,6 +925,7 @@ nav a{font-size:.8rem;letter-spacing:.08em}
 .kl-sorten li b{display:block;color:var(--bordeaux);font-weight:600}
 .kl-sorten small{display:block;font-size:.68rem;color:#9c8a7b}
 .kl-sel-l{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.kl-sel-l small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:#8a7768;font-size:.74rem;margin-top:2px}
 .kl-sel{margin:4px 0 10px;padding:9px 12px;border:1px solid rgba(194,149,90,.5);border-radius:10px;font:inherit;background:var(--porzellan);color:var(--ink)}
 .preiszeilen{list-style:none;margin-top:auto;border-top:1px solid rgba(194,149,90,.35)}
 .preiszeilen li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(194,149,90,.25)}
@@ -963,11 +964,13 @@ html.dlg-offen{overflow:hidden}
 @media(max-width:760px){.var-grid{grid-template-columns:1fr}.var{display:grid;grid-template-columns:130px 1fr;padding:0}.var .ph{grid-row:span 5;border-right:1px solid rgba(194,149,90,.2)}.var h3{font-size:1.1rem}.var-add{padding-bottom:14px}.fenster-in{padding:24px 14px 18px}}
 
 /* --- Weihnachten ------------------------------------------------------------ */
-.weihnachten{position:relative;overflow:hidden;background:linear-gradient(180deg,#5C1A23 0,#5C1A23 300px,var(--porzellan) 300px)}
+.weihnachten{position:relative;overflow:hidden;background:var(--porzellan);padding-top:0}
+.wh-kopf{position:relative;background:#5C1A23;padding:64px 0 46px;margin-bottom:48px}
+.wh-kopf .sec-head{position:relative;margin-bottom:0}
 .weihnachten .sec-head .script{color:var(--gold-soft)}
 .weihnachten .sec-head .sub{color:var(--vanille);opacity:.92}
 .wh-kicker{display:block;color:var(--gold-soft)!important;letter-spacing:.24em}
-.wh-sterne{position:absolute;inset:0 0 auto 0;height:300px;pointer-events:none;opacity:.35;
+.wh-sterne{position:absolute;inset:0;pointer-events:none;opacity:.35;
   background-image:radial-gradient(circle,#D9B98A 1px,transparent 1.6px),radial-gradient(circle,#D9B98A .8px,transparent 1.3px);
   background-size:46px 46px,29px 29px;background-position:0 0,13px 19px}
 .keksdose-sek{background:var(--vanille);border:1px solid rgba(194,149,90,.45);border-radius:24px;padding:30px 26px 24px;box-shadow:0 20px 50px rgba(51,32,27,.14);position:relative}
@@ -1066,6 +1069,7 @@ html.dlg-offen{overflow:hidden}
 .af-side-liste li b{font-weight:600;color:var(--bordeaux);white-space:nowrap}
 .af-row-bild{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:none;margin-right:10px}
 .af-sortenwahl{margin:10px 0 4px}
+.af-zeitgruppe{margin:4px 0 14px}
 .af-lbl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .af-rv-row b small{display:block;font-weight:400;font-size:.8rem;opacity:.8;margin-top:2px}
 #afKeksdose .keksdose-sek{box-shadow:none}

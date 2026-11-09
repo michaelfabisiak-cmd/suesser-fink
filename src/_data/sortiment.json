@@ -74,6 +74,14 @@
       "fotoSchnitt": "/assets/img/torten/schwarzwaelder-kirsch-schnitt.jpg"
     },
     {
+      "name": "Erdbeer-Joghurt",
+      "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
+      "allergene": "A · C · G",
+      "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
+      "fotoAlt": "Erdbeer-Joghurt von Süßer Fink, ganze Torte",
+      "fotoSchnitt": "/assets/img/torten/erdbeer-joghurt-schnitt.jpg"
+    },
+    {
       "name": "Esterhazytorte",
       "text": "Dünne aromatische Haselnussböden mit leichter Haselnussbuttercreme.",
       "allergene": "C · F · G · H",
@@ -98,12 +106,12 @@
       "fotoAlt": "Malakofftorte von Süßer Fink, ganze Torte"
     },
     {
-      "name": "Erdbeer-Joghurt",
-      "text": "Erdbeerjoghurtcreme mit aromatischer Erdbeereinlage und dünnen Biskuitböden.",
-      "allergene": "A · C · G",
-      "foto": "/assets/img/torten/erdbeer-joghurt.jpg",
-      "fotoAlt": "Erdbeer-Joghurt von Süßer Fink, ganze Torte",
-      "fotoSchnitt": "/assets/img/torten/erdbeer-joghurt-schnitt.jpg"
+      "name": "Sachertorte",
+      "text": "Saftige Schokoladenmasse, mit süßer Marillenmarmelade gefüllt.",
+      "allergene": "A · C · F · G",
+      "foto": "/assets/img/torten/sachertorte.jpg",
+      "fotoAlt": "Sachertorte von Süßer Fink, ganze Torte",
+      "fotoSchnitt": "/assets/img/torten/sachertorte-schnitt.jpg"
     },
     {
       "name": "Topfenobers mit Himbeere",
@@ -114,6 +122,14 @@
       "fotoSchnitt": "/assets/img/torten/topfenobers-himbeere-schnitt.jpg"
     },
     {
+      "name": "Trüffeltorte",
+      "text": "Saftige Mandel-Schokoladenböden mit feiner Schokoladencreme.",
+      "allergene": "C · F · G · H",
+      "foto": "/assets/img/torten/trueffeltorte.jpg",
+      "fotoAlt": "Trüffeltorte von Süßer Fink, ganze Torte",
+      "fotoSchnitt": "/assets/img/torten/trueffeltorte-schnitt.jpg"
+    },
+    {
       "name": "Schokolade & Frucht",
       "text": "Schokoladenböden mit feiner Schokoladenmousse und Fruchteinlage: Erdbeer, Himbeer, Mango oder Orange.",
       "allergene": "A · C · F · G",
@@ -121,22 +137,6 @@
       "fotoAlt": "Schokolade & Frucht von Süßer Fink, ganze Torte",
       "fotoSchnitt": "/assets/img/torten/schokolade-frucht-schnitt.jpg",
       "fotoVariante": "/assets/img/torten/schokolade-orange.jpg"
-    },
-    {
-      "name": "Sachertorte",
-      "text": "Saftige Schokoladenmasse, mit süßer Marillenmarmelade gefüllt.",
-      "allergene": "A · C · F · G",
-      "foto": "/assets/img/torten/sachertorte.jpg",
-      "fotoAlt": "Sachertorte von Süßer Fink, ganze Torte",
-      "fotoSchnitt": "/assets/img/torten/sachertorte-schnitt.jpg"
-    },
-    {
-      "name": "Trüffeltorte",
-      "text": "Saftige Mandel-Schokoladenböden mit feiner Schokoladencreme.",
-      "allergene": "C · F · G · H",
-      "foto": "/assets/img/torten/trueffeltorte.jpg",
-      "fotoAlt": "Trüffeltorte von Süßer Fink, ganze Torte",
-      "fotoSchnitt": "/assets/img/torten/trueffeltorte-schnitt.jpg"
     }
   ],
   "tortenPreise": [
@@ -332,7 +332,7 @@
     },
     {
       "titel": "Modellierte Blumen",
-      "text": "Je Blüte, aus Fondant oder Blütenpaste.",
+      "text": "Aus Fondant oder Marzipan.",
       "preis": "ab € 5,-"
     },
     {
@@ -342,7 +342,7 @@
     },
     {
       "titel": "Caketopper",
-      "text": "Fertige Topper in verschiedenen Ausführungen.",
+      "text": "Fertige Topper in verschiedenen Ausführungen, auf Wunsch auch individuell gestaltet, zum Beispiel mit Namen.",
       "preis": "ab € 10,-"
     },
     {
