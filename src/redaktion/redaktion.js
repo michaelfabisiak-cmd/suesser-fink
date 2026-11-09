@@ -16,6 +16,7 @@
     { id: 'start', label: 'Übersicht', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
     { gruppe: 'Bestellungen' },
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
+    { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
     { id: 'woche', label: 'Diese Woche', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
     { gruppe: 'Website' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
@@ -271,6 +272,7 @@
     else if (id === 'preise') weg = preise();
     else if (id === 'galerie') weg = galerie();
     else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
+    else if (id === 'nachrichten') weg = window.SFAnfragen.nachrichten() || Promise.resolve();
     else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
     else weg = dateiEditor(n);
     weg.then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });

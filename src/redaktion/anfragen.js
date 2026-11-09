@@ -276,8 +276,100 @@
     });
   }
 
-  /* Zähler im Menü auch ohne Klick aktuell halten */
-  function zaehlerImHintergrund() { if (key()) holen().catch(function () { }); }
 
-  window.SFAnfragen = { liste: liste, woche: woche, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
+  /* ---------- Nachrichten (Kontaktformular) ---------- */
+  var NACHR = [], NFILTER = 'Neu';
+  function holeNachrichten() {
+    return fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()) + '&was=nachrichten&t=' + Date.now(), { redirect: 'follow' })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { var e = new Error(j.fehler || 'Fehler'); e.zugang = /Zugriff/.test(j.fehler || ''); throw e; }
+        NACHR = (j.nachrichten || []).map(function (r) {
+          return { zeile: r._zeile, eingang: r['Eingang'] ? new Date(r['Eingang']) : null, status: r['Status'] || 'Neu', name: r['Name'] || '',
+            vorname: String(r['Name'] || '').split(' ')[0], mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']),
+            betreff: r['Betreff'] || '', text: r['Nachricht'] || '', notiz: r['Notiz'] || '' };
+        }).sort(function (a, b) { return (b.eingang || 0) - (a.eingang || 0); });
+        nbadge(); return NACHR;
+      });
+  }
+  function nbadge() {
+    var b = document.querySelector('#side button[data-id="nachrichten"]'); if (!b) return;
+    var x = b.querySelector('.zf-badge'), n = NACHR.filter(function (m) { return m.status === 'Neu'; }).length;
+    if (!x) { x = document.createElement('span'); x.className = 'zf-badge'; b.appendChild(x); }
+    x.textContent = n; x.style.display = n ? '' : 'none';
+  }
+  function nachrichten() {
+    var main = $('main');
+    if (!key()) { einrichten(main); return Promise.resolve(); }
+    R().laden(true, 'Nachrichten werden geladen …');
+    return holeNachrichten().then(function () { R().laden(false); zeichneNachrichten(); }).catch(function (e) {
+      R().laden(false);
+      if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      main.innerHTML = '<div class="zf"><div class="card">Konnte nicht geladen werden. Bitte Seite neu laden.</div></div>';
+    });
+  }
+  var NSTAT = { 'Neu': 'p-neu', 'Beantwortet': 'p-best', 'Erledigt': 'p-erl' };
+  function zeichneNachrichten() {
+    var tabs = ['Neu', 'Beantwortet', 'Erledigt', 'alle'];
+    var h = '<div class="zf"><div class="zf-kopf"><div><h1>Nachrichten</h1><p class="zf-sub">Alles, was übers Kontaktformular kommt. Die Person hat schon automatisch eine Danke-Mail bekommen.</p></div>' +
+      '<button class="btn btn-sec btn-klein" id="zfNNeu">Aktualisieren</button></div><div class="zf-reiter">' +
+      tabs.map(function (t) {
+        var n = t === 'alle' ? NACHR.length : NACHR.filter(function (m) { return m.status === t; }).length;
+        return '<button data-f="' + t + '" class="' + (NFILTER === t ? 'on' : '') + '">' + (t === 'alle' ? 'Alle' : t) + ' <span>' + n + '</span></button>';
+      }).join('') + '</div><div class="zf-liste">';
+    var l = NACHR.filter(function (m) { return NFILTER === 'alle' || m.status === NFILTER; });
+    l.forEach(function (m) {
+      h += '<button class="zf-anf zf-nachr' + (m.status === 'Neu' ? ' neu' : '') + '" data-z="' + m.zeile + '"><div class="zf-dat">' + (m.eingang ? '<b>' + m.eingang.getDate() + '</b><span>' + M[m.eingang.getMonth()] + '</span>' : '') + '</div>' +
+        '<div class="zf-mitte"><div class="zf-t">' + esc(m.name) + (m.betreff ? ' · ' + esc(m.betreff) : '') + '</div><div class="zf-m zf-vorschau">' + esc(m.text.slice(0, 160)) + (m.text.length > 160 ? ' …' : '') + '</div></div>' +
+        '<div class="zf-re"><span class="zf-pill ' + (NSTAT[m.status] || 'p-erl') + '">' + esc(m.status) + '</span><small>' + esc(vor(m.eingang)) + '</small></div></button>';
+    });
+    if (!l.length) h += '<div class="card zf-leer">Hier ist gerade nichts. 🎉</div>';
+    $('main').innerHTML = h + '</div></div>';
+    [].forEach.call(document.querySelectorAll('.zf-reiter button'), function (b) { b.onclick = function () { NFILTER = b.dataset.f; zeichneNachrichten(); }; });
+    [].forEach.call(document.querySelectorAll('.zf-nachr'), function (b) { b.onclick = function () { nachricht(+b.dataset.z); }; });
+    $('zfNNeu').onclick = function () { nachrichten(); };
+  }
+  function nachricht(zeile) {
+    var m = NACHR.filter(function (x) { return x.zeile === zeile; })[0]; if (!m) return;
+    var tel = m.tel.replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '43').replace(/^\+/, '');
+    var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfNZurueck">← Zurück</button><h1>' + esc(m.name) + '</h1><span class="zf-pill ' + (NSTAT[m.status] || 'p-erl') + '">' + esc(m.status) + '</span></div>' +
+      '<div class="zf-det"><div class="card">' +
+      '<div class="zf-auto">✓ Danke-Mail automatisch verschickt' + (m.eingang ? ' (' + uhr(m.eingang) + ')' : '') + '</div>' +
+      (m.betreff ? '<div class="zf-pos"><small>Worum geht es?</small><b>' + esc(m.betreff) + '</b></div>' : '') +
+      '<div class="zf-text">' + esc(m.text) + '</div>' +
+      '<ul class="zf-zeilen" style="margin-top:12px"><li><span>E-Mail</span><b>' + esc(m.mail || '–') + '</b></li><li><span>Telefon</span><b>' + esc(m.tel || '–') + '</b></li></ul>' +
+      '<div class="zf-kontakt">' + (tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(tel) + '">📞 Anrufen</a><a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '">WhatsApp</a>' : '') +
+      (m.mail ? '<a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(m.mail) + '">Mails in Gmail</a>' : '') + '</div>' +
+      '<div class="zf-haken"><button class="btn btn-sec btn-klein" id="zfNErl">' + (m.status === 'Erledigt' ? 'Wieder als neu markieren' : '✓ Als erledigt markieren') + '</button></div>' +
+      (m.notiz ? '<p class="zf-gruss" style="white-space:pre-line">' + esc(m.notiz) + '</p>' : '') + '</div>' +
+      '<div class="card"><b>Antworten</b>' +
+      '<label class="zf-l" for="zfNBetr">Betreff</label><input type="text" id="zfNBetr" value="' + esc('Re: ' + (m.betreff || 'Deine Nachricht an Süßer Fink')) + '">' +
+      '<label class="zf-l" for="zfNTxt">Nachricht</label><textarea id="zfNTxt">' + esc('Hallo ' + m.vorname + ',\n\nvielen Dank für deine Nachricht!\n\n') + '</textarea>' +
+      '<p class="zf-gruss">Darunter kommt automatisch dein Foto mit „Deine Anjuta“.</p>' +
+      '<div class="zf-senden"><small>Geht von office@suesser-fink.at raus, eine Kopie landet in deinem Gmail.</small><button class="btn btn-acc" id="zfNSend">Antwort senden</button></div></div></div></div>';
+    $('main').innerHTML = h; window.scrollTo(0, 0);
+    var ta = $('zfNTxt'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    $('zfNZurueck').onclick = zeichneNachrichten;
+    $('zfNErl').onclick = function () {
+      var neu = m.status === 'Erledigt' ? 'Neu' : 'Erledigt';
+      aktion({ aktion: 'nachricht_status', zeile: m.zeile, mail: m.mail, status: neu }).then(function (r) {
+        if (r && r.ok) { m.status = neu; nbadge(); R().toast(neu === 'Erledigt' ? 'Erledigt ✓' : 'Wieder offen'); zeichneNachrichten(); } else R().toast('Hat nicht geklappt: ' + ((r && r.fehler) || ''), true);
+      });
+    };
+    $('zfNSend').onclick = function () {
+      var txt = $('zfNTxt').value.trim(); if (!txt || !m.mail) return;
+      R().frage('Antwort an ' + m.mail + ' senden?', 'Senden', 'Abbrechen').then(function (ok) {
+        if (!ok) return;
+        R().laden(true, 'Wird verschickt …');
+        aktion({ aktion: 'nachricht_antwort', zeile: m.zeile, mail: m.mail, betreff: $('zfNBetr').value.trim(), text: txt }).then(function (r) {
+          R().laden(false);
+          if (r && r.ok) { R().toast('Antwort ist raus ✓'); NFILTER = 'Neu'; nachrichten(); } else R().toast('Hat nicht geklappt: ' + ((r && r.fehler) || ''), true);
+        }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte in Gmail unter „Gesendet“ nachsehen.', true); });
+      });
+    };
+  }
+
+  /* Zähler im Menü auch ohne Klick aktuell halten */
+  function zaehlerImHintergrund() { if (key()) { holen().catch(function () { }); holeNachrichten().catch(function () { }); } }
+
+  window.SFAnfragen = { liste: liste, woche: woche, nachrichten: nachrichten, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
 })();
