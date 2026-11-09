@@ -261,7 +261,7 @@ section{padding:64px 0}
 .presse .logos a{text-decoration:none;color:inherit}
 .presse .logos a:hover{color:var(--gold)}
 .closing{text-align:center;padding:76px 0}
-.closing img{width:min(280px,70%);margin-bottom:20px;filter:drop-shadow(0 16px 28px rgba(51,32,27,.25))}
+.closing img{width:min(280px,70%);aspect-ratio:4/5;object-fit:cover;border-radius:22px;margin-bottom:20px;filter:drop-shadow(0 16px 28px rgba(51,32,27,.25))}
 .closing .script{font-size:clamp(2rem,4.5vw,2.8rem);color:var(--gold);display:block;margin-bottom:10px}
 .closing p{max-width:520px;margin:0 auto 28px;font-size:1.05rem;opacity:.9}
 
