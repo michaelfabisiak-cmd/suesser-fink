@@ -1091,7 +1091,7 @@
       if (!r[1].permissions || !r[1].permissions.push) { zeigLogin('Dein GitHub-Konto „' + USER.login + '“ darf hier noch nichts ändern. Bitte Michael Bescheid geben, er schaltet dich frei.'); return; }
       $('vApp').classList.remove('hidden');
       var av = $('av'); av.title = USER.name || USER.login;
-      if (USER.avatar_url) av.innerHTML = '<img src="' + esc(USER.avatar_url) + '" alt="">'; else av.textContent = (USER.name || USER.login || 'A')[0].toUpperCase();
+      av.innerHTML = '<img src="/icon-192.png" alt="">'; // immer der Süßer-Fink-Vogel statt GitHub-Profilbild
       seitenleiste();
       if (window.SFAnfragen) window.SFAnfragen.zaehler();
       var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'zentrale';
