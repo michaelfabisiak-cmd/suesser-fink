@@ -171,10 +171,19 @@ details.grp>summary small{font-weight:400;color:var(--mut);margin-left:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#18181b;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:60;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .toast.fehler{background:#8a1c1c}
-.laden{position:fixed;inset:0;background:rgba(244,244,245,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;color:var(--mut)}
+.laden{position:fixed;inset:0;background:rgba(251,248,242,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:50;color:var(--mut)}
 .laden.aus{display:none}
 .spinner{width:34px;height:34px;border:3px solid #e4e4e7;border-top-color:var(--acc);border-radius:50%;animation:dreh .8s linear infinite}
 @keyframes dreh{to{transform:rotate(360deg)}}
+/* Lade-Animation: der Fink fliegt ins Nest, setzt sich, fliegt wieder los */
+.nestani{width:130px;height:100px;overflow:visible}
+.fink{animation:finkFlug 3.2s infinite ease-in-out}
+.fink-k{transform-box:fill-box;transform-origin:center bottom;animation:finkHuepf 3.2s infinite}
+.fluegel{transform-box:fill-box;transform-origin:20% 90%;animation:finkFlap 3.2s infinite}
+@keyframes finkFlug{0%{transform:translate(-80px,-48px) rotate(-8deg);opacity:0}8%{opacity:1}38%{transform:translate(0,-2px) rotate(4deg)}46%,80%{transform:translate(0,5px) rotate(0)}92%{transform:translate(50px,-36px) rotate(-12deg);opacity:1}100%{transform:translate(80px,-56px) rotate(-14deg);opacity:0}}
+@keyframes finkHuepf{0%,46%,52%,62%,68%,100%{transform:none}49%{transform:scale(1.06,.9)}65%{transform:translateY(-3px)}}
+@keyframes finkFlap{0%,8%,16%,24%,32%,82%,90%,98%{transform:scaleY(1)}4%,12%,20%,28%,36%,86%,94%{transform:scaleY(-.7)}42%,80%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.fink,.fink-k,.fluegel{animation:none}}
 .modal{position:fixed;inset:0;background:rgba(24,24,27,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:70}
 .modal-box{background:#fff;border-radius:14px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .modal-box p{margin-bottom:18px;line-height:1.5}
