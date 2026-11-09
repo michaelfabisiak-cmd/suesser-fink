@@ -1,4 +1,4 @@
-/* Zentrale · Anfragen (alles unter .zf, damit nichts mit der Redaktion kollidiert) */
+/* Nest · Anfragen (alles unter .zf, damit nichts mit der Redaktion kollidiert) */
 .zf h1{font-size:22px}
 .zf-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .zf-sub{color:var(--mut);margin:4px 0 16px}
@@ -83,7 +83,7 @@
 .zf-text{white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;line-height:1.55;margin-top:10px}
 .zf-vorschau{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 
-/* Startseite Zentrale */
+/* Startseite Nest */
 .zf-hero{background:radial-gradient(120% 140% at 100% 0%,#7d2c36 0%,#5C1A23 55%,#4a141c 100%);color:#FBF4E4;border-radius:18px;padding:24px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .zf-datum{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D9B98A;font-weight:700}
 .zf-hero h1{font-family:'CG',Georgia,serif;font-size:42px;font-weight:600;line-height:1.05;margin-top:6px}

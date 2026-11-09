@@ -20,3 +20,7 @@
 /meine-philosophie    /ueber-mich/     301
 /meine-philosophie/*  /ueber-mich/     301
 /wp-content/*         /                301
+
+# Altes Portal heißt jetzt Nest
+/redaktion     /nest/   301!
+/redaktion/*   /nest/   301!

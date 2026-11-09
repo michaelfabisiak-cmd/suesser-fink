@@ -10,7 +10,7 @@ module.exports = function (eleventyConfig) {
 
   // Das Redaktions-Portal wird 1:1 kopiert, nicht als Vorlage verarbeitet
   eleventyConfig.ignores.add("src/admin/**");
-  eleventyConfig.ignores.add("src/redaktion/**");
+  eleventyConfig.ignores.add("src/nest/**");
 
   // „6, 10, 14 oder 20 Portionen“ aus einer Preistabelle
   eleventyConfig.addFilter("portionenListe", (preise = []) => {
@@ -29,7 +29,7 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
-  eleventyConfig.addPassthroughCopy({ "src/redaktion": "redaktion" });
+  eleventyConfig.addPassthroughCopy({ "src/nest": "nest" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });

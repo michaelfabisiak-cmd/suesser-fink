@@ -11,7 +11,7 @@
     X-Robots-Tag = "noindex, nofollow"
 
 [[headers]]
-  for = "/redaktion/*"
+  for = "/nest/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-cache"

@@ -1,4 +1,4 @@
-/* Süßer Fink · Zentrale: Anfragen & Bestellungen
+/* Süßer Fink · Nest: Anfragen & Bestellungen
    Liest die Anfragen aus Anjutas Google-Sheet (über ihr Apps Script) und verschickt von dort
    Rückfrage, Bestätigung mit Rechnung oder Absage. Alles geht von office@suesser-fink.at raus.
    Der Zugangsschlüssel steht NICHT im Code, er wird einmal pro Gerät eingegeben (localStorage). */
@@ -71,7 +71,7 @@
   /* ---------- Einmalige Einrichtung pro Gerät ---------- */
   function einrichten(main, fehler) {
     R().laden(false);
-    main.innerHTML = '<div class="zf"><h1>Zentrale</h1><div class="card zf-setup">' +
+    main.innerHTML = '<div class="zf"><h1>Willkommen im Nest</h1><div class="card zf-setup">' +
       '<b>Einmalig einrichten</b><p>Damit dieses Gerät deine Anfragen sehen darf, braucht es einmal den Zugangsschlüssel. Michael gibt ihn dir, er steht auch in deinem Sheet im Blatt „Einstellungen“.</p>' +
       (fehler ? '<p class="zf-fehler">' + esc(fehler) + '</p>' : '') +
       '<input type="password" id="zfKey" placeholder="Zugangsschlüssel" autocomplete="off"><button class="btn btn-acc" id="zfKeyOk">Speichern</button></div></div>';
@@ -83,7 +83,7 @@
   }
 
   /* ---------- Liste ---------- */
-  /* Direktlink aus der Benachrichtigungs-Mail: /redaktion/?anfrage=SF-1001 bzw. ?nachricht=5 */
+  /* Direktlink aus der Benachrichtigungs-Mail: /nest/?anfrage=SF-1001 bzw. ?nachricht=5 */
   var DEEP = (function () { try { var q = new URLSearchParams(location.search); return { a: q.get('anfrage'), n: q.get('nachricht') }; } catch (x) { return {}; } })();
   function deepWeg() { try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) { } }
   function liste() {
@@ -291,13 +291,13 @@
   function zentrale() {
     var main = $('main');
     if (!key()) { einrichten(main); return Promise.resolve(); }
-    R().laden(true, 'Zentrale wird geladen …');
+    R().laden(true, 'Nest wird vorbereitet …');
     return Promise.all([holen(), holeNachrichten().catch(function () { return []; })]).then(function () {
       R().laden(false); zeichneZentrale();
     }).catch(function (e) {
       R().laden(false);
       if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
-      main.innerHTML = '<div class="zf"><div class="card">Die Zentrale konnte gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
+      main.innerHTML = '<div class="zf"><div class="card">Das Nest konnte gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
     });
   }
   function zeichneZentrale() {
@@ -325,7 +325,7 @@
     if (neu.length) satz.push(neu.length === 1 ? '1 Anfrage wartet auf deine Antwort' : neu.length + ' Anfragen warten auf deine Antwort');
     if (nNeu.length) satz.push(nNeu.length === 1 ? '1 neue Nachricht ist da' : nNeu.length + ' neue Nachrichten sind da');
 
-    var h = '<div class="zf"><div class="zf-hero"><div><div class="zf-datum">' + esc(tagLang(new Date())) + '</div><h1>' + gruss + ', Anjuta!</h1><p>' + esc(satz.join(', ').replace(/, ([^,]*)$/, ' und $1')) + '.</p></div>' +
+    var h = '<div class="zf"><div class="zf-hero"><div><div class="zf-datum">Im Nest · ' + esc(tagLang(new Date())) + '</div><h1>' + gruss + ', Anjuta!</h1><p>' + esc(satz.join(', ').replace(/, ([^,]*)$/, ' und $1')) + '.</p></div>' +
       '<div class="zf-chips">' +
       '<button class="zf-chip' + (neu.length ? ' warn' : '') + '" data-go="anfragen" data-f="Neu"><b>' + neu.length + '</b><span>neue Anfragen</span></button>' +
       '<button class="zf-chip" data-go="woche"><b>' + heuteOffen.length + '</b><span>heute fällig</span></button>' +

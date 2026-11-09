@@ -1,4 +1,4 @@
-/* Süßer Fink · Zentrale (inkl. Website-Redaktion)
+/* Süßer Fink · Nest (Anfragen, Nachrichten und Website bearbeiten)
    Eigenes Portal für Anjuta. Liest und schreibt die Inhaltsdateien im GitHub-Repo.
    Anmeldung über den GitHub-OAuth-Dienst von Netlify (derselbe wie beim Sveltia-Portal unter /admin).
    Jedes Speichern ist genau EIN Commit, auch mit Fotos, damit Netlify nur einmal neu baut.
@@ -13,7 +13,7 @@
 
   /* Seitenleiste. Gedacht in Aufgaben, nicht in Dateien: was Anjuta oft braucht, steht oben. */
   var NAV = [
-    { id: 'zentrale', label: 'Zentrale', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5', haupt: true },
+    { id: 'zentrale', label: 'Nest', icon: 'M3 12.5h18c-.6 4.2-4.4 7-9 7s-8.4-2.8-9-7zM5.5 15.5c2 .9 4.2 1.3 6.5 1.3s4.5-.4 6.5-1.3M7.3 10a2.2 2.6 0 1 0 4.4 0a2.2 2.6 0 1 0-4.4 0M12.3 10a2.2 2.6 0 1 0 4.4 0a2.2 2.6 0 1 0-4.4 0', haupt: true },
     { gruppe: 'Bestellungen', art: 'best' },
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
@@ -270,13 +270,13 @@
     });
     s.appendChild(el('a', { class: 'nav-web', href: '/', target: '_blank', rel: 'noopener', html: 'Website ansehen <span>↗</span>' }));
   }
-  /* Brotkrümel über jeder Seite: immer ein Weg zurück zur Zentrale */
-  var HAUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/></svg>';
+  /* Brotkrümel über jeder Seite: immer ein Weg zurück ins Nest */
+  var HAUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5h18c-.6 4.2-4.4 7-9 7s-8.4-2.8-9-7zM5.5 15.5c2 .9 4.2 1.3 6.5 1.3s4.5-.4 6.5-1.3"/><ellipse cx="9.5" cy="10" rx="2.2" ry="2.6"/><ellipse cx="14.5" cy="10" rx="2.2" ry="2.6"/></svg>';
   function brot(teile) {
     var b = $('brot'); if (!b) return;
     if (!teile) { b.classList.add('hidden'); b.innerHTML = ''; return; }
     b.classList.remove('hidden');
-    b.innerHTML = '<a href="#zentrale" data-zu="zentrale">' + HAUS + 'Zentrale</a>' + teile.map(function (t) {
+    b.innerHTML = '<a href="#zentrale" data-zu="zentrale">' + HAUS + 'Nest</a>' + teile.map(function (t) {
       return '<span class="sep">›</span>' + (Array.isArray(t) ? '<a href="#' + esc(t[1]) + '" class="brot-zw" data-zu="' + esc(t[1]) + '">' + esc(t[0]) + '</a>' : '<span>' + esc(t) + '</span>');
     }).join('');
     [].forEach.call(b.querySelectorAll('[data-zu]'), function (x) { x.onclick = function (e) { e.preventDefault(); window.SFGehe(x.dataset.zu); }; });
