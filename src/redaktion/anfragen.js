@@ -277,6 +277,130 @@
   }
 
 
+
+  /* ---------- Startseite „Zentrale“ ---------- */
+  function heuteNull() { var h = new Date(); h.setHours(0, 0, 0, 0); return h; }
+  function gleicherTag(a, b) { return a && b && a.toDateString() === b.toDateString(); }
+  function eur(n) { n = Number(n) || 0; return '€ ' + n.toLocaleString('de-AT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + (n % 1 ? '' : ',-'); }
+  function zentrale() {
+    var main = $('main');
+    if (!key()) { einrichten(main); return Promise.resolve(); }
+    R().laden(true, 'Zentrale wird geladen …');
+    return Promise.all([holen(), holeNachrichten().catch(function () { return []; })]).then(function () {
+      R().laden(false); zeichneZentrale();
+    }).catch(function (e) {
+      R().laden(false);
+      if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      main.innerHTML = '<div class="zf"><div class="card">Die Zentrale konnte gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
+    });
+  }
+  function zeichneZentrale() {
+    var h0 = heuteNull(), in7 = new Date(h0); in7.setDate(in7.getDate() + 7);
+    var aktiv = DATEN.filter(function (a) { return a.status !== 'Storniert'; });
+    var neu = DATEN.filter(function (a) { return a.status === 'Neu'; }).sort(function (a, b) { return (a.eingang || 0) - (b.eingang || 0); });
+    var wart = DATEN.filter(function (a) { return a.status === 'Rückfrage offen'; });
+    var heute = aktiv.filter(function (a) { return gleicherTag(a.tag, h0) && (a.status === 'Bestätigt' || a.status === 'Abgeholt'); })
+      .sort(function (a, b) { return String(a.zeit).localeCompare(String(b.zeit)); });
+    var heuteOffen = heute.filter(function (a) { return !a.abgeholt; });
+    var woche = aktiv.filter(function (a) { return a.tag && a.tag >= h0 && a.tag < in7 && (a.status === 'Bestätigt' || a.status === 'Abgeholt'); });
+    var nachfassen = wart.filter(function (a) { return a.rueckfrage && (Date.now() - a.rueckfrage.getTime()) > 3 * 864e5; });
+    var lief = aktiv.filter(function (a) { return a.uebergabe === 'Lieferung' && a.tag && a.tag >= h0 && a.status !== 'Abgeholt'; }).sort(function (a, b) { return a.tag - b.tag; });
+    var nNeu = NACHR.filter(function (m) { return m.status === 'Neu'; });
+    var m0 = new Date(h0.getFullYear(), h0.getMonth(), 1), m1 = new Date(h0.getFullYear(), h0.getMonth() + 1, 1);
+    var imMonat = aktiv.filter(function (a) { return a.tag && a.tag >= m0 && a.tag < m1; });
+    var monBest = imMonat.filter(function (a) { return a.status === 'Bestätigt' || a.status === 'Abgeholt'; });
+    var monOffen = imMonat.filter(function (a) { return a.status === 'Neu' || a.status === 'Rückfrage offen'; });
+    var summe = function (l) { return l.reduce(function (s, a) { return s + (Number(a.betrag) || 0); }, 0); };
+
+    var std = new Date().getHours(), gruss = std < 11 ? 'Guten Morgen' : std < 17 ? 'Hallo' : 'Guten Abend';
+    var satz = [];
+    if (heuteOffen.length) satz.push('Heute ' + (heuteOffen.length === 1 ? 'kommt noch 1 Bestellung' : 'kommen noch ' + heuteOffen.length + ' Bestellungen') + ' dran');
+    else satz.push('Heute ist nichts mehr fällig');
+    if (neu.length) satz.push(neu.length === 1 ? '1 Anfrage wartet auf deine Antwort' : neu.length + ' Anfragen warten auf deine Antwort');
+    if (nNeu.length) satz.push(nNeu.length === 1 ? '1 neue Nachricht ist da' : nNeu.length + ' neue Nachrichten sind da');
+
+    var h = '<div class="zf"><div class="zf-hero"><div><div class="zf-datum">' + esc(tagLang(new Date())) + '</div><h1>' + gruss + ', Anjuta!</h1><p>' + esc(satz.join(', ').replace(/, ([^,]*)$/, ' und $1')) + '.</p></div>' +
+      '<div class="zf-chips">' +
+      '<button class="zf-chip' + (neu.length ? ' warn' : '') + '" data-go="anfragen" data-f="Neu"><b>' + neu.length + '</b><span>neue Anfragen</span></button>' +
+      '<button class="zf-chip" data-go="woche"><b>' + heuteOffen.length + '</b><span>heute fällig</span></button>' +
+      '<button class="zf-chip" data-go="woche"><b>' + woche.length + '</b><span>diese Woche</span></button>' +
+      '<button class="zf-chip" data-go="anfragen" data-f="Rückfrage offen"><b>' + wart.length + '</b><span>Rückfrage offen</span></button>' +
+      '</div></div><div class="zf-grid"><div>';
+
+    // Heute
+    h += '<div class="card zf-box"><div class="zf-boxkopf"><b>Heute</b><small>Abholung Hintere Liesingbachstraße 25</small></div>';
+    if (!heute.length) h += '<div class="zf-leerbox">Heute steht keine Bestellung an. Zeit zum Vorbereiten! ☕</div>';
+    heute.forEach(function (a) {
+      var z = String(a.zeit).replace(/\s*Uhr/, '').replace(/:00/g, '');
+      h += '<div class="zf-heute' + (a.abgeholt ? ' fertig' : '') + '"><div class="zf-uhr"><b>' + esc(z.split(/[–-]/)[0] || '–') + '</b><span>Uhr</span></div>' +
+        '<div><b>' + esc(a.pos.join(', ')) + '</b><small>' + esc(a.uebergabe + ' · ' + a.name + (a.tel ? ' · ' + a.tel : '')) + '</small>' +
+        (a.nachricht && /allerg|nuss|nüsse|gluten|laktose|ohne/i.test(a.nachricht) ? '<span class="zf-allergie">⚠ ' + esc(a.nachricht.slice(0, 60)) + '</span>' : '') + '</div>' +
+        '<button class="btn btn-sec btn-klein" data-ab="' + esc(a.nr) + '">' + (a.abgeholt ? '✓ Erledigt' : (a.uebergabe === 'Lieferung' ? 'Geliefert' : 'Abgeholt')) + '</button></div>';
+    });
+    h += '</div>';
+
+    // Neue Anfragen
+    h += '<div class="card zf-box"><div class="zf-boxkopf"><b>Neue Anfragen ' + (neu.length ? '<span class="zf-zahl">' + neu.length + '</span>' : '') + '</b><a href="#" data-go="anfragen" data-f="Neu">Alle Anfragen →</a></div>';
+    if (!neu.length) h += '<div class="zf-leerbox">Alles beantwortet. 🎉</div>';
+    neu.slice(0, 4).forEach(function (a) {
+      var amTag = a.tag ? aktiv.filter(function (x) { return gleicherTag(x.tag, a.tag) && x !== a && (x.status === 'Bestätigt'); }).length : 0;
+      var alt = a.eingang && (Date.now() - a.eingang.getTime()) > 864e5 * 0.8;
+      h += '<div class="zf-neu"><div><b>' + esc(a.name) + (a.anlass ? ' · ' + esc(a.anlass) : '') + '</b><small>' + esc(a.pos.join(', ')) + '</small>' +
+        '<small>📅 ' + esc(a.tag ? tagLang(a.tag) : a.terminText) + (a.zeit ? ', ' + esc(a.zeit) : '') + ' · <span class="' + (alt ? 'zf-alt' : '') + '">⏱ wartet ' + esc(vor(a.eingang)) + '</span> · ' + (amTag ? 'an dem Tag schon ' + amTag + ' Bestellung' + (amTag > 1 ? 'en' : '') : 'Tag ist frei') + '</small></div>' +
+        '<div class="zf-neu-re"><b>' + esc(a.richt) + '</b><button class="btn btn-acc btn-klein" data-nr="' + esc(a.nr) + '">Antworten</button></div></div>';
+    });
+    h += '</div>';
+
+    // Woche kompakt
+    h += '<div class="card zf-box"><div class="zf-boxkopf"><b>Die nächsten 7 Tage</b><a href="#" data-go="woche">Wochenplan →</a></div><div class="zf-tage">';
+    for (var i = 0; i < 7; i++) {
+      var t = new Date(h0); t.setDate(t.getDate() + i);
+      var l = aktiv.filter(function (a) { return gleicherTag(a.tag, t); });
+      var fest = l.filter(function (a) { return a.status === 'Bestätigt' || a.status === 'Abgeholt'; });
+      h += '<div class="zf-t1"><h4>' + (i === 0 ? 'Heute' : i === 1 ? 'Morgen' : WT[t.getDay()].slice(0, 2)) + '</h4><div class="zf-dn">' + t.getDate() + ' <small>' + M[t.getMonth()] + '</small></div>' +
+        '<div class="zf-lt">' + (fest.length ? fest.length + ' fix' : 'frei') + '</div><ul>' + l.slice(0, 3).map(function (a) { return '<li class="' + (a.status === 'Bestätigt' || a.status === 'Abgeholt' ? '' : 'o') + '">' + (a.uebergabe === 'Lieferung' ? '🚚 ' : '') + esc(a.pos[0] || a.name) + '</li>'; }).join('') + (l.length > 3 ? '<li class="o">+' + (l.length - 3) + ' mehr</li>' : '') + '</ul></div>';
+    }
+    h += '</div></div></div><div>';
+
+    // Rechte Spalte
+    if (nNeu.length) {
+      h += '<div class="card zf-box zf-nachr-box"><div class="zf-boxkopf"><b>Neue Nachrichten <span class="zf-zahl">' + nNeu.length + '</span></b><a href="#" data-go="nachrichten">Alle →</a></div>' +
+        nNeu.slice(0, 3).map(function (m) { return '<a href="#" class="zf-nz" data-go="nachrichten"><b>' + esc(m.name) + (m.betreff ? ' · ' + esc(m.betreff) : '') + '</b><small>' + esc(m.text.slice(0, 90)) + (m.text.length > 90 ? ' …' : '') + '</small></a>'; }).join('') + '</div>';
+    }
+    if (nachfassen.length) {
+      var a1 = nachfassen[0], tage = Math.round((Date.now() - a1.rueckfrage.getTime()) / 864e5);
+      h += '<div class="zf-nf"><b>Nachfassen</b><p><b>' + esc(a1.name) + '</b> (' + esc(a1.anlass || 'Anfrage') + ', ' + esc(a1.tag ? a1.tag.getDate() + '. ' + M[a1.tag.getMonth()] : '') + ') hat seit ' + tage + ' Tagen nicht auf deine Rückfrage geantwortet.' + (nachfassen.length > 1 ? ' Dazu noch ' + (nachfassen.length - 1) + ' weitere.' : '') + '</p>' +
+        '<div class="zf-kontakt"><button class="btn btn-sec btn-klein" data-nr="' + esc(a1.nr) + '">Nochmal schreiben</button>' + (a1.tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(a1.tel.replace(/[^\d+]/g, '')) + '">📞 Anrufen</a>' : '') + '</div></div>';
+    }
+    h += '<div class="card zf-box"><div class="zf-boxkopf"><b>Lieferungen</b><small>' + lief.length + ' geplant</small></div>' +
+      (lief.length ? lief.slice(0, 4).map(function (a) {
+        return '<a href="#" class="zf-lf" data-nr="' + esc(a.nr) + '"><div class="zf-dat"><b>' + a.tag.getDate() + '</b><span>' + M[a.tag.getMonth()] + '</span></div><div><b>' + esc(a.name) + (a.status !== 'Bestätigt' ? ' <span class="zf-pill p-wart">Anfrage</span>' : '') + '</b><small>' + esc(a.adresse || '–') + '</small><small>' + esc(a.zeit) + '</small></div></a>';
+      }).join('') : '<div class="zf-leerbox">Keine Lieferungen geplant.</div>') + '</div>';
+    h += '<div class="card zf-box"><div class="zf-boxkopf"><b>' + MLANG[h0.getMonth()] + '</b><small>Termine in diesem Monat</small></div><div class="zf-mon">' +
+      '<div><b>' + eur(summe(monBest)) + '</b><span>bestätigt</span></div><div><b>' + monBest.length + '</b><span>Bestellungen</span></div>' +
+      '<div class="breit"><b>' + eur(summe(monOffen)) + '</b><span>stecken noch in ' + monOffen.length + ' offenen Anfrage' + (monOffen.length === 1 ? '' : 'n') + '</span></div></div></div>';
+    h += '</div></div></div>';
+    $('main').innerHTML = h;
+
+    function gehZu(id, f) {
+      if (f) FILTER = f;
+      var b = document.querySelector('#side button[data-id="' + id + '"]'); if (b) b.click(); else (id === 'woche' ? woche() : id === 'nachrichten' ? nachrichten() : liste());
+    }
+    [].forEach.call(document.querySelectorAll('[data-go]'), function (x) { x.onclick = function (e) { e.preventDefault(); gehZu(x.dataset.go, x.dataset.f); }; });
+    [].forEach.call(document.querySelectorAll('.zf-neu [data-nr], .zf-nf [data-nr], .zf-lf'), function (x) {
+      x.onclick = function (e) { e.preventDefault(); var b = document.querySelector('#side button[data-id="anfragen"]'); [].forEach.call(document.querySelectorAll('#side button'), function (y) { y.classList.toggle('on', y === b); }); detail(x.dataset.nr); };
+    });
+    [].forEach.call(document.querySelectorAll('[data-ab]'), function (x) {
+      x.onclick = function () {
+        var a = DATEN.filter(function (y) { return y.nr === x.dataset.ab; })[0]; if (!a) return;
+        var neuSt = a.abgeholt ? 'Bestätigt' : 'Abgeholt';
+        aktion({ aktion: 'status', nr: a.nr, status: neuSt }).then(function (r) {
+          if (r && r.ok) { a.abgeholt = !a.abgeholt; a.status = neuSt; R().toast(a.abgeholt ? 'Erledigt ✓' : 'Wieder offen'); zeichneZentrale(); } else R().toast('Hat nicht geklappt.', true);
+        });
+      };
+    });
+  }
+
   /* ---------- Nachrichten (Kontaktformular) ---------- */
   var NACHR = [], NFILTER = 'Neu';
   function holeNachrichten() {
@@ -371,5 +495,5 @@
   /* Zähler im Menü auch ohne Klick aktuell halten */
   function zaehlerImHintergrund() { if (key()) { holen().catch(function () { }); holeNachrichten().catch(function () { }); } }
 
-  window.SFAnfragen = { liste: liste, woche: woche, nachrichten: nachrichten, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
+  window.SFAnfragen = { zentrale: zentrale, liste: liste, woche: woche, nachrichten: nachrichten, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
 })();

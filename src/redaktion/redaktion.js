@@ -13,12 +13,13 @@
 
   /* Seitenleiste. Gedacht in Aufgaben, nicht in Dateien: was Anjuta oft braucht, steht oben. */
   var NAV = [
-    { id: 'start', label: 'Übersicht', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
+    { id: 'zentrale', label: 'Zentrale', icon: 'M4 11l8-7 8 7v9H4zM10 20v-5h4v5' },
     { gruppe: 'Bestellungen' },
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
     { id: 'woche', label: 'Diese Woche', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
     { gruppe: 'Website' },
+    { id: 'start', label: 'Website-Übersicht', icon: 'M4 5h16v14H4zM4 9h16' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
     { id: 'termine', label: 'Termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4', seite: '/aktuelles/', datei: 'termine', offen: true },
     { id: 'produkte', label: 'Produkte', icon: 'M4 18c0-3 3.6-5 8-5s8 2 8 5M4 18h16M12 13V9M10 9h4' },
@@ -271,6 +272,7 @@
     else if (id === 'produkte') weg = produkte();
     else if (id === 'preise') weg = preise();
     else if (id === 'galerie') weg = galerie();
+    else if (id === 'zentrale') weg = window.SFAnfragen.zentrale() || Promise.resolve();
     else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
     else if (id === 'nachrichten') weg = window.SFAnfragen.nachrichten() || Promise.resolve();
     else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
@@ -1069,7 +1071,7 @@
       if (USER.avatar_url) av.innerHTML = '<img src="' + esc(USER.avatar_url) + '" alt="">'; else av.textContent = (USER.name || USER.login || 'A')[0].toUpperCase();
       seitenleiste();
       if (window.SFAnfragen) window.SFAnfragen.zaehler();
-      var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'start';
+      var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'zentrale';
       gehe(ziel);
     }).catch(function (e) {
       if (e.message === 'abgemeldet') return;
