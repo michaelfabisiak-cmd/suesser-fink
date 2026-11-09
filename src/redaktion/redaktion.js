@@ -1095,6 +1095,7 @@
       seitenleiste();
       if (window.SFAnfragen) window.SFAnfragen.zaehler();
       var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'zentrale';
+      if (/[?&]anfrage=/.test(location.search)) ziel = 'anfragen'; else if (/[?&]nachricht=/.test(location.search)) ziel = 'nachrichten';
       gehe(ziel);
     }).catch(function (e) {
       if (e.message === 'abgemeldet') return;

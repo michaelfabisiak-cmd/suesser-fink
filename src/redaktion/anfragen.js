@@ -83,11 +83,14 @@
   }
 
   /* ---------- Liste ---------- */
+  /* Direktlink aus der Benachrichtigungs-Mail: /redaktion/?anfrage=SF-1001 bzw. ?nachricht=5 */
+  var DEEP = (function () { try { var q = new URLSearchParams(location.search); return { a: q.get('anfrage'), n: q.get('nachricht') }; } catch (x) { return {}; } })();
+  function deepWeg() { try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) { } }
   function liste() {
     var main = $('main');
     if (!key()) { einrichten(main); return Promise.resolve(); }
     R().laden(true, 'Anfragen werden geladen …');
-    return holen().then(function () { R().laden(false); zeichneListe(); }).catch(function (e) {
+    return holen().then(function () { R().laden(false); zeichneListe(); if (DEEP.a) { var d = DEEP.a; DEEP.a = null; deepWeg(); detail(d); } }).catch(function (e) {
       R().laden(false);
       if (e.zugang) { try { localStorage.removeItem(KEY_NAME); } catch (x) { } einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
       main.innerHTML = '<div class="zf"><h1>Anfragen</h1><div class="card">Die Anfragen konnten gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
@@ -428,7 +431,7 @@
     var main = $('main');
     if (!key()) { einrichten(main); return Promise.resolve(); }
     R().laden(true, 'Nachrichten werden geladen …');
-    return holeNachrichten().then(function () { R().laden(false); zeichneNachrichten(); }).catch(function (e) {
+    return holeNachrichten().then(function () { R().laden(false); zeichneNachrichten(); if (DEEP.n) { var d = +DEEP.n; DEEP.n = null; deepWeg(); nachricht(d); } }).catch(function (e) {
       R().laden(false);
       if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
       main.innerHTML = '<div class="zf"><div class="card">Konnte nicht geladen werden. Bitte Seite neu laden.</div></div>';
