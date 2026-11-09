@@ -1,0 +1,68 @@
+---
+layout: base.njk
+seiteName: "Bestellbedingungen"
+permalink: /bestellbedingungen/
+eleventyComputed:
+  seoTitel: "Bestellbedingungen · Süßer Fink"
+  seoBeschreibung: "So läuft eine Bestellung bei Süßer Fink: Anfrage, Bestätigung, Vorlaufzeiten, Abholung und Lieferung, Stornierung und Allergene."
+---
+
+<section class="legal">
+  <div class="wrap-narrow">
+    <span class="script" style="font-size:2rem;color:var(--gold);display:block">Gut zu wissen</span>
+    <h1>Bestellbedingungen</h1>
+    <p>Damit bei deiner Bestellung alles klar ist, steht hier in einfachen Worten, wie es bei mir abläuft.
+       Wenn etwas unklar ist, ruf mich einfach an: <a href="tel:{{ site.telefonLink }}">{{ site.telefon }}</a>.</p>
+
+    <h2>1. Anfrage und Bestellung</h2>
+    <p>Deine Anfrage über die Website, per Mail oder Telefon ist noch unverbindlich, für dich und für mich.
+       Die angezeigten Preise sind Richtpreise. Ich melde mich spätestens am nächsten Werktag mit dem genauen Preis.
+       Fix ist deine Bestellung, sobald ich sie dir per Mail bestätige. Mit der Bestätigung bekommst du auch die Rechnung.</p>
+
+    <h2>2. Vorlaufzeit</h2>
+    <p>Klassiker aus meinem Sortiment brauchen mindestens {{ anfrage.vorlaufKlassiker }} Tage Vorlauf,
+       Wunschtorten am besten 2 Wochen. Es wird knapper? Frag gerne trotzdem, oft geht es noch.</p>
+
+    <h2>3. Preise und Bezahlung</h2>
+    <p>Alle Preise sind Endpreise in Euro. Bezahlt wird so, wie es auf deiner Rechnung steht,
+       also bei Abholung oder per Überweisung bis zum Abholtag.
+       Bei großen Wunschtorten, Hochzeitstorten und großen Bestellungen kann ich eine Anzahlung verlangen.
+       Das steht dann schon in meiner Bestätigung.</p>
+
+    <h2>4. Abholung und Lieferung</h2>
+    <p>Abholung in der Hinteren Liesingbachstraße 25, {{ site.plz }} {{ site.ort }}-{{ site.ortsteil }},
+       im vereinbarten Zeitfenster. Liefern kann ich {{ site.lieferzonen }}, weiter auf Anfrage.
+       Ab der Übergabe bitte die Torte kühl lagern und waagrecht transportieren.
+       Bitte schau dir deine Bestellung bei der Übergabe kurz an. Falls etwas nicht passt, sag es mir gleich,
+       dann kann ich am besten helfen.</p>
+
+    <h2>5. Änderung und Stornierung</h2>
+    <p>Änderungen sind bis {{ anfrage.vorlaufKlassiker }} Tage vor dem Termin kostenlos möglich, soweit ich sie umsetzen kann.
+       Stornierst du eine bestätigte Bestellung, gilt:</p>
+    <ul>
+      <li>bis 7 Tage vor dem Termin: kostenlos</li>
+      <li>bis 3 Tage vor dem Termin: 50 % des Preises</li>
+      <li>danach oder wenn die Bestellung nicht abgeholt wird: 100 % des Preises</li>
+    </ul>
+    <p>Bei Wunschtorten, für die ich schon Deko, Fotodruck oder besondere Zutaten besorgt habe, verrechne ich diese Kosten auch bei früherer Stornierung.</p>
+    <p>Ein Rücktrittsrecht für Bestellungen im Fernabsatz besteht nicht, weil meine Torten und Mehlspeisen
+       nach deinen Wünschen angefertigt werden und schnell verderblich sind (§ 18 Abs. 1 Z 3 und 4 FAGG).</p>
+
+    <h2>6. Allergene</h2>
+    <p>Bei jeder Sorte stehen die enthaltenen Allergene. In meiner Backstube werden alle Zutaten verarbeitet,
+       darunter Gluten, Eier, Milch, Soja und Nüsse. Spuren anderer Allergene sind daher möglich.
+       Bitte sag mir bei deiner Anfrage, ob es Allergien oder Unverträglichkeiten gibt. Zu jeder Sorte kann ich dir genau sagen,
+       was drin ist.</p>
+
+    <h2>7. Fotos und Fotodruck</h2>
+    <p>Für einen essbaren Fotodruck schickst du mir dein Foto oder Motiv. Du bestätigst damit, dass du es verwenden darfst.
+       Kleine Farbabweichungen zum Original sind beim Lebensmitteldruck normal.
+       Fotos deiner Torte zeige ich in meiner Galerie nur, wenn du einverstanden bist.</p>
+
+    <h2>8. Sonstiges</h2>
+    <p>Handgemacht heißt: Jede Torte ist ein Einzelstück, kleine Abweichungen zu den Fotos sind möglich.
+       Es gilt österreichisches Recht. Deine Rechte als Verbraucherin oder Verbraucher bleiben davon unberührt.</p>
+
+    <p style="margin-top:28px;color:var(--grau,#7A6A63);font-size:.9rem">Stand: November 2026</p>
+  </div>
+</section>
