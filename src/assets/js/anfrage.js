@@ -479,7 +479,7 @@
     if (ph) h += '<div class="af-rv-preis"><span>Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + '</span><strong>' + ph + '</strong></div>';
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese deine Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich dir den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben (auch zu Allergien) zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>. Für Bestellungen gelten die <a href="/bestellbedingungen/" target="_blank">Bestellbedingungen</a>.</span></label>';
-    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, schick mir ab und zu Post aus meiner Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
+    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, ich möchte ab und zu Post aus der Süßer-Fink-Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
     return h;
   };
 
