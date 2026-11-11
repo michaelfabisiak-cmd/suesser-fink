@@ -197,9 +197,8 @@
   /* Aus der Keks-Auswahl einen Eintrag machen */
   K.keksItem = function (z) {
     var st = K.keksNorm(z), zeilen = [];
-    zeilen.push(['Verpackung', st.verp]);
-    zeilen.push(['Größe', st.groesse]);
-    zeilen.push(['Inhalt', st.inhalt === 'auswahl' ? st.sorten.join(', ') + ' (gleichmäßig aufgeteilt)' : 'Bunte Mischung aus allen Sorten']);
+    /* Verpackung, Größe und „bunte Mischung“ stehen schon im Titel. Nur die eigene Sortenauswahl kommt dazu. */
+    if (st.inhalt === 'auswahl') zeilen.push(['Sorten', st.sorten.join(', ') + ' (gleichmäßig aufgeteilt)']);
     var titel = (st.anzahl > 1 ? st.anzahl + ' × ' : '') + 'Kekse ' + (st.verp === 'Keksdose' ? 'in der Keksdose' : 'im ' + st.verp) + ' ' + st.groesse + ', ' + (st.inhalt === 'auswahl' ? 'eigene Auswahl' : 'bunte Mischung');
     return { art: 'keksdose', titel: titel, zeilen: zeilen, preis: st.preis * st.anzahl, ab: false, vorlauf: 4, gruppe: 'kekse', data: JSON.parse(JSON.stringify(st)) };
   };

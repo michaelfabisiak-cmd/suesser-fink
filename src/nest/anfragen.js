@@ -37,13 +37,28 @@
   }
 
   /* ---------- Daten aufbereiten ---------- */
+  /* Detailzeilen weglassen, die schon im Produktnamen stehen.
+     „Kekse im Goldkarton 1000 g, bunte Mischung (€ 54,-) · Verpackung: Goldkarton · Größe: 1000 g · Inhalt: Bunte Mischung …“
+     → „Kekse im Goldkarton 1000 g, bunte Mischung (€ 54,-)“ */
+  function ohneDoppel(p) {
+    var teile = String(p).split(' · '), kopf = [], rest = [];
+    teile.forEach(function (t) { if (!rest.length && !/^[^:()]{2,30}:\s/.test(t)) kopf.push(t); else rest.push(t); });
+    var k = kopf.join(' · ').toLowerCase();
+    rest = rest.filter(function (t) {
+      var w = t.replace(/^[^:]+:\s*/, '').toLowerCase().trim();
+      if (!w || k.indexOf(w) > -1) return false;
+      if (/^bunte mischung/.test(w) && k.indexOf('bunte mischung') > -1) return false;
+      return true;
+    });
+    return kopf.concat(rest).join(' · ');
+  }
   function norm(r) {
     var tag = r['Termin (Datum)'] ? new Date(r['Termin (Datum)']) : null;
     var name = String(r['Name'] || '');
     return {
       nr: r['Nr'], status: r['Status'] || 'Neu', name: name, vorname: r['Vorname'] || name.split(' ')[0],
       mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']), art: r['Bestellart'] || '',
-      pos: String(r['Positionen'] || '').split('\n').filter(Boolean).map(function (p) { return p.replace(/^\d+\.\s*/, ''); }),
+      pos: String(r['Positionen'] || '').split('\n').filter(Boolean).map(function (p) { return ohneDoppel(p.replace(/^\d+\.\s*/, '')); }),
       anlass: r['Anlass'] || '', personen: r['Personen'] || '', terminText: /^\d{4}-\d{2}-\d{2}T/.test(String(r['Termin'] || '')) ? '' : (r['Termin'] || ''), tag: tag,
       uebergabe: r['Übergabe'] || 'Abholung', zeit: r['Uhrzeit'] || '', adresse: r['Lieferadresse'] || '',
       richt: r['Richtpreis'] || '', betrag: r['Betrag €'], nachricht: r['Nachricht'] || '', foto: r['Foto'] || '',
