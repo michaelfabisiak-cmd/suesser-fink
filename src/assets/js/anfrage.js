@@ -83,8 +83,8 @@
     return { weg: '', sorte: '', personen: '', personenFrei: '', aufschrift: false, aufschriftText: '', anlass: '', stil: '', dekor: {},
       wunschText: '', geschmack: '', laktose: false, gluten: false, allergien: '', menge: {}, gugelSorte: '', keks: K.keksNorm(), bearbeite: '', pos: -1 };
   }
-  var GLOBAL = ['termin', 'uebergabe', 'zeit', 'zeitAnders', 'adresse', 'lieferzeit', 'name', 'mail', 'tel', 'nachricht', 'dsgvo'];
-  function leer() { var s = leerItem(); s.phase = 'item'; GLOBAL.forEach(function (k) { s[k] = k === 'dsgvo' ? false : ''; }); return s; }
+  var GLOBAL = ['termin', 'uebergabe', 'zeit', 'zeitAnders', 'adresse', 'lieferzeit', 'name', 'mail', 'tel', 'nachricht', 'dsgvo', 'newsletter'];
+  function leer() { var s = leerItem(); s.phase = 'item'; GLOBAL.forEach(function (k) { s[k] = (k === 'dsgvo' || k === 'newsletter') ? false : ''; }); return s; }
   var S = leer(), idx = 0, fehlerText = '', tiefe = 0, kd = null;
   function speichern() { try { sessionStorage.setItem(KEY, JSON.stringify({ S: S, idx: idx })); } catch (e) { } }
   function laden() { try { var x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.S) { S = Object.assign(leer(), x.S); S.keks = K.keksNorm(S.keks && S.keks.verp !== undefined ? S.keks : null); idx = x.idx || 0; } } catch (e) { } }
@@ -479,6 +479,7 @@
     if (ph) h += '<div class="af-rv-preis"><span>Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + '</span><strong>' + ph + '</strong></div>';
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese deine Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich dir den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben (auch zu Allergien) zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>. Für Bestellungen gelten die <a href="/bestellbedingungen/" target="_blank">Bestellbedingungen</a>.</span></label>';
+    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, schick mir ab und zu Post aus meiner Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
     return h;
   };
 
@@ -655,7 +656,7 @@
     set('hZeit', S.uebergabe === 'abholen' ? (S.zeit === 'anders' ? S.zeitAnders : S.zeit) : S.lieferzeit);
     set('hAdresse', S.uebergabe === 'liefern' ? S.adresse : '');
     set('hPreis', p ? p + ' (Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + ')' : '');
-    set('hName', S.name.trim()); set('hMail', S.mail.trim()); set('hTel', S.tel.trim()); set('hNachricht', S.nachricht);
+    set('hName', S.name.trim()); set('hMail', S.mail.trim()); set('hTel', S.tel.trim()); set('hNachricht', S.nachricht); set('hNewsletter', S.newsletter ? 'ja' : '');
     set('hZusammenfassung', ['Anfrage mit ' + items.length + (items.length === 1 ? ' Position' : ' Positionen') + ':'].concat(zeilen).concat(['', 'Termin: ' + datumLang(S.termin), 'Übergabe: ' + (S.uebergabe === 'liefern' ? 'Lieferung' + (S.adresse ? ' nach ' + S.adresse : '') : 'Abholung ' + (S.zeit === 'anders' ? S.zeitAnders : S.zeit))]).concat(p ? ['Richtpreis: ' + p] : []).join('\n'));
     var d = S.termin ? S.termin.split('-').reverse().join('.') : '';
     var kurz = items.map(function (x) { return x.titel.replace(/^\d+ × /, ''); }).slice(0, 3).join(', ') + (items.length > 3 ? ' …' : '');

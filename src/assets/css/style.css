@@ -1260,3 +1260,20 @@ nav a{white-space:nowrap}
 .ph-folgt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .kv-leer{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;background:var(--vanille)}
 .kv-leer img{width:50%!important;aspect-ratio:auto!important;object-fit:contain!important;opacity:.85}
+
+/* ---------- Newsletter (Startseite unten, dezent) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.nl{padding:8px 0 56px}
+.nl-in{display:grid;grid-template-columns:1.1fr 1fr;gap:28px 48px;align-items:center;border-top:1px solid rgba(194,149,90,.35);padding-top:40px}
+.nl-text h2{font-size:1.55rem;margin:0 0 6px}
+.nl-text p{margin:0;color:#6b5a52;font-size:.95rem}
+.nl-feld{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.nl-feld input[type=email]{flex:1 1 220px;min-width:0;padding:12px 16px;border:1px solid rgba(194,149,90,.6);border-radius:999px;background:var(--porzellan);font:inherit;color:var(--ink)}
+.nl-feld input[type=email]:focus{border-color:var(--bordeaux);outline:none;box-shadow:0 0 0 3px rgba(194,149,90,.25)}
+.nl-btn{white-space:nowrap}
+.nl-klein{flex-basis:100%;margin:2px 0 0 4px;font-size:.8rem;color:#8a7a72}
+.nl-klein a{color:inherit}
+.nl-fehler{color:#9b2c2c}
+.nl-ok{margin:0;font-size:.95rem;color:var(--ink)}
+@media (max-width:760px){.nl-in{grid-template-columns:1fr}.nl{padding:32px 0 44px}}
+.af-nl{margin-top:10px}

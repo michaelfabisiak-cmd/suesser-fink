@@ -92,8 +92,9 @@
   }
 
   /** sendet {formName, data, file} → Promise({ok, fehler}) */
-  window.sfSenden = function (formName, data, file) {
+  window.sfSenden = function (formName, data, file, still) {
     if (!CFG.url) return Promise.resolve({ ok: false, fehler: 'Nicht eingerichtet' });
+    if (still) return sendenIntern(formName, data, file);
     warteAn(formName);
     return sendenIntern(formName, data, file).then(function (r) { warteAus(r && r.ok); return r; });
   };

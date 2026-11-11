@@ -1,0 +1,44 @@
+{# Newsletter-Anmeldung, dezent. Anmeldung mit Bestätigungsmail (Double-Opt-in) über Anjutas Google-Script. #}
+<section class="nl" aria-labelledby="nlTitel">
+  <div class="wrap">
+    <form class="nl-in" id="nlForm" novalidate>
+      <div class="nl-text">
+        <span class="kicker">Post aus der Backstube</span>
+        <h2 id="nlTitel">Neue Sorten und die Weihnachtskekse zuerst erfahren</h2>
+        <p>Ein paar Mal im Jahr, kein Spam. Abmelden jederzeit mit einem Klick.</p>
+      </div>
+      <div class="nl-feld">
+        <label for="nlMail" class="sr-only">Deine E-Mail-Adresse</label>
+        <input type="email" id="nlMail" name="email" placeholder="Deine E-Mail-Adresse" autocomplete="email" required>
+        <p class="hp"><label>Bitte leer lassen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <button type="submit" class="btn btn-primary nl-btn">Eintragen</button>
+        <p class="nl-klein" id="nlInfo">Du bekommst eine Mail zum Bestätigen. Mehr dazu in der <a href="/datenschutz/#newsletter">Datenschutzerklärung</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<script>window.SF_SCRIPT = window.SF_SCRIPT || {{ site.anfrageScript | dump | safe }};</script>
+<script src="/assets/js/senden.js?v={{ jsVersion }}" defer></script>
+<script>
+(function () {
+  var f = document.getElementById('nlForm'), info = document.getElementById('nlInfo'), btn = f.querySelector('.nl-btn');
+  var start = info.innerHTML;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { info.textContent = 'Bitte prüf deine E-Mail-Adresse.'; info.className = 'nl-klein nl-fehler'; return; }
+    if (!window.sfSenden) return;
+    btn.disabled = true; btn.textContent = 'Einen Moment …';
+    window.sfSenden('newsletter', { email: m, Quelle: 'Startseite', 'bot-field': f['bot-field'].value }, null, true).then(function (r) {
+      if (r && r.ok) {
+        f.querySelector('.nl-feld').innerHTML = '<p class="nl-ok"><strong>Fast geschafft!</strong> Ich habe dir eine Mail an ' + m.replace(/[<>&"]/g, '') + ' geschickt. Bitte klick dort auf „Ja, ich will“.</p>';
+        return;
+      }
+      btn.disabled = false; btn.textContent = 'Eintragen';
+      info.textContent = (r && r.fehler && r.fehler.length > 20) ? r.fehler : 'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.';
+      info.className = 'nl-klein nl-fehler';
+    });
+  });
+  f.email.addEventListener('input', function () { if (info.classList.contains('nl-fehler')) { info.innerHTML = start; info.className = 'nl-klein'; } });
+})();
+</script>
