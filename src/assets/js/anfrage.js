@@ -131,7 +131,7 @@
   /* ---------- Aus der Auswahl Einträge für den Korb machen ---------- */
   function itemsBauen() {
     var out = [], v4 = A.vorlaufKlassiker || 4;
-    if (S.weg === 'klassiker') {
+    if (S.weg === 'klassiker' && S.sorte) {
       var p = itemPreis(), z = [];
       z.push(['Größe', S.personen === 'frei' ? (S.personenFrei || 'andere Größe') : S.personen + ' Portionen']);
       if (S.aufschrift) z.push(['Aufschrift', S.aufschriftText ? '„' + S.aufschriftText + '“' : 'ja']);
@@ -489,6 +489,7 @@
       case 'start': return S.weg ? '' : 'Bitte wähl aus, was ich für dich backen darf.';
       case 'sorte': return S.sorte ? '' : 'Bitte tipp eine Sorte an.';
       case 'groesse':
+        if (!S.sorte) return 'Bitte wähl zuerst eine Sorte.';
         if (!S.personen) return 'Bitte wähl die Größe.';
         if (S.personen === 'frei' && !S.personenFrei.trim()) return 'Schreib mir kurz, für wie viele Personen.';
         return '';
@@ -531,6 +532,9 @@
   function render(fokus) {
     if (fileInput.parentNode !== fileHome) fileHome.appendChild(fileInput);
     var st = schritte(); if (idx >= st.length) idx = st.length - 1;
+    /* Sicherung: nie einen Schritt zeigen, solange ein früherer Schritt unvollständig ist
+       (z. B. Größe ohne Sorte nach Browser-Zurück/Vor). Dann zurück zum ersten offenen Schritt. */
+    if (S.phase === 'item') { for (var i = 0; i < idx; i++) { if (pruefe(st[i])) { idx = i; break; } } }
     var step = st[idx];
     stage.innerHTML = '<div class="af-panel">' + R[step]() + '</div>' + (fehlerText ? '<p class="af-err" role="alert">' + esc(fehlerText) + '</p>' : '');
     var slot = document.getElementById('afFileSlot'); if (slot) slot.appendChild(fileInput);
@@ -561,7 +565,9 @@
     var st = schritte(), f = pruefe(st[idx]);
     if (f) { fehlerText = f; render(false); var e = stage.querySelector('.af-err'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (st[idx] === 'pruefen') return absenden();
-    if (letzterItemSchritt()) { inDieAnfrage(); fehlerText = ''; render(true); return; }
+    if (letzterItemSchritt()) {
+      for (var i = 0; i < st.length; i++) { var fi = pruefe(st[i]); if (fi) { fehlerText = fi; idx = i; render(true); return; } }
+      inDieAnfrage(); fehlerText = ''; render(true); return; }
     geh(idx + 1);
   }
   function zurueck() {
