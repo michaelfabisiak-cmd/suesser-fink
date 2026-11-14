@@ -74,7 +74,7 @@
     var name = String(r['Name'] || '');
     return {
       nr: r['Nr'], status: r['Status'] || 'Neu', name: name, vorname: vornameAus(r['Vorname']) || vornameAus(name),
-      mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']), art: r['Bestellart'] || '',
+      mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']), art: r['Bestellart'] || '', quelle: r['Quelle'] || '',
       pos: String(r['Positionen'] || '').split('\n').filter(Boolean).map(function (p) { return ohneDoppel(p.replace(/^\d+\.\s*/, '')); }),
       anlass: r['Anlass'] || '', personen: r['Personen'] || '', terminText: /^\d{4}-\d{2}-\d{2}T/.test(String(r['Termin'] || '')) ? '' : (r['Termin'] || ''), tag: tag,
       uebergabe: r['Übergabe'] || 'Abholung', zeit: r['Uhrzeit'] || '', adresse: r['Lieferadresse'] || '',
@@ -180,7 +180,10 @@
     var verlauf = [];
     if (a.danke) verlauf.push('✓ Danke-Mail automatisch verschickt (' + uhr(a.danke) + ')');
     if (a.rueckfrage) verlauf.push('✓ Rückfrage verschickt (' + uhr(a.rueckfrage) + ')');
-    if (a.bestaetigt) verlauf.push('✓ Bestätigung verschickt (' + uhr(a.bestaetigt) + ')');
+    var manuell = a.art === 'Manuell';
+    if (manuell) verlauf.push('✓ Eingetragen' + (a.quelle ? ' per ' + a.quelle : '') + (a.eingang ? ' (' + uhr(a.eingang) + ')' : ''));
+    var direktBestaetigt = manuell && a.bestaetigt && a.eingang && Math.abs(a.bestaetigt - a.eingang) < 5 * 60000;
+    if (a.bestaetigt && !direktBestaetigt) verlauf.push('✓ Bestätigung verschickt (' + uhr(a.bestaetigt) + ')');
     var gmail = a.mail ? 'https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(a.mail) : '';
     var tel = a.tel.replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '43').replace(/^\+/, '');
     var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfZurueck">← Zurück</button><h1>' + esc(a.name) + '</h1><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span><small>' + esc(a.nr) + '</small></div>' +
