@@ -91,7 +91,7 @@
     anf.forEach(function (r) {
       if (!r['Nr']) return;
       var a = {
-        nr: r['Nr'], status: r['Status'] || 'Neu', eingang: datumAus(r['Eingang']), tag: datumAus(r['Termin (Datum)']),
+        quelle: r['Quelle'] || '', manuell: r['Bestellart'] === 'Manuell', nr: r['Nr'], status: r['Status'] || 'Neu', eingang: datumAus(r['Eingang']), tag: datumAus(r['Termin (Datum)']),
         pos: pos(r['Positionen']), anlass: r['Anlass'] || '', personen: r['Personen'] || '', uebergabe: r['Übergabe'] || '',
         adresse: r['Lieferadresse'] || '', richt: typeof r['Richtpreis'] === 'number' ? eur(r['Richtpreis']) : String(r['Richtpreis'] || ''),
         betrag: zahl(r['Betrag €']), nachricht: r['Nachricht'] || '', notiz: r['Notiz'] || '', rechnung: r['Rechnung'] || '', bezahlt: r['Bezahlt'] === true
@@ -109,8 +109,9 @@
     });
     /* Blatt „Kunden“: nur ergänzen (Notiz, Quelle), niemand Neues ohne Anfrage oder Nachricht */
     blatt.forEach(function (r) {
+      if (!r['E-Mail'] && !r['Name']) return;
       var k = map[schluessel(r['E-Mail'], r['Telefon'], r['Name'])];
-      if (!k) return;
+      if (!k) { k = kunde(r['E-Mail'], r['Telefon'], r['Name']); setze(k, r['Name'], r['E-Mail'], r['Telefon'], datumAus(r['Erste Anfrage'])); }
       if (r['Notiz']) k.notiz = r['Notiz'];
       if (r['Quelle']) k.quelle = r['Quelle'];
       if (!k.tel && r['Telefon']) k.tel = tel(r['Telefon']);
@@ -217,7 +218,7 @@
     var tabs = [['alle', 'Alle', KUNDEN.length], ['stamm', 'Stammkunden', anz(function (k) { return k.stamm; })], ['neu', 'Neu', anz(function (k) { return k.neu; })],
       ['firma', 'Firmen', anz(function (k) { return k.firma; })], ['offen', 'Anfrage offen', anz(function (k) { return k.offen.length; })]];
     var h = '<div class="zf kd"><div class="zf-kopf"><div><h1>Kunden</h1><p class="zf-sub">Alle, die dir schon geschrieben oder bei dir angefragt haben. Neueste Aktivität zuerst.</p></div>' +
-      '<button class="btn btn-sec btn-klein" id="kdNeu">Aktualisieren</button></div>' +
+      '<div class="kd-knoepfe"><button class="btn btn-sec btn-klein" id="kdKunde">+ Kunde anlegen</button><button class="btn btn-acc btn-klein" id="kdBest">+ Bestellung eintragen</button></div></div>' +
       '<div class="kd-zahlen">' +
       '<div class="card"><b>' + KUNDEN.length + '</b><span>Kundinnen und Kunden</span></div>' +
       '<div class="card"><b>' + anz(function (k) { return k.bestellungen.length; }) + '</b><span>haben schon bestellt</span></div>' +
@@ -232,7 +233,8 @@
     zeichneZeilen();
     [].forEach.call(document.querySelectorAll('.kd .zf-reiter button'), function (b) { b.onclick = function () { FILTER = b.dataset.f; zeichneListe(); }; });
     $('kdSuche').oninput = function () { SUCHE = this.value.trim(); zeichneZeilen(); };
-    $('kdNeu').onclick = function () { liste(); };
+    $('kdKunde').onclick = function () { window.SFBestellung.kundeNeu(); };
+    $('kdBest').onclick = function () { window.SFBestellung.neu(); };
   }
   function abzeichen(k) {
     return (k.stamm ? '<span class="kd-tag t-stamm">Stammkunde</span>' : '') + (k.neu ? '<span class="kd-tag t-neu">Neu</span>' : '') +
@@ -264,7 +266,8 @@
     var h = '<div class="zf kd"><div class="kd-kopf card"><span class="kd-av gross' + (k.firma ? ' firma' : '') + '">' + esc(initialen(k.name)) + '</span>' +
       '<div class="kd-kopf-t"><h1>' + esc(k.name || k.mail) + '</h1><div class="kd-tags">' + abzeichen(k) + '<span class="kd-tag t-leise">Anrede: ' + k.anrede + (k.vorname ? ', „Hallo ' + esc(k.vorname) + '“' : ', „Guten Tag“') + '</span></div>' +
       '<div class="kd-kontakt">' + (k.mail ? '<a class="btn btn-sec btn-klein" href="mailto:' + esc(k.mail) + '">✉ ' + esc(k.mail) + '</a>' : '') +
-      (k.tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(k.tel.replace(/[^\d+]/g, '')) + '">☎ ' + esc(k.tel) + '</a>' : '') + '</div></div></div>' +
+      (k.tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(k.tel.replace(/[^\d+]/g, '')) + '">☎ ' + esc(k.tel) + '</a>' : '') +
+      '<button class="btn btn-acc btn-klein" id="kdBestK">+ Bestellung eintragen</button></div></div></div>' +
       '<div class="kd-zahlen">' +
       '<div class="card"><b>' + k.bestellungen.length + '</b><span>Bestellungen</span></div>' +
       '<div class="card"><b>' + (k.umsatz ? eur(k.umsatz) : '–') + '</b><span>Umsatz bestätigt</span></div>' +
@@ -274,7 +277,7 @@
     verlauf.forEach(function (v) {
       if (v.art === 'anfrage') {
         var a = v.a, s = STAT[a.status] || [a.status, 'p-erl'];
-        h += '<li><span class="kd-punkt"></span><div class="kd-vk"><small>' + esc(datum(v.wann)) + ' · Anfrage ' + esc(a.nr) + '</small>' +
+        h += '<li><span class="kd-punkt"></span><div class="kd-vk"><small>' + esc(datum(v.wann)) + ' · ' + (a.manuell ? 'Bestellung ' + esc(a.quelle ? 'per ' + a.quelle : '') + ' ' : 'Anfrage ') + esc(a.nr) + '</small>' +
           '<button class="kd-anf" data-nr="' + esc(a.nr) + '"><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span> <b>' + esc(a.tag ? 'für ' + datum(a.tag) : '') + (a.anlass ? ' · ' + esc(a.anlass) : '') + '</b>' +
           '<span class="kd-pos">' + a.pos.map(esc).join('<br>') + '</span>' +
           '<span class="kd-fuss2">' + esc(a.richt) + (a.uebergabe ? ' · ' + esc(a.uebergabe) : '') + (a.rechnung ? ' · Rechnung ' + (a.bezahlt ? 'bezahlt' : 'offen') : '') + '</span></button>' +
@@ -296,11 +299,22 @@
       (k.anlaesse.length ? k.anlaesse.map(function (x) {
         return '<div class="kd-anl"><b>' + esc(x.name) + '</b><span>' + esc(datum(x.tag)) + '</span><small>Vorschlag: am ' + esc(datum(x.erinnern)) + ' freundlich erinnern, für ' + esc(datum(x.naechst)) + '</small></div>';
       }).join('') + '<p class="kd-hinweis-k">Erinnerungen werden in dieser Vorschau noch nicht gespeichert.</p>' : '<p class="kd-leer">Noch kein Anlass bekannt.</p>') + '</div>';
-    h += '<div class="card"><h3 class="kd-h3">Notiz</h3>' + (k.notiz ? '<p>' + esc(k.notiz) + '</p>' : '<p class="kd-leer">Noch keine Notiz.</p>') + '<p class="kd-hinweis-k">Notizen bearbeiten kommt mit dem nächsten Schritt.</p></div>';
+    h += '<div class="card"><h3 class="kd-h3">Notiz</h3><textarea class="kd-notiz" id="kdNotiz" placeholder="z. B. mag es nicht zu süß, Ansprechpartnerin Frau Berger">' + esc(k.notiz) + '</textarea>' +
+      '<div class="kd-notiz-fuss"><small id="kdNotizStatus"></small><button class="btn btn-sec btn-klein" id="kdNotizOk">Notiz speichern</button></div></div>';
     h += '<div class="card kd-r2o"><h3 class="kd-h3">ready2order</h3><p>Noch nicht verbunden. Danach siehst du hier auch die Einkäufe an der Kassa, Rechnungen und offene Beträge.</p></div>';
     h += '</div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);
     if (window.SFBrot) window.SFBrot([['Kunden', 'kunden'], k.name || k.mail]);
+    $('kdBestK').onclick = function () { window.SFBestellung.neu({ name: k.name, tel: k.tel, mail: k.mail }); };
+    $('kdNotizOk').onclick = function () {
+      var t = $('kdNotiz').value.trim(), b = this; b.disabled = true; $('kdNotizStatus').textContent = 'Wird gespeichert …';
+      fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ aktion: 'kunde_notiz', name: k.name, mail: k.mail, tel: k.tel, text: t }), redirect: 'follow' })
+        .then(function (r) { return r.json(); }).then(function (r) {
+          b.disabled = false;
+          if (r && r.ok) { k.notiz = t; $('kdNotizStatus').textContent = 'Gespeichert ✓'; } else $('kdNotizStatus').textContent = 'Hat nicht geklappt.';
+        }).catch(function () { b.disabled = false; $('kdNotizStatus').textContent = 'Keine Verbindung.'; });
+    };
     [].forEach.call(document.querySelectorAll('.kd-anf'), function (b) {
       b.onclick = function () {
         if (window.SFAnfragen && window.SFAnfragen.detail) {
@@ -320,10 +334,12 @@
     try { history.replaceState(null, '', '#kunden'); } catch (x) { }
     var id = schluessel(w && w.mail, w && w.tel, w && w.name);
     var weiter = function () { if (KUNDEN.some(function (k) { return k.id === id; })) karte(id); else zeichneListe(); };
-    if (KUNDEN.length && Date.now() - STAND < 60000) { weiter(); return Promise.resolve(); }
+    if (KUNDEN.length && Date.now() - STAND < 60000 && !(w && w.neuLaden)) { weiter(); return Promise.resolve(); }
     R().laden(true, 'Kundenkarte wird geöffnet …');
     return laden().then(function () { R().laden(false); weiter(); }).catch(function () { R().laden(false); liste(); });
   }
 
-  window.SFKunden = { liste: liste, karte: karte, oeffne: oeffne, _bauen: bauen };
+  function alle() { return KUNDEN.length && Date.now() - STAND < 300000 ? Promise.resolve(KUNDEN) : laden(); }
+
+  window.SFKunden = { liste: liste, karte: karte, oeffne: oeffne, alle: alle, _bauen: bauen };
 })();

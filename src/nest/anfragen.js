@@ -131,7 +131,7 @@
   function zeichneListe() {
     var tabs = [['Neu', 'Neu'], ['Rückfrage offen', 'Rückfrage offen'], ['Bestätigt', 'Bestätigt'], ['alle', 'Alle']];
     var h = '<div class="zf"><div class="zf-kopf"><div><h1>Anfragen</h1><p class="zf-sub">Jede Anfrage von der Website landet hier. Die Kundin hat schon automatisch ihre Danke-Mail bekommen.</p></div>' +
-      '<button class="btn btn-sec btn-klein" id="zfNeu">Aktualisieren</button></div><div class="zf-reiter">' +
+      '<div class="kd-knoepfe"><button class="btn btn-sec btn-klein" id="zfNeu">Aktualisieren</button>' + (window.SFBestellung ? '<button class="btn btn-acc btn-klein" id="zfBestNeu2">+ Bestellung eintragen</button>' : '') + '</div></div><div class="zf-reiter">' +
       tabs.map(function (t) {
         var n = t[0] === 'alle' ? DATEN.length : DATEN.filter(function (a) { return a.status === t[0]; }).length;
         return '<button data-f="' + esc(t[0]) + '" class="' + (FILTER === t[0] ? 'on' : '') + '">' + esc(t[1]) + ' <span>' + n + '</span></button>';
@@ -152,6 +152,7 @@
     [].forEach.call(document.querySelectorAll('.zf-reiter button'), function (b) { b.onclick = function () { FILTER = b.dataset.f; zeichneListe(); }; });
     [].forEach.call(document.querySelectorAll('.zf-anf'), function (b) { b.onclick = function () { detail(b.dataset.nr); }; });
     $('zfNeu').onclick = function () { liste(); };
+    if ($('zfBestNeu2')) $('zfBestNeu2').onclick = function () { window.SFBestellung.neu(); };
   }
 
   /* ---------- Vorlagen ---------- */
@@ -359,7 +360,7 @@
     if (neu.length) satz.push(neu.length === 1 ? '1 Anfrage wartet auf deine Antwort' : neu.length + ' Anfragen warten auf deine Antwort');
     if (nNeu.length) satz.push(nNeu.length === 1 ? '1 neue Nachricht ist da' : nNeu.length + ' neue Nachrichten sind da');
 
-    var h = '<div class="zf"><div class="zf-hero"><div><div class="zf-datum">Im Nest · ' + esc(tagLang(new Date())) + '</div><h1>' + gruss + ', Anjuta!</h1><p>' + esc(satz.join(', ').replace(/, ([^,]*)$/, ' und $1')) + '.</p></div>' +
+    var h = '<div class="zf"><div class="zf-hero"><div><div class="zf-datum">Im Nest · ' + esc(tagLang(new Date())) + '</div><h1>' + gruss + ', Anjuta!</h1><p>' + esc(satz.join(', ').replace(/, ([^,]*)$/, ' und $1')) + '.</p>' + (window.SFBestellung ? '<button class="zf-hero-btn" id="zfBestNeu">+ Bestellung eintragen</button>' : '') + '</div>' +
       '<div class="zf-chips">' +
       '<button class="zf-chip' + (neu.length ? ' warn' : '') + '" data-go="anfragen" data-f="Neu"><b>' + neu.length + '</b><span>neue Anfragen</span></button>' +
       '<button class="zf-chip" data-go="woche"><b>' + heuteOffen.length + '</b><span>heute fällig</span></button>' +
@@ -427,6 +428,7 @@
       if (window.SFGehe) window.SFGehe(id); else (id === 'woche' ? woche() : id === 'nachrichten' ? nachrichten() : liste());
     }
     [].forEach.call(document.querySelectorAll('[data-go]'), function (x) { x.onclick = function (e) { e.preventDefault(); gehZu(x.dataset.go, x.dataset.f); }; });
+    if ($('zfBestNeu')) $('zfBestNeu').onclick = function () { window.SFBestellung.neu(); };
     [].forEach.call(document.querySelectorAll('.zf-neu [data-nr], .zf-nf [data-nr], .zf-lf'), function (x) {
       x.onclick = function (e) { e.preventDefault(); var b = document.querySelector('#side button[data-id="anfragen"]'); [].forEach.call(document.querySelectorAll('#side button'), function (y) { y.classList.toggle('on', y === b); }); detail(x.dataset.nr); };
     });

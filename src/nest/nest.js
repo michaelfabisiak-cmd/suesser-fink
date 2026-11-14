@@ -70,7 +70,7 @@
 
   var toastT;
   function toast(m, fehler) { var t = $('toast'); t.textContent = m; t.classList.toggle('fehler', !!fehler); t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('on'); }, fehler ? 6000 : 3200); }
-  window.SFR = { esc: function (s) { return esc(s); }, toast: function (m, f) { return toast(m, f); }, laden: function (a, t) { return laden(a, t); }, frage: function (t, j, n) { return frage(t, j, n); } };
+  window.SFR = { datei: function (p) { return dateiLesen(p); }, esc: function (s) { return esc(s); }, toast: function (m, f) { return toast(m, f); }, laden: function (a, t) { return laden(a, t); }, frage: function (t, j, n) { return frage(t, j, n); } };
   function laden(an, txt) { $('laden').classList.toggle('aus', !an); if (txt) $('ladenTxt').textContent = txt; }
   function frage(text, ja, nein) {
     return new Promise(function (ok) {

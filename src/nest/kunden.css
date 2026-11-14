@@ -67,3 +67,70 @@
   .kd-zeile .kd-zahl{display:none}
   .kd-det{grid-template-columns:1fr}
 }
+.kd-knoepfe{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kd-notiz{width:100%;min-height:80px;border:1px solid #d4d4d8;border-radius:8px;padding:9px 11px;font:inherit;resize:vertical}
+.kd-notiz-fuss{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.kd-notiz-fuss small{color:var(--mut)}
+.zf-hero-btn{margin-top:14px;background:#FBF4E4;color:var(--bord);border:0;border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer}
+.zf-hero-btn:hover{background:#fff}
+
+/* Nest · Bestellung eintragen (alles unter .be) */
+.be-raster{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.be-links{display:flex;flex-direction:column;gap:12px}
+.be-rechts{position:sticky;top:72px}
+.be-teil h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.be-teil h3 span{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.be-schmal{max-width:560px}
+.be input[type=text],.be input[type=date],.be input[type=search]{width:100%;border:1px solid #d4d4d8;border-radius:8px;padding:9px 11px;font:inherit;background:#fff}
+.be-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.be-unten{display:flex;align-items:flex-end}
+.be-pills{display:flex;flex-wrap:wrap;gap:6px}
+.be-pills button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.be-pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.be-pills.klein button{padding:4px 10px;font-size:12.5px}
+.be-trenn{width:100%;height:0}
+.be-zeiten{margin-bottom:8px}
+.be-such{position:relative}
+.be-vorschlag{position:absolute;left:0;right:0;top:100%;z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.08);overflow:hidden}
+.be-vorschlag:empty{display:none}
+.be-vorschlag button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:9px 12px;cursor:pointer;border-top:1px solid var(--line)}
+.be-vorschlag button:first-child{border-top:0}
+.be-vorschlag button:hover{background:var(--van)}
+.be-vorschlag small,.be-kunde-ok small{display:block;color:var(--mut);font-size:12.5px}
+.be-kunde-ok{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--van);border-radius:10px;padding:10px 12px;margin-top:8px}
+.be-katleiste{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.be-katleiste input{max-width:200px}
+.be-artikel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.be-art{border:1px solid var(--line);border-radius:10px;background:#fff}
+.be-art.offen{grid-column:1/-1;border-color:var(--gold)}
+.be-art-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 12px;cursor:pointer;text-align:left}
+.be-art-kopf small{color:var(--mut);white-space:nowrap}
+.be-var{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.be-var button{border:1px solid var(--gold);background:#fffdf6;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px}
+.be-var button:hover{background:#fbf3e4}
+.be-hinweis{color:var(--mut);font-size:13px;margin:6px 0}
+.be-zus h3{font-size:15px;margin-bottom:10px}
+.be-leer{color:var(--mut);font-size:13.5px;padding:10px 0}
+.be-pos{list-style:none}
+.be-pos li{display:grid;grid-template-columns:minmax(0,1fr) auto 74px 22px;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.be-pos li:first-child{border-top:0}
+.be-pos-t b{font-weight:600;font-size:14px}
+.be .be-zusatz{margin-top:6px;padding:5px 8px;font-size:12.5px;border-color:#e4e4e7}
+.be-sorten{font-size:12.5px;color:var(--mut);margin-top:2px}
+.be-sorten+.be-pills{margin-top:6px}
+.be-link{border:0;background:none;color:var(--acc);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+.be-menge{display:flex;align-items:center;gap:6px}
+.be-menge button{width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;line-height:1}
+.be-menge span{min-width:16px;text-align:center;font-weight:600}
+.be-preis input{text-align:right;padding:5px 8px!important}
+.be-preis small{display:block;text-align:right;color:var(--mut);font-size:11px}
+.be-weg{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+.be-weg:hover{color:#8a1c1c}
+.be-summe{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--line);padding-top:10px;margin-top:4px}
+.be-summe b{font-family:Georgia,serif;font-size:24px;color:var(--bord);font-weight:400}
+.be-optionen{margin:14px 0 6px;padding-top:10px;border-top:1px solid var(--line)}
+.be-optionen .zf-sw{margin-top:6px}
+.be .zf-fehler{margin:8px 0}
+.be .btn-gross{margin-top:10px}
+.be-knoepfe{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+@media (max-width:900px){.be-raster{grid-template-columns:1fr}.be-rechts{position:static}.be-artikel{grid-template-columns:1fr}.be-2{grid-template-columns:1fr}}
