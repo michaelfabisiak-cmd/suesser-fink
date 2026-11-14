@@ -534,5 +534,5 @@
   /* Zähler im Menü auch ohne Klick aktuell halten */
   function zaehlerImHintergrund() { if (key()) { holen().catch(function () { }); holeNachrichten().catch(function () { }); } }
 
-  window.SFAnfragen = { zentrale: zentrale, liste: liste, woche: woche, nachrichten: nachrichten, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
+  window.SFAnfragen = { detail: function (nr) { detail(nr); }, zentrale: zentrale, liste: liste, woche: woche, nachrichten: nachrichten, zaehler: zaehlerImHintergrund, offen: function () { return DATEN.length ? offen() : null; } };
 })();

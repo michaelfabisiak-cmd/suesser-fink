@@ -18,6 +18,7 @@
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
     { id: 'woche', label: 'Wochenplan', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
+    { id: 'kunden', label: 'Kunden', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.8c1.7.7 2.8 2.5 3 5.2' },
     { gruppe: 'Website bearbeiten', art: 'web' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
     { id: 'termine', label: 'Termine', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4', seite: '/aktuelles/', datei: 'termine', offen: true },
@@ -299,6 +300,7 @@
     else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
     else if (id === 'nachrichten') weg = window.SFAnfragen.nachrichten() || Promise.resolve();
     else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
+    else if (id === 'kunden') weg = (window.SFKunden && window.SFKunden.liste()) || Promise.resolve();
     else weg = dateiEditor(n);
     weg.then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });
   }

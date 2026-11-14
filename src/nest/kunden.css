@@ -1,0 +1,69 @@
+/* Nest · Kundenkartei (alles unter .kd) */
+.kd .kd-zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.kd .kd-zahlen .card{padding:14px 16px}
+.kd .kd-zahlen b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--bord);font-weight:400;font-variant-numeric:lining-nums;line-height:1.15}
+.kd .kd-zahlen span{color:var(--mut);font-size:13px}
+.kd-leiste{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.kd-leiste .zf-reiter{margin-bottom:8px}
+.kd-suche{flex:1;min-width:220px;max-width:340px;border:1px solid #d4d4d8;border-radius:99px;padding:8px 14px;font:inherit;background:#fff;margin-bottom:8px}
+.kd-liste{display:flex;flex-direction:column;gap:8px}
+.kd-zeile{display:grid;grid-template-columns:auto minmax(0,1fr) 92px 104px 128px;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.kd-zeile:hover{border-color:var(--acc);box-shadow:0 6px 18px rgba(92,26,35,.08)}
+.kd-av{width:42px;height:42px;border-radius:50%;background:var(--van);color:var(--bord);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;letter-spacing:.03em;border:1px solid #eadfcb;flex:none}
+.kd-av.firma{border-radius:10px;background:#f1eef6;color:#4b3a6b;border-color:#e2dbee}
+.kd-av.gross{width:64px;height:64px;font-size:20px}
+.kd-wer{min-width:0}
+.kd-wer b{font-weight:600;margin-right:6px}
+.kd-wer small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kd-zahl,.kd-wann{text-align:right}
+.kd-zahl b,.kd-wann b{display:block;font-weight:600;font-size:14px}
+.kd-zahl small,.kd-wann small{display:block;color:var(--mut);font-size:12px}
+.kd-tag{display:inline-block;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px;margin:0 4px 0 0;vertical-align:1px}
+.t-stamm{background:#f6ecd9;color:#7a5520}.t-neu{background:var(--acc);color:#fff}.t-firma{background:#f1eef6;color:#4b3a6b}
+.t-offen{background:#fef3c7;color:#92400e}.t-allergie{background:#fdecec;color:#8a1c1c}.t-leise{background:#f4f4f5;color:var(--mut);font-weight:500}
+.kd-fuss{color:var(--mut);font-size:12.5px;margin-top:14px}
+.kd-kopf{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.kd-kopf h1{font-family:'CG',serif;font-size:30px;color:var(--bord);font-weight:600;line-height:1.1}
+.kd-tags{margin:6px 0 0}
+.kd-kontakt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kd-kontakt a{text-decoration:none}
+.kd-det{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.kd-det>div{display:flex;flex-direction:column;gap:12px}
+.kd-h3{font-size:15px;margin-bottom:10px}
+.kd-verlauf{list-style:none;position:relative}
+.kd-verlauf li{position:relative;padding:0 0 16px 22px}
+.kd-verlauf li:before{content:'';position:absolute;left:5px;top:12px;bottom:0;width:1px;background:var(--line)}
+.kd-verlauf li:last-child:before{display:none}
+.kd-punkt{position:absolute;left:0;top:5px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.kd-punkt.leise{background:#fff;border:2px solid var(--gold)}
+.kd-vk small{color:var(--mut);font-size:12px}
+.kd-anf{display:block;width:100%;text-align:left;background:var(--van);border:0;border-radius:10px;padding:10px 12px;margin-top:4px;cursor:pointer;color:var(--txt)}
+.kd-anf:hover{outline:1px solid var(--gold)}
+.kd-pos{display:block;margin-top:6px;font-size:13.5px}
+.kd-fuss2{display:block;margin-top:6px;color:#6b5a4c;font-size:12.5px}
+.kd-msg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+.kd-msg b{display:block;font-size:13.5px}
+.kd-msg span{display:block;white-space:pre-line;font-size:13.5px;color:var(--ink)}
+.kd-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.kd-chips li{background:var(--accs);color:var(--acc);border-radius:99px;padding:4px 11px;font-size:13px}
+.kd-chips.gold li{background:#fbf3e4;color:#7a5520}
+.kd-chips b{font-weight:600}
+.kd-unter{color:var(--mut);font-size:12.5px;margin:12px 0 6px}
+.kd-leer{color:var(--mut);font-size:13.5px}
+.kd-hinw{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}
+.kd-hinw:first-of-type{border-top:0;padding-top:0}
+.kd-hinw small{display:block;color:var(--mut);font-size:12px}
+.kd-anl{border-top:1px solid var(--line);padding:8px 0}
+.kd-anl:first-of-type{border-top:0;padding-top:0}
+.kd-anl b{margin-right:8px}
+.kd-anl span{color:var(--mut);font-size:13px}
+.kd-anl small{display:block;color:#2f6b3a;font-size:12.5px;margin-top:2px}
+.kd-hinweis-k{color:var(--mut);font-size:12px;margin-top:8px}
+.kd-r2o{background:#fafafa;border-style:dashed}
+.kd-r2o p{color:var(--mut);font-size:13.5px}
+@media (max-width:820px){
+  .kd .kd-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kd-zeile{grid-template-columns:auto minmax(0,1fr) auto}
+  .kd-zeile .kd-zahl{display:none}
+  .kd-det{grid-template-columns:1fr}
+}
