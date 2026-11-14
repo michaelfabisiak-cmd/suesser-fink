@@ -217,7 +217,7 @@
     var anz = function (f) { return KUNDEN.filter(f).length; };
     var tabs = [['alle', 'Alle', KUNDEN.length], ['stamm', 'Stammkunden', anz(function (k) { return k.stamm; })], ['neu', 'Neu', anz(function (k) { return k.neu; })],
       ['firma', 'Firmen', anz(function (k) { return k.firma; })], ['offen', 'Anfrage offen', anz(function (k) { return k.offen.length; })]];
-    var h = '<div class="zf kd"><div class="zf-kopf"><div><h1>Kunden</h1><p class="zf-sub">Alle, die dir schon geschrieben oder bei dir angefragt haben. Neueste Aktivität zuerst.</p></div>' +
+    var h = '<div class="zf kd">' + (window.SFAuswertung ? window.SFAuswertung.umschalter('kartei') : '') + '<div class="zf-kopf"><div><h1>Kunden</h1><p class="zf-sub">Alle, die dir schon geschrieben oder bei dir angefragt haben. Neueste Aktivität zuerst.</p></div>' +
       '<div class="kd-knoepfe"><button class="btn btn-sec btn-klein" id="kdKunde">+ Kunde anlegen</button><button class="btn btn-acc btn-klein" id="kdBest">+ Bestellung eintragen</button></div></div>' +
       '<div class="kd-zahlen">' +
       '<div class="card"><b>' + KUNDEN.length + '</b><span>Kundinnen und Kunden</span></div>' +
@@ -235,6 +235,7 @@
     $('kdSuche').oninput = function () { SUCHE = this.value.trim(); zeichneZeilen(); };
     $('kdKunde').onclick = function () { window.SFBestellung.kundeNeu(); };
     $('kdBest').onclick = function () { window.SFBestellung.neu(); };
+    if (window.SFAuswertung) window.SFAuswertung.umschalterBinden();
   }
   function abzeichen(k) {
     return (k.stamm ? '<span class="kd-tag t-stamm">Stammkunde</span>' : '') + (k.neu ? '<span class="kd-tag t-neu">Neu</span>' : '') +

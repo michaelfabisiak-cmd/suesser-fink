@@ -18,6 +18,7 @@
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
     { id: 'woche', label: 'Wochenplan', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
+    { id: 'kalender', label: 'Kalender', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 14h2M13 14h2M9 17h2' },
     { id: 'kunden', label: 'Kunden', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.8c1.7.7 2.8 2.5 3 5.2' },
     { gruppe: 'Website bearbeiten', art: 'web' },
     { id: 'aktuelles', label: 'Neuigkeiten', icon: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5' },
@@ -300,6 +301,7 @@
     else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
     else if (id === 'nachrichten') weg = window.SFAnfragen.nachrichten() || Promise.resolve();
     else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
+    else if (id === 'kalender') weg = (window.SFKalender && window.SFKalender.seite()) || Promise.resolve();
     else if (id === 'kunden') weg = (window.SFKunden && window.SFKunden.liste()) || Promise.resolve();
     else weg = dateiEditor(n);
     weg.then(nachher || function () { }).catch(function (e) { laden(false); if (e.message !== 'abgemeldet') { console.error(e); toast('Laden hat nicht geklappt. Bitte die Seite neu laden.', true); } });
@@ -731,10 +733,10 @@
       }
       var kacheln = el('div', { 'class': 'kacheln' }, [
         kachel('Neuigkeit schreiben', 'Neue Sorte, Markttermin, Urlaub: ein kurzer Beitrag für die Startseite.', 'M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z', function () { gehe('aktuelles', function () { blogEditor(null); }); }),
-        kachel('Termin eintragen', 'Kaffee-Finkerl, Markt, Adventmarkt: wo man dich persönlich trifft.', NAV[3].icon, function () { gehe('termine'); }),
-        kachel('Produkt ändern oder neu anlegen', 'Torten, Moussetörtchen, Kleines und die Weihnachtsbäckerei.', NAV[4].icon, function () { gehe('produkte'); }),
-        kachel('Preise ändern', 'Alle Preise auf einer Seite. Die Website passt sich überall an.', NAV[5].icon, function () { gehe('preise'); }),
-        kachel('Fotos in die Galerie', 'Deine schönsten Torten zeigen. Mehrere Fotos auf einmal.', NAV[6].icon, function () { gehe('galerie'); }),
+        kachel('Termin eintragen', 'Kaffee-Finkerl, Markt, Adventmarkt: wo man dich persönlich trifft.', navNach('termine').icon, function () { gehe('termine'); }),
+        kachel('Produkt ändern oder neu anlegen', 'Torten, Moussetörtchen, Kleines und die Weihnachtsbäckerei.', navNach('produkte').icon, function () { gehe('produkte'); }),
+        kachel('Preise ändern', 'Alle Preise auf einer Seite. Die Website passt sich überall an.', navNach('preise').icon, function () { gehe('preise'); }),
+        kachel('Fotos in die Galerie', 'Deine schönsten Torten zeigen. Mehrere Fotos auf einmal.', navNach('galerie').icon, function () { gehe('galerie'); }),
         kachel('Einen Text ändern', 'Startseite, Über mich und die anderen Seiten.', 'M6 4h12v16H6zM9 8h6M9 12h6M9 16h3', function () { gehe('startseite'); })
       ]);
       /* Weihnachtsbäckerei mit einem Klick an und aus */

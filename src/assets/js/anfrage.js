@@ -28,6 +28,27 @@
   function hatWeihnachtsware() { return alleItems().some(function (x) { return x.gruppe === 'kekse'; }); }
   function nachSaison(iso) { return !!iso && hatWeihnachtsware() && iso > saisonEndeIso(); }
   function jahrVon(iso) { return +String(iso).slice(0, 4); }
+  /* Ausgebuchte oder gesperrte Tage: kommen aus Anjutas Script (nur Daten, keine Namen). Klappt das Laden nicht, geht alles wie bisher. */
+  var TAGE = null;
+  function ausgebucht(iso) { return !!(TAGE && iso && (TAGE.gesperrt.indexOf(iso) >= 0 || TAGE.voll.indexOf(iso) >= 0)); }
+  function freieTage(iso, n) {
+    var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), out = [];
+    for (var k = 1; k <= 28 && out.length < n; k++) {
+      var i = k % 2 ? (k + 1) / 2 : -k / 2;   /* nächstgelegene zuerst: +1, -1, +2, -2 … */
+      var x = new Date(d); x.setDate(d.getDate() + i);
+      var xi = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+      if (tageBis(xi) >= 1 && !ausgebucht(xi) && !nachSaison(xi)) out.push(xi);
+    }
+    return out.sort();
+  }
+  (function tageLaden() {
+    var CFG = window.SF_SCRIPT || {}; if (!CFG.url || !CFG.key || !window.fetch) return;
+    fetch(CFG.url + '?key=' + encodeURIComponent(CFG.key) + '&was=tage', { redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) return;
+      TAGE = { gesperrt: j.gesperrt || [], voll: j.voll || [] };
+      var inf = document.getElementById('afDatumInfo'); if (inf) inf.innerHTML = datumInfo();
+    }).catch(function () { });
+  })();
 
   /* ---------- Daten aufbereiten ---------- */
   var tortenTabelle = (SO.tortenPreise || []).map(function (p) { return { n: num(p.groesse), p: num(p.preis) }; });
@@ -88,8 +109,8 @@
     return { weg: '', sorte: '', personen: '', personenFrei: '', aufschrift: false, aufschriftText: '', anlass: '', stil: '', dekor: {},
       wunschText: '', geschmack: '', laktose: false, gluten: false, allergien: '', menge: {}, gugelSorte: '', keks: K.keksNorm(), bearbeite: '', pos: -1 };
   }
-  var GLOBAL = ['termin', 'uebergabe', 'zeit', 'zeitAnders', 'adresse', 'lieferzeit', 'name', 'mail', 'tel', 'nachricht', 'dsgvo', 'newsletter'];
-  function leer() { var s = leerItem(); s.phase = 'item'; GLOBAL.forEach(function (k) { s[k] = (k === 'dsgvo' || k === 'newsletter') ? false : ''; }); return s; }
+  var GLOBAL = ['termin', 'uebergabe', 'zeit', 'zeitAnders', 'adresse', 'lieferzeit', 'name', 'mail', 'tel', 'nachricht', 'dsgvo', 'newsletter', 'keineErinnerung'];
+  function leer() { var s = leerItem(); s.phase = 'item'; GLOBAL.forEach(function (k) { s[k] = (k === 'dsgvo' || k === 'newsletter' || k === 'keineErinnerung') ? false : ''; }); return s; }
   var S = leer(), idx = 0, fehlerText = '', tiefe = 0, kd = null;
   function speichern() { try { sessionStorage.setItem(KEY, JSON.stringify({ S: S, idx: idx })); } catch (e) { } }
   function laden() { try { var x = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (x && x.S) { S = Object.assign(leer(), x.S); S.keks = K.keksNorm(S.keks && S.keks.verp !== undefined ? S.keks : null); idx = x.idx || 0; } } catch (e) { } }
@@ -456,6 +477,12 @@
     var t = tageBis(S.termin), v = vorlauf();
     if (t < 1) return '<p class="af-info af-warn">Dieses Datum liegt in der Vergangenheit oder ist heute. Für heute ruf mich bitte an: <a href="tel:' + esc(D.site.telefonLink) + '">' + esc(D.site.telefon) + '</a></p>';
     var s = '<strong>' + esc(datumLang(S.termin)) + '</strong>, in ' + t + (t === 1 ? ' Tag' : ' Tagen');
+    if (ausgebucht(S.termin)) {
+      var fr = freieTage(S.termin, 3);
+      return '<p class="af-info af-warn"><strong>' + esc(datumLang(S.termin)) + '</strong>: An diesem Tag bin ich leider schon ausgebucht.' +
+        (fr.length ? ' Frei wären zum Beispiel: ' + fr.map(function (x) { return '<button type="button" class="af-tagvorschlag" data-tag="' + x + '">' + esc(datumLang(x).replace(/ \d{4}$/, '')) + '</button>'; }).join(' ') : '') +
+        ' Oder ruf mich an: <a href="tel:' + esc(D.site.telefonLink) + '">' + esc(D.site.telefon) + '</a></p>';
+    }
     if (nachSaison(S.termin)) return '<p class="af-info af-warn">' + s + '. Meine Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum, vielleicht hat sich der Monat oder das Jahr verschoben.</p>';
     if (t > 730) return '<p class="af-info af-warn">' + s + '. So weit im Voraus kann ich leider noch nichts annehmen. Bitte prüf das Datum.</p>';
     if (jahrVon(S.termin) > new Date().getFullYear() && t > 45) return '<p class="af-info af-warn">' + s + '. Achtung, das ist schon ' + jahrVon(S.termin) + '. Stimmt das Datum?</p>';
@@ -489,6 +516,7 @@
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese deine Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich dir den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben (auch zu Allergien) zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>. Für Bestellungen gelten die <a href="/bestellbedingungen/" target="_blank">Bestellbedingungen</a>.</span></label>';
     h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, ich möchte ab und zu Post aus der Süßer-Fink-Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
+    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="keineErinnerung"' + (S.keineErinnerung ? ' checked' : '') + '><span>Nein danke, keine Erinnerung. <small>Sonst erinnere ich dich nächstes Jahr einmal kurz per Mail rechtzeitig an deine Bestellung. Abmelden geht jederzeit mit einem Klick.</small></span></label>';
     return h;
   };
 
@@ -524,6 +552,7 @@
         if (!S.termin) return 'Bitte wähl ein Datum.';
         if (tageBis(S.termin) < 1) return 'Bitte wähl ein Datum ab morgen.';
         if (nachSaison(S.termin)) return 'Die Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum.';
+        if (ausgebucht(S.termin)) return 'An diesem Tag bin ich leider schon ausgebucht. Bitte wähl einen anderen Tag.';
         if (tageBis(S.termin) > 730) return 'Bitte prüf das Datum, das liegt mehr als zwei Jahre in der Zukunft.';
         if (!S.uebergabe) return 'Bitte wähl: abholen oder liefern.';
         if (S.uebergabe === 'abholen' && !S.zeit) return 'Bitte wähl eine Abholzeit.';
@@ -592,6 +621,8 @@
 
   /* ---------- Eingaben ---------- */
   stage.addEventListener('click', function (ev) {
+    var tv = ev.target.closest('.af-tagvorschlag');
+    if (tv) { S.termin = tv.dataset.tag; var di = document.getElementById('afDatum'); if (di) di.value = S.termin; var inf = document.getElementById('afDatumInfo'); if (inf) inf.innerHTML = datumInfo(); fehlerText = ''; speichern(); return; }
     var b = ev.target.closest('[data-act]'); if (!b || b.classList.contains('af-dis')) return;
     var act = b.dataset.act, val = b.dataset.val; fehlerText = '';
     switch (act) {
@@ -667,7 +698,7 @@
     set('hZeit', S.uebergabe === 'abholen' ? (S.zeit === 'anders' ? S.zeitAnders : S.zeit) : S.lieferzeit);
     set('hAdresse', S.uebergabe === 'liefern' ? S.adresse : '');
     set('hPreis', p ? p + ' (Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + ')' : '');
-    set('hName', S.name.trim()); set('hMail', S.mail.trim()); set('hTel', S.tel.trim()); set('hNachricht', S.nachricht); set('hNewsletter', S.newsletter ? 'ja' : '');
+    set('hName', S.name.trim()); set('hMail', S.mail.trim()); set('hTel', S.tel.trim()); set('hNachricht', S.nachricht); set('hNewsletter', S.newsletter ? 'ja' : ''); set('hKeineErinnerung', S.keineErinnerung ? 'ja' : '');
     set('hZusammenfassung', ['Anfrage mit ' + items.length + (items.length === 1 ? ' Position' : ' Positionen') + ':'].concat(zeilen).concat(['', 'Termin: ' + datumLang(S.termin), 'Übergabe: ' + (S.uebergabe === 'liefern' ? 'Lieferung' + (S.adresse ? ' nach ' + S.adresse : '') : 'Abholung ' + (S.zeit === 'anders' ? S.zeitAnders : S.zeit))]).concat(p ? ['Richtpreis: ' + p] : []).join('\n'));
     var d = S.termin ? S.termin.split('-').reverse().join('.') : '';
     var kurz = items.map(function (x) { return x.titel.replace(/^\d+ × /, ''); }).slice(0, 3).join(', ') + (items.length > 3 ? ' …' : '');

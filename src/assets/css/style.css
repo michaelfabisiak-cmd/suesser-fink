@@ -504,6 +504,8 @@ footer .small a{color:inherit;text-decoration:underline}
 .af-check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--bordeaux)}
 .af-check small{display:block;font-size:.8rem;color:var(--bordeaux);opacity:.85}
 .af-check:has(input:checked){border-color:var(--bordeaux)}
+.af-tagvorschlag{display:inline-block;margin:4px 4px 0 0;border:1.5px solid var(--bordeaux);background:#fff;color:var(--bordeaux);border-radius:99px;padding:3px 10px;font:inherit;font-size:.88rem;cursor:pointer}
+.af-tagvorschlag:hover{background:var(--bordeaux);color:#fff}
 .af-info{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:.92rem}
 .af-ok{background:rgba(120,150,90,.12)}
 .af-warn{background:rgba(194,149,90,.18)}
