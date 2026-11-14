@@ -23,6 +23,11 @@
   function datumLang(iso) { if (!iso) return ''; var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return wochentag(d) + ', ' + (+p[2]) + '. ' + ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][+p[1] - 1] + ' ' + p[0]; }
   function tageBis(iso) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((d - h) / 864e5); }
   function isoIn(t) { var d = new Date(); d.setDate(d.getDate() + t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  /* Weihnachtsbäckerei gibt es bis 6. Jänner. Ab Juli zählt der 6. Jänner des Folgejahres. */
+  function saisonEndeIso() { var h = new Date(), j = h.getMonth() >= 6 ? h.getFullYear() + 1 : h.getFullYear(); return j + '-01-06'; }
+  function hatWeihnachtsware() { return alleItems().some(function (x) { return x.gruppe === 'kekse'; }); }
+  function nachSaison(iso) { return !!iso && hatWeihnachtsware() && iso > saisonEndeIso(); }
+  function jahrVon(iso) { return +String(iso).slice(0, 4); }
 
   /* ---------- Daten aufbereiten ---------- */
   var tortenTabelle = (SO.tortenPreise || []).map(function (p) { return { n: num(p.groesse), p: num(p.preis) }; });
@@ -415,7 +420,7 @@
   R.termin = function () {
     var v = vorlauf(), wunsch = alleItems().some(function (x) { return x.art === 'wunsch'; });
     var h = kopf('Wann brauchst du es?', wunsch ? 'Für Wunschtorten plane ich am liebsten 2 Wochen Vorlauf.' : 'Für meine Klassiker brauche ich ' + v + ' Tage Vorlauf.');
-    h += '<div class="af-field"><label for="afDatum">Datum</label><input type="date" id="afDatum" data-bind="termin" value="' + esc(S.termin) + '" min="' + isoIn(1) + '"></div><div id="afDatumInfo">' + datumInfo() + '</div>';
+    h += '<div class="af-field"><label for="afDatum">Datum</label><input type="date" id="afDatum" data-bind="termin" value="' + esc(S.termin) + '" min="' + isoIn(1) + '"' + (hatWeihnachtsware() ? ' max="' + saisonEndeIso() + '"' : ' max="' + isoIn(730) + '"') + '></div><div id="afDatumInfo">' + datumInfo() + '</div>';
     if (alleItems().length > 1) h += '<p class="af-hint">Brauchst du nicht alles am selben Tag? Schreib es mir einfach im nächsten Schritt dazu.</p>';
     h += '<h3 class="af-h3">Abholen oder liefern lassen?</h3><div class="af-grid af-grid-2 af-grid-tight">' +
       karte('uebergabe', 'abholen', S.uebergabe === 'abholen', 'haus', 'Ich hole ab', D.site.strasse + ', 1100 Wien-Oberlaa. Kostenlos.', '') +
@@ -451,6 +456,10 @@
     var t = tageBis(S.termin), v = vorlauf();
     if (t < 1) return '<p class="af-info af-warn">Dieses Datum liegt in der Vergangenheit oder ist heute. Für heute ruf mich bitte an: <a href="tel:' + esc(D.site.telefonLink) + '">' + esc(D.site.telefon) + '</a></p>';
     var s = '<strong>' + esc(datumLang(S.termin)) + '</strong>, in ' + t + (t === 1 ? ' Tag' : ' Tagen');
+    if (nachSaison(S.termin)) return '<p class="af-info af-warn">' + s + '. Meine Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum, vielleicht hat sich der Monat oder das Jahr verschoben.</p>';
+    if (t > 730) return '<p class="af-info af-warn">' + s + '. So weit im Voraus kann ich leider noch nichts annehmen. Bitte prüf das Datum.</p>';
+    if (jahrVon(S.termin) > new Date().getFullYear() && t > 45) return '<p class="af-info af-warn">' + s + '. Achtung, das ist schon ' + jahrVon(S.termin) + '. Stimmt das Datum?</p>';
+    if (t > 180) return '<p class="af-info af-warn">' + s + '. Das ist noch lange hin. Stimmt das Datum?</p>';
     if (t < v) return '<p class="af-info af-warn">' + s + '. Das ist knapp. Schick mir die Anfrage gerne trotzdem, oft kann ich deinen Wunsch noch erfüllen.</p>';
     return '<p class="af-info af-ok">' + s + '. Das passt gut.</p>';
   }
@@ -514,6 +523,8 @@
       case 'termin':
         if (!S.termin) return 'Bitte wähl ein Datum.';
         if (tageBis(S.termin) < 1) return 'Bitte wähl ein Datum ab morgen.';
+        if (nachSaison(S.termin)) return 'Die Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum.';
+        if (tageBis(S.termin) > 730) return 'Bitte prüf das Datum, das liegt mehr als zwei Jahre in der Zukunft.';
         if (!S.uebergabe) return 'Bitte wähl: abholen oder liefern.';
         if (S.uebergabe === 'abholen' && !S.zeit) return 'Bitte wähl eine Abholzeit.';
         if (S.uebergabe === 'abholen' && S.zeit === 'anders' && !S.zeitAnders.trim()) return 'Bitte schreib mir deine Wunsch-Uhrzeit.';

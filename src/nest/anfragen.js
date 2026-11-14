@@ -52,16 +52,33 @@
     });
     return kopf.concat(rest).join(' · ');
   }
+  /* Vorname für die Anrede. Titel weg, Firmen und Abkürzungen ergeben keinen Vornamen.
+     Gleiche Logik wie sfVorname() im Anfragen-Script. */
+  function vornameAus(n) {
+    n = String(n || '').replace(/\s+/g, ' ').trim();
+    if (!n) return '';
+    if (/(^|[\s,.&(])(gmbh|ges\.?\s?m\.?\s?b\.?\s?h|kg|og|ag|e\.\s?u\.?|gbr|ltd|inc|co|firma|fa|vertrieb\w*|handel\w*|holding|verein|gruppe|team|services?|agentur|kanzlei|praxis|ordination|hotel|restaurant|gasthaus|caf[eé]|schule|kindergarten|magistrat|gemeinde|pfarre|familie|fam)(?=[\s,.&)]|$)/i.test(n)) return '';
+    var anrede = /(^|\s)(frau|herr|fr\.|hr\.)(\s|$)/i.test(n);
+    n = n.replace(/(^|[\s,.])(univ\.?-?|prof|dr|mag|mag\.a|di|dipl|ing|med|vet|rer|nat|phil|jur|bsc|msc|ba|ma|mba|phd|llm|bed|frau|herr|fr|hr)(\.|(?=[\s,]|$))(-\w+\.?)?/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (n.indexOf(',') > 0) { var t = n.split(','); n = t[1].trim() || t[0].trim(); }
+    var ws = n.split(' ').filter(function (x) { return /[a-zäöüß]/i.test(x); });
+    if (anrede && ws.length < 2) return '';
+    var w = ws[0] || '';
+    var laut = n === n.toUpperCase();
+    if (w.length < 2 || /\d/.test(w) || (/^[A-ZÄÖÜ]{2,5}$/.test(w) && (!laut || w.length <= 3))) return '';
+    return w.split('-').map(function (x) { return x.charAt(0).toUpperCase() + (x === x.toUpperCase() || x === x.toLowerCase() ? x.slice(1).toLowerCase() : x.slice(1)); }).join('-');
+  }
+  function hallo(v) { return v ? 'Hallo ' + v + ',' : 'Guten Tag,'; }
   function norm(r) {
     var tag = r['Termin (Datum)'] ? new Date(r['Termin (Datum)']) : null;
     var name = String(r['Name'] || '');
     return {
-      nr: r['Nr'], status: r['Status'] || 'Neu', name: name, vorname: r['Vorname'] || name.split(' ')[0],
+      nr: r['Nr'], status: r['Status'] || 'Neu', name: name, vorname: vornameAus(r['Vorname']) || vornameAus(name),
       mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']), art: r['Bestellart'] || '',
       pos: String(r['Positionen'] || '').split('\n').filter(Boolean).map(function (p) { return ohneDoppel(p.replace(/^\d+\.\s*/, '')); }),
       anlass: r['Anlass'] || '', personen: r['Personen'] || '', terminText: /^\d{4}-\d{2}-\d{2}T/.test(String(r['Termin'] || '')) ? '' : (r['Termin'] || ''), tag: tag,
       uebergabe: r['Übergabe'] || 'Abholung', zeit: r['Uhrzeit'] || '', adresse: r['Lieferadresse'] || '',
-      richt: r['Richtpreis'] || '', betrag: r['Betrag €'], nachricht: r['Nachricht'] || '', foto: r['Foto'] || '',
+      richt: typeof r['Richtpreis'] === 'number' ? eur(r['Richtpreis']) : String(r['Richtpreis'] || '').replace(/^€(\d)/, '€ $1'), betrag: r['Betrag €'], nachricht: r['Nachricht'] || '', foto: r['Foto'] || '',
       eingang: r['Eingang'] ? new Date(r['Eingang']) : null, danke: r['Danke-Mail'] ? new Date(r['Danke-Mail']) : null,
       rueckfrage: r['Rückfrage am'] ? new Date(r['Rückfrage am']) : null, bestaetigt: r['Bestätigt am'] ? new Date(r['Bestätigt am']) : null,
       rechnung: r['Rechnung'] || '', abgeholt: r['Abgeholt'] === true, bezahlt: r['Bezahlt'] === true, notiz: r['Notiz'] || '',
@@ -140,17 +157,17 @@
   /* ---------- Vorlagen ---------- */
   var VORL = {
     bestaetigen: function (a, mitRechnung) {
-      return 'Hallo ' + a.vorname + ',\n\nvielen Dank für deine Anfrage! Sehr gerne backe ich ' + (a.anlass && a.anlass !== 'Einfach so' ? 'für den Anlass „' + a.anlass + '“' : 'für dich') + '.\n\n' +
+      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage! Sehr gerne backe ich ' + (a.anlass && a.anlass !== 'Einfach so' ? 'für den Anlass „' + a.anlass + '“' : 'für dich') + '.\n\n' +
         a.pos.map(function (p) { return '· ' + p; }).join('\n') + '\n\n' +
         (a.uebergabe === 'Lieferung' ? 'Lieferung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + (a.adresse ? '\n' + a.adresse : '')
           : 'Abholung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + '\nHintere Liesingbachstraße 25, 1100 Wien') + '\n\n' +
         (mitRechnung ? 'Deine Rechnung findest du im Anhang. Damit ist deine Bestellung fix.' : 'Damit ist deine Bestellung fix.') + ' Ich freu mich schon!';
     },
     rueckfrage: function (a) {
-      return 'Hallo ' + a.vorname + ',\n\nvielen Dank für deine Anfrage! Bevor ich dir alles fix bestätige, habe ich noch eine kurze Frage:\n\n\n\nAntworte mir einfach auf diese Mail oder ruf mich an: 0677 620 84 787.';
+      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage! Bevor ich dir alles fix bestätige, habe ich noch eine kurze Frage:\n\n\n\nAntworte mir einfach auf diese Mail oder ruf mich an: 0677 620 84 787.';
     },
     absagen: function (a) {
-      return 'Hallo ' + a.vorname + ',\n\nvielen Dank für deine Anfrage, ich hab mich sehr darüber gefreut. Leider bin ich am ' + tagLang(a.tag) + ' schon ausgebucht und kann dir deine Bestellung an diesem Tag nicht zusagen.\n\nWürde dir ein anderer Tag passen? Dann schreib mir einfach, ich schau gerne nach.';
+      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage, ich hab mich sehr darüber gefreut. Leider bin ich am ' + tagLang(a.tag) + ' schon ausgebucht und kann dir deine Bestellung an diesem Tag nicht zusagen.\n\nWürde dir ein anderer Tag passen? Dann schreib mir einfach, ich schau gerne nach.';
     }
   };
   var FRAGEN = ['Wie viele Personen sollen satt werden?', 'Welche Aufschrift wünschst du dir?', 'Gibt es Allergien oder Unverträglichkeiten?', 'Passt dir auch eine andere Uhrzeit?', 'Hast du ein Beispielfoto für mich?'];
@@ -430,7 +447,7 @@
         if (!j.ok) { var e = new Error(j.fehler || 'Fehler'); e.zugang = /Zugriff/.test(j.fehler || ''); throw e; }
         NACHR = (j.nachrichten || []).map(function (r) {
           return { zeile: r._zeile, eingang: r['Eingang'] ? new Date(r['Eingang']) : null, status: r['Status'] || 'Neu', name: r['Name'] || '',
-            vorname: String(r['Name'] || '').split(' ')[0], mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']),
+            vorname: vornameAus(r['Name']), mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']),
             betreff: r['Betreff'] || '', text: r['Nachricht'] || '', notiz: r['Notiz'] || '' };
         }).sort(function (a, b) { return (b.eingang || 0) - (a.eingang || 0); });
         nbadge(); return NACHR;
@@ -488,7 +505,7 @@
       (m.notiz ? '<p class="zf-gruss" style="white-space:pre-line">' + esc(m.notiz) + '</p>' : '') + '</div>' +
       '<div class="card"><b>Antworten</b>' +
       '<label class="zf-l" for="zfNBetr">Betreff</label><input type="text" id="zfNBetr" value="' + esc('Re: ' + (m.betreff || 'Deine Nachricht an Süßer Fink')) + '">' +
-      '<label class="zf-l" for="zfNTxt">Nachricht</label><textarea id="zfNTxt">' + esc('Hallo ' + m.vorname + ',\n\nvielen Dank für deine Nachricht!\n\n') + '</textarea>' +
+      '<label class="zf-l" for="zfNTxt">Nachricht</label><textarea id="zfNTxt">' + esc(hallo(m.vorname) + '\n\nvielen Dank für deine Nachricht!\n\n') + '</textarea>' +
       '<p class="zf-gruss">Darunter kommt automatisch dein Foto mit „Deine Anjuta“.</p>' +
       '<div class="zf-senden"><small>Geht von office@suesser-fink.at raus, eine Kopie landet in deinem Gmail.</small><button class="btn btn-acc" id="zfNSend">Antwort senden</button></div></div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);

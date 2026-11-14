@@ -43,6 +43,7 @@
       "slogan": "{{ site.claim }}",
       "url": "{{ site.url }}",
       "telephone": "{{ site.telefon }}",
+      {% if site.uid %}"vatID": "{{ site.uid }}",{% endif %}
       "email": "{{ site.email }}",
       "image": "{{ site.url }}/assets/img/anjuta-fink.png",
       "logo": { "@type": "ImageObject", "url": "{{ site.url }}/icon-512.png", "width": 512, "height": 512 },
