@@ -516,7 +516,7 @@
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese deine Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich dir den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben (auch zu Allergien) zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>. Für Bestellungen gelten die <a href="/bestellbedingungen/" target="_blank">Bestellbedingungen</a>.</span></label>';
     h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, ich möchte ab und zu Post aus der Süßer-Fink-Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
-    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="keineErinnerung"' + (S.keineErinnerung ? ' checked' : '') + '><span>Nein danke, keine Erinnerung. <small>Sonst erinnere ich dich nächstes Jahr einmal kurz per Mail rechtzeitig an deine Bestellung. Abmelden geht jederzeit mit einem Klick.</small></span></label>';
+    /* Haken „Nein danke, keine Erinnerung“ kommt erst, wenn Anjuta die Service-Erinnerung einschaltet (siehe Vorschau 14.11.2026). */
     return h;
   };
 
