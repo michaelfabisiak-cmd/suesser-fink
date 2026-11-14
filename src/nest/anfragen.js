@@ -196,6 +196,7 @@
       '<ul class="zf-zeilen" style="margin-top:12px"><li><span>Telefon</span><b>' + esc(a.tel || '–') + '</b></li><li><span>E-Mail</span><b>' + esc(a.mail || '–') + '</b></li></ul>' +
       '<div class="zf-kontakt">' + (tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(tel) + '">📞 Anrufen</a><a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '">WhatsApp</a>' : '') +
       (gmail ? '<a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="' + gmail + '">Mails in Gmail</a>' : '') +
+      (window.SFKunden ? '<button class="btn btn-sec btn-klein" id="zfKunde">👤 Kundenkarte</button>' : '') +
       (a.rechnung ? '<a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="' + esc(a.rechnung) + '">🧾 Rechnung</a>' : '') + '</div>' +
       ((a.status === 'Bestätigt' || a.status === 'Abgeholt') ? '<div class="zf-haken"><label class="zf-sw"><input type="checkbox" id="zfAbgeholt"' + (a.abgeholt ? ' checked' : '') + '> ' + (a.uebergabe === 'Lieferung' ? 'Geliefert' : 'Abgeholt') + '</label><label class="zf-sw"><input type="checkbox" id="zfBezahlt"' + (a.bezahlt ? ' checked' : '') + '> Bezahlt</label></div>' : '') +
       '<label class="zf-l" for="zfNotiz">Notiz für dich</label><textarea id="zfNotiz" class="zf-notiz" placeholder="z. B. Aufschrift in Gold, Kerze mitgeben …">' + esc(a.notiz) + '</textarea>' +
@@ -214,6 +215,7 @@
     $('main').innerHTML = h; window.scrollTo(0, 0);
     brot([['Anfragen', 'anfragen'], a.name]);
 
+    if ($('zfKunde')) $('zfKunde').onclick = function () { window.SFKunden.oeffne({ mail: a.mail, tel: a.tel, name: a.name }); };
     $('zfZurueck').onclick = function () { brot(['Anfragen']); zeichneListe(); };
     var rech = null;
     function setz(t) {

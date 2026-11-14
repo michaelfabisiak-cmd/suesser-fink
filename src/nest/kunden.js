@@ -61,7 +61,7 @@
       hole(''),
       hole('nachrichten').catch(function () { return { nachrichten: [] }; }),
       hole('kunden').catch(function () { return { kunden: [] }; })
-    ]).then(function (r) { KUNDEN = bauen(r[0].anfragen || [], r[1].nachrichten || [], r[2].kunden || []); return KUNDEN; });
+    ]).then(function (r) { KUNDEN = bauen(r[0].anfragen || [], r[1].nachrichten || [], r[2].kunden || []); STAND = Date.now(); return KUNDEN; });
   }
 
   /* ---------- Kunden zusammenbauen ---------- */
@@ -312,5 +312,18 @@
     });
   }
 
-  window.SFKunden = { liste: liste, karte: karte, _bauen: bauen };
+  /* Aus einer Anfrage direkt zur Karteikarte: SFKunden.oeffne({ mail, tel, name }) */
+  var STAND = 0;
+  function oeffne(w) {
+    var nb = document.querySelector('#side button[data-id="kunden"]');
+    [].forEach.call(document.querySelectorAll('#side button'), function (y) { y.classList.toggle('on', y === nb); });
+    try { history.replaceState(null, '', '#kunden'); } catch (x) { }
+    var id = schluessel(w && w.mail, w && w.tel, w && w.name);
+    var weiter = function () { if (KUNDEN.some(function (k) { return k.id === id; })) karte(id); else zeichneListe(); };
+    if (KUNDEN.length && Date.now() - STAND < 60000) { weiter(); return Promise.resolve(); }
+    R().laden(true, 'Kundenkarte wird geöffnet …');
+    return laden().then(function () { R().laden(false); weiter(); }).catch(function () { R().laden(false); liste(); });
+  }
+
+  window.SFKunden = { liste: liste, karte: karte, oeffne: oeffne, _bauen: bauen };
 })();
