@@ -3,16 +3,6 @@
   "schlusssatz": "Ich freue mich auf diese süßen Sonntagnachmittage.",
   "orte": [
     {
-      "name": "Kaffee-Finkerl",
-      "beschreibung": "Mit meiner Kuchenvitrine beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
-      "termine": [
-        {
-          "datum": "2026-11-15",
-          "anzeige": "So, 15. November"
-        }
-      ]
-    },
-    {
       "name": "Adventmarkt beim Oberlaaer Dorf-Wirt",
       "beschreibung": "Sa 11 bis 20 Uhr · So 10 bis 19 Uhr",
       "termine": [
@@ -23,6 +13,16 @@
         {
           "datum": "2026-11-22",
           "anzeige": "So, 22. November"
+        }
+      ]
+    },
+    {
+      "name": "Kaffee-Finkerl",
+      "beschreibung": "Mit meiner Kuchenvitrine beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
+      "termine": [
+        {
+          "datum": "2026-11-29",
+          "anzeige": "So, 29. November"
         }
       ]
     },
