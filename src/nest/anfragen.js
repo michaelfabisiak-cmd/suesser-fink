@@ -68,7 +68,32 @@
     if (w.length < 2 || /\d/.test(w) || (/^[A-ZÄÖÜ]{2,5}$/.test(w) && (!laut || w.length <= 3))) return '';
     return w.split('-').map(function (x) { return x.charAt(0).toUpperCase() + (x === x.toUpperCase() || x === x.toLowerCase() ? x.slice(1).toLowerCase() : x.slice(1)); }).join('-');
   }
-  function hallo(v) { return v ? 'Hallo ' + v + ',' : 'Guten Tag,'; }
+  /* Anrede: Standard „Sie“ (Guten Tag + voller Name), „Du“ nur, wenn Anjuta es bei der Kundin eingestellt hat.
+     Gleiche Logik wie sfNameFuerSie()/sfAnredeZeile() im Anfragen-Script. */
+  function nameFuerSie(n) {
+    n = String(n || '').replace(/\s+/g, ' ').trim();
+    if (!n || n.indexOf('@') >= 0) return '';
+    if (/(^|[\s,.&(])(gmbh|ges\.?\s?m\.?\s?b\.?\s?h|kg|og|ag|e\.\s?u\.?|gbr|ltd|inc|co|firma|fa|vertrieb\w*|handel\w*|holding|verein|gruppe|team|services?|agentur|kanzlei|praxis|ordination|hotel|restaurant|gasthaus|caf[eé]|schule|kindergarten|magistrat|gemeinde|pfarre|familie|fam)(?=[\s,.&)]|$)/i.test(n)) return '';
+    if (n.split(' ').filter(function (w) { return /[a-zäöüß]{2,}/i.test(w); }).length < 2) return '';
+    if (n === n.toUpperCase() || n === n.toLowerCase()) n = n.toLowerCase().replace(/(^|[\s-])([a-zäöüß])/g, function (m, a, b) { return a + b.toUpperCase(); });
+    return n;
+  }
+  function hallo(a) {
+    if (a.du) return a.vorname ? 'Hallo ' + a.vorname + ',' : 'Hallo,';
+    var n = nameFuerSie(a.name); return n ? 'Guten Tag ' + n + ',' : 'Guten Tag,';
+  }
+  function istDu(w) { return String(w || '').trim().toLowerCase() === 'du'; }
+  /* Gilt die Anrede einer Kundin, gilt sie für alle ihre Anfragen (gleiche E-Mail, sonst gleiche Telefonnummer). */
+  function gleicheKundin(x, a) {
+    var m1 = String(x.mail || '').toLowerCase(), m2 = String(a.mail || '').toLowerCase();
+    if (m1 && m2) return m1 === m2;
+    var t1 = String(x.tel || '').replace(/\D/g, ''), t2 = String(a.tel || '').replace(/\D/g, '');
+    return !!t1 && t1 === t2 && String(x.name).toLowerCase() === String(a.name).toLowerCase();
+  }
+  function grussHinweis(du) { return du ? 'Darunter kommt automatisch dein Foto mit „Deine Anjuta“.' : 'Darunter kommt automatisch dein Foto mit „Herzliche Grüße, Anjuta Fink“.'; }
+  function anredeSchalter(du) {
+    return '<div class="zf-anrede" role="group" aria-label="Anrede"><span>Anrede</span><button type="button" data-an="Sie" class="' + (du ? '' : 'on') + '">Sie</button><button type="button" data-an="Du" class="' + (du ? 'on' : '') + '">Du</button></div>';
+  }
   function norm(r) {
     var tag = r['Termin (Datum)'] ? new Date(r['Termin (Datum)']) : null;
     var name = String(r['Name'] || '');
@@ -82,7 +107,9 @@
       eingang: r['Eingang'] ? new Date(r['Eingang']) : null, danke: r['Danke-Mail'] ? new Date(r['Danke-Mail']) : null,
       rueckfrage: r['Rückfrage am'] ? new Date(r['Rückfrage am']) : null, bestaetigt: r['Bestätigt am'] ? new Date(r['Bestätigt am']) : null,
       rechnung: r['Rechnung'] || '', abgeholt: r['Abgeholt'] === true, bezahlt: r['Bezahlt'] === true, notiz: r['Notiz'] || '',
-      verlauf: String(r['Mail-Verlauf'] || '').split(',').filter(Boolean)
+      verlauf: String(r['Mail-Verlauf'] || '').split(',').filter(Boolean),
+      du: istDu(r['Anrede']), bba: String(r['Zahlung'] || '').toUpperCase() === 'BBA',
+      posRoh: String(r['Positionen'] || '').split('\n').filter(Boolean).map(function (p) { return p.replace(/^\d+\.\s*/, ''); })
     };
   }
   function tagLang(d) { return d ? WT[d.getDay()] + ', ' + d.getDate() + '. ' + MLANG[d.getMonth()] : ''; }
@@ -144,7 +171,7 @@
         '<div class="zf-dat">' + (a.tag ? '<b>' + a.tag.getDate() + '</b><span>' + M[a.tag.getMonth()] + '</span>' : '<b>?</b>') + '</div>' +
         '<div class="zf-mitte"><div class="zf-t">' + esc(a.name) + (a.anlass ? ' · ' + esc(a.anlass) : '') + '</div>' +
         '<div class="zf-m">' + esc(a.pos.join(', ')) + '</div>' +
-        '<div class="zf-m">' + esc(a.uebergabe + (a.zeit ? ', ' + a.zeit : '')) + (a.foto ? ' · 📎 Foto' : '') + '</div></div>' +
+        '<div class="zf-m">' + esc(a.uebergabe + (a.zeit ? ', ' + a.zeit : '')) + (a.foto ? ' · 📎 Foto' : '') + (a.bba ? ' · <span class="zf-bba">BBA</span>' : '') + '</div></div>' +
         '<div class="zf-re"><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span><span class="zf-preis">' + esc(a.richt) + '</span><small>' + esc(a.nr) + ' · ' + esc(vor(a.eingang)) + '</small></div></button>';
     });
     if (!l.length) h += '<div class="card zf-leer">Hier ist gerade nichts. 🎉</div>';
@@ -156,22 +183,35 @@
   }
 
   /* ---------- Vorlagen ---------- */
+  function terminZeile(a) {
+    return a.uebergabe === 'Lieferung' ? 'Lieferung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + (a.adresse ? '\n' + a.adresse : '')
+      : 'Abholung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + '\nHintere Liesingbachstraße 25, 1100 Wien';
+  }
+  var FIX = { du: ['Damit ist deine Bestellung fix.', 'Deine Rechnung findest du im Anhang. Damit ist deine Bestellung fix.'],
+    sie: ['Damit ist Ihre Bestellung fix.', 'Ihre Rechnung finden Sie im Anhang. Damit ist Ihre Bestellung fix.'] };
   var VORL = {
     bestaetigen: function (a, mitRechnung) {
-      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage! Sehr gerne backe ich ' + (a.anlass && a.anlass !== 'Einfach so' ? 'für den Anlass „' + a.anlass + '“' : 'für dich') + '.\n\n' +
-        a.pos.map(function (p) { return '· ' + p; }).join('\n') + '\n\n' +
-        (a.uebergabe === 'Lieferung' ? 'Lieferung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + (a.adresse ? '\n' + a.adresse : '')
-          : 'Abholung: ' + tagLang(a.tag) + (a.zeit ? ', ' + a.zeit : '') + '\nHintere Liesingbachstraße 25, 1100 Wien') + '\n\n' +
-        (mitRechnung ? 'Deine Rechnung findest du im Anhang. Damit ist deine Bestellung fix.' : 'Damit ist deine Bestellung fix.') + ' Ich freu mich schon!';
+      var f = FIX[a.du ? 'du' : 'sie'], bba = a.bba ? (a.du ? '\n\nBezahlt wird bei der Abholung.' : '\n\nBezahlt wird bequem bei der Abholung.') : '';
+      if (a.du) return hallo(a) + '\n\nvielen Dank für deine Anfrage! Sehr gerne backe ich ' + (a.anlass && a.anlass !== 'Einfach so' ? 'für den Anlass „' + a.anlass + '“' : 'für dich') + '.\n\n' +
+        a.pos.map(function (p) { return '· ' + p; }).join('\n') + '\n\n' + terminZeile(a) + bba + '\n\n' + (mitRechnung ? f[1] : f[0]) + ' Ich freu mich schon!';
+      return hallo(a) + '\n\nvielen Dank für Ihre Anfrage! Sehr gerne backe ich ' + (a.anlass && a.anlass !== 'Einfach so' ? 'für den Anlass „' + a.anlass + '“' : 'für Sie') + '.\n\n' +
+        a.pos.map(function (p) { return '· ' + p; }).join('\n') + '\n\n' + terminZeile(a) + bba + '\n\n' + (mitRechnung ? f[1] : f[0]) + ' Ich freue mich schon!';
     },
     rueckfrage: function (a) {
-      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage! Bevor ich dir alles fix bestätige, habe ich noch eine kurze Frage:\n\n\n\nAntworte mir einfach auf diese Mail oder ruf mich an: 0677 620 84 787.';
+      return a.du ? hallo(a) + '\n\nvielen Dank für deine Anfrage! Bevor ich dir alles fix bestätige, habe ich noch eine kurze Frage:\n\n\n\nAntworte mir einfach auf diese Mail oder ruf mich an: 0677 620 84 787.'
+        : hallo(a) + '\n\nvielen Dank für Ihre Anfrage! Bevor ich Ihnen alles fix bestätige, habe ich noch eine kurze Frage:\n\n\n\nAntworten Sie mir gerne auf diese Mail oder rufen Sie mich an: 0677 620 84 787.';
     },
     absagen: function (a) {
-      return hallo(a.vorname) + '\n\nvielen Dank für deine Anfrage, ich hab mich sehr darüber gefreut. Leider bin ich am ' + tagLang(a.tag) + ' schon ausgebucht und kann dir deine Bestellung an diesem Tag nicht zusagen.\n\nWürde dir ein anderer Tag passen? Dann schreib mir einfach, ich schau gerne nach.';
+      return a.du ? hallo(a) + '\n\nvielen Dank für deine Anfrage, ich hab mich sehr darüber gefreut. Leider bin ich am ' + tagLang(a.tag) + ' schon ausgebucht und kann dir deine Bestellung an diesem Tag nicht zusagen.\n\nWürde dir ein anderer Tag passen? Dann schreib mir einfach, ich schau gerne nach.'
+        : hallo(a) + '\n\nvielen Dank für Ihre Anfrage, ich habe mich sehr darüber gefreut. Leider bin ich am ' + tagLang(a.tag) + ' schon ausgebucht und kann Ihnen Ihre Bestellung an diesem Tag nicht zusagen.\n\nWürde Ihnen ein anderer Tag passen? Dann schreiben Sie mir gerne, ich sehe sehr gerne nach.';
     }
   };
-  var FRAGEN = ['Wie viele Personen sollen satt werden?', 'Welche Aufschrift wünschst du dir?', 'Gibt es Allergien oder Unverträglichkeiten?', 'Passt dir auch eine andere Uhrzeit?', 'Hast du ein Beispielfoto für mich?'];
+  var FRAGEN_DU = ['Wie viele Personen sollen satt werden?', 'Welche Aufschrift wünschst du dir?', 'Gibt es Allergien oder Unverträglichkeiten?', 'Passt dir auch eine andere Uhrzeit?', 'Hast du ein Beispielfoto für mich?'];
+  var FRAGEN_SIE = ['Wie viele Personen sollen satt werden?', 'Welche Aufschrift wünschen Sie sich?', 'Gibt es Allergien oder Unverträglichkeiten?', 'Passt Ihnen auch eine andere Uhrzeit?', 'Haben Sie ein Beispielfoto für mich?'];
+  function betreffVorlage(t, a) {
+    var d = a.du ? ['Deine Bestellung ist fix · ', 'Kurze Frage zu deiner Anfrage · ', 'Deine Anfrage bei Süßer Fink · '] : ['Ihre Bestellung ist fix · ', 'Kurze Frage zu Ihrer Anfrage · ', 'Ihre Anfrage bei Süßer Fink · '];
+    return (t === 'bestaetigen' ? d[0] : t === 'rueckfrage' ? d[1] : d[2]) + (a.tag ? tagLang(a.tag) : a.terminText);
+  }
 
   /* ---------- Detail ---------- */
   function detail(nr) {
@@ -186,7 +226,8 @@
     if (a.bestaetigt && !direktBestaetigt) verlauf.push('✓ Bestätigung verschickt (' + uhr(a.bestaetigt) + ')');
     var gmail = a.mail ? 'https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(a.mail) : '';
     var tel = a.tel.replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '43').replace(/^\+/, '');
-    var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfZurueck">← Zurück</button><h1>' + esc(a.name) + '</h1><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span><small>' + esc(a.nr) + '</small></div>' +
+    var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfZurueck">← Zurück</button><h1>' + esc(a.name) + '</h1><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span>' + (a.bba ? '<span class="zf-pill zf-bba">BBA · Bezahlung bei Abholung</span>' : '') + '<small>' + esc(a.nr) + '</small>' +
+      (a.status !== 'Storniert' ? '<button class="btn btn-sec btn-klein zf-bearb" id="zfBearb">✏️ Bestellung ändern</button>' : '') + '</div>' +
       '<div class="zf-det"><div class="card">' +
       (verlauf.length ? '<div class="zf-auto">' + verlauf.map(esc).join('<br>') + '</div>' : '') +
       '<ul class="zf-zeilen"><li><span>Termin</span><b>' + esc(a.terminText || tagLang(a.tag)) + '</b></li><li><span>' + esc(a.uebergabe) + '</span><b>' + esc(a.zeit || '–') + '</b></li>' +
@@ -203,15 +244,16 @@
       (window.SFKunden ? '<button class="btn btn-sec btn-klein" id="zfKunde">👤 Kundenkarte</button>' : '') +
       (a.rechnung ? '<a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="' + esc(a.rechnung) + '">🧾 Rechnung</a>' : '') + '</div>' +
       ((a.status === 'Bestätigt' || a.status === 'Abgeholt') ? '<div class="zf-haken"><label class="zf-sw"><input type="checkbox" id="zfAbgeholt"' + (a.abgeholt ? ' checked' : '') + '> ' + (a.uebergabe === 'Lieferung' ? 'Geliefert' : 'Abgeholt') + '</label><label class="zf-sw"><input type="checkbox" id="zfBezahlt"' + (a.bezahlt ? ' checked' : '') + '> Bezahlt</label></div>' : '') +
+      (a.status !== 'Storniert' ? '<div class="zf-bbazeile"><label class="zf-sw"><input type="checkbox" id="zfBBA"' + (a.bba ? ' checked' : '') + '> 💶 Bezahlung bei Abholung (BBA)</label><small>Kein Rechnungsversand, die Kundin zahlt bar oder mit Karte beim Abholen.</small></div>' : '') +
       '<label class="zf-l" for="zfNotiz">Notiz für dich</label><textarea id="zfNotiz" class="zf-notiz" placeholder="z. B. Aufschrift in Gold, Kerze mitgeben …">' + esc(a.notiz) + '</textarea>' +
       '</div>';
 
     // Antwort-Karte
-    h += '<div class="card"><b>Antworten</b><div class="zf-akt"><button data-a="bestaetigen">Bestätigen</button><button data-a="rueckfrage">Rückfrage</button><button data-a="absagen">Absagen</button></div>' +
+    h += '<div class="card"><div class="zf-antkopf"><b>Antworten</b>' + anredeSchalter(a.du) + '</div><div class="zf-akt"><button data-a="bestaetigen">Bestätigen</button><button data-a="rueckfrage">Rückfrage</button><button data-a="absagen">Absagen</button></div>' +
       '<div id="zfFragen" class="zf-fragen"></div>' +
       '<label class="zf-l" for="zfBetr">Betreff</label><input type="text" id="zfBetr">' +
       '<label class="zf-l" for="zfTxt">Nachricht <span>(fertig ausgefüllt, du kannst alles ändern)</span></label><textarea id="zfTxt"></textarea>' +
-      '<p class="zf-gruss">Darunter kommt automatisch dein Foto mit „Deine Anjuta“.</p>' +
+      '<p class="zf-gruss" id="zfGrussH">' + esc(grussHinweis(a.du)) + '</p>' +
       '<div id="zfRechBox" class="zf-rech"><label class="zf-l">Rechnung anhängen <span>(PDF aus deiner Kassa)</span></label>' +
       '<label class="zf-drop" id="zfDrop"><input type="file" id="zfRech" accept="application/pdf,image/*"><span id="zfRechTxt">📄 PDF auswählen oder hierher ziehen</span></label></div>' +
       '<label class="zf-sw" id="zfKal"><input type="checkbox" id="zfKalBox" checked> In meinen Google Kalender eintragen</label>' +
@@ -226,13 +268,14 @@
       art = t;
       [].forEach.call(document.querySelectorAll('.zf-akt button'), function (b) { b.classList.toggle('on', b.dataset.a === t); });
       $('zfTxt').value = VORL[t](a, !!rech);
-      $('zfBetr').value = (t === 'bestaetigen' ? 'Deine Bestellung ist fix · ' : t === 'rueckfrage' ? 'Kurze Frage zu deiner Anfrage · ' : 'Deine Anfrage bei Süßer Fink · ') + (a.tag ? tagLang(a.tag) : a.terminText);
+      $('zfBetr').value = betreffVorlage(t, a);
+      var FRAGEN = a.du ? FRAGEN_DU : FRAGEN_SIE; $('zfGrussH').textContent = grussHinweis(a.du);
       $('zfRechBox').style.display = t === 'bestaetigen' ? '' : 'none';
       $('zfKal').style.display = t === 'bestaetigen' ? '' : 'none';
       $('zfFragen').innerHTML = t === 'rueckfrage' ? '<span>Schnell einfügen:</span>' + FRAGEN.map(function (f, i) { return '<button data-i="' + i + '">' + esc(f) + '</button>'; }).join('') : '';
       [].forEach.call(document.querySelectorAll('#zfFragen button'), function (b) {
         b.onclick = function () {
-          var ta = $('zfTxt'), f = FRAGEN[+b.dataset.i], v = ta.value, mark = 'eine kurze Frage:\n\n', i = v.indexOf(mark);
+          var ta = $('zfTxt'), f = (a.du ? FRAGEN_DU : FRAGEN_SIE)[+b.dataset.i], v = ta.value, mark = 'eine kurze Frage:\n\n', i = v.indexOf(mark);
           if (i > -1) { var p = i + mark.length; ta.value = v.slice(0, p) + collect(v.slice(p), f); }
           else ta.value = v + '\n· ' + f;
           b.disabled = true;
@@ -253,7 +296,7 @@
         rech = { name: file.name, typ: file.type || 'application/pdf', daten: String(r.result).split(',')[1] };
         $('zfRechTxt').innerHTML = '✓ <b>' + esc(file.name) + '</b> · <u>andere wählen</u>';
         $('zfDrop').classList.add('ok');
-        if (art === 'bestaetigen') { var t = $('zfTxt').value; $('zfTxt').value = t.replace('Damit ist deine Bestellung fix.', 'Deine Rechnung findest du im Anhang. Damit ist deine Bestellung fix.'); $('zfSend').textContent = 'Bestätigung mit Rechnung senden'; }
+        if (art === 'bestaetigen') { var t = $('zfTxt').value, fx = FIX[a.du ? 'du' : 'sie']; if (t.indexOf(fx[1]) < 0) $('zfTxt').value = t.replace(fx[0], fx[1]); $('zfSend').textContent = 'Bestätigung mit Rechnung senden'; }
       };
       r.readAsDataURL(file);
     }
@@ -273,7 +316,7 @@
       R().frage(frageTxt, 'Senden', 'Abbrechen').then(function (ok) {
         if (!ok) return;
         R().laden(true, 'Wird verschickt …');
-        aktion({ aktion: art, nr: a.nr, betreff: $('zfBetr').value.trim(), text: txt, rechnung: art === 'bestaetigen' ? rech : null, kalender: art === 'bestaetigen' && $('zfKalBox').checked })
+        aktion({ aktion: art, nr: a.nr, anrede: a.du ? 'Du' : 'Sie', betreff: $('zfBetr').value.trim(), text: txt, rechnung: art === 'bestaetigen' ? rech : null, kalender: art === 'bestaetigen' && $('zfKalBox').checked })
           .then(function (r) {
             R().laden(false);
             if (!r || !r.ok) { R().toast('Das hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
@@ -288,8 +331,79 @@
     function still(obj, ok) { aktion(obj).then(function (r) { if (r && r.ok) { R().toast(ok); } else R().toast('Speichern hat nicht geklappt.', true); }); }
     if ($('zfAbgeholt')) $('zfAbgeholt').onchange = function () { var v = this.checked; a.abgeholt = v; a.status = v ? 'Abgeholt' : 'Bestätigt'; still({ aktion: 'status', nr: a.nr, status: a.status }, v ? 'Als erledigt markiert ✓' : 'Wieder offen'); };
     if ($('zfBezahlt')) $('zfBezahlt').onchange = function () { var v = this.checked; a.bezahlt = v; still({ aktion: 'bezahlt', nr: a.nr, wert: v }, v ? 'Als bezahlt markiert ✓' : 'Bezahlt entfernt'); };
+    if ($('zfBBA')) $('zfBBA').onchange = function () {
+      var v = this.checked; a.bba = v;
+      still({ aktion: 'zahlung', nr: a.nr, wert: v ? 'BBA' : '' }, v ? 'Bezahlung bei Abholung vermerkt ✓' : 'BBA entfernt');
+      detail(a.nr);
+    };
+    [].forEach.call(document.querySelectorAll('.zf-anrede button'), function (b) {
+      b.onclick = function () {
+        var du = b.dataset.an === 'Du'; if (du === a.du) return;
+        var vorher = $('zfTxt').value, war = VORL[art](a, !!rech);
+        DATEN.forEach(function (x) { if (x === a || gleicheKundin(x, a)) x.du = du; });
+        [].forEach.call(document.querySelectorAll('.zf-anrede button'), function (y) { y.classList.toggle('on', y === b); });
+        if (vorher.trim() === war.trim() || vorher.trim() === '') setz(art);
+        else { R().toast(du ? 'Ab jetzt per Du. Dein geänderter Text bleibt, bitte Anrede im Text selbst anpassen.' : 'Ab jetzt per Sie. Dein geänderter Text bleibt, bitte Anrede im Text selbst anpassen.'); $('zfBetr').value = betreffVorlage(art, a); $('zfGrussH').textContent = grussHinweis(a.du); }
+        aktion({ aktion: 'anrede', nr: a.nr, mail: a.mail, tel: a.tel, name: a.name, wert: du ? 'Du' : 'Sie' }).then(function (r) {
+          if (r && r.ok) R().toast(du ? 'Gemerkt: ' + (a.vorname || a.name) + ' wird ab jetzt geduzt ✓' : 'Gemerkt: ' + a.name + ' wird ab jetzt gesiezt ✓'); else R().toast('Anrede konnte nicht gespeichert werden.', true);
+        });
+      };
+    });
+    if ($('zfBearb')) $('zfBearb').onclick = function () { bearbeiten(a); };
     var nt = null;
     $('zfNotiz').oninput = function () { var v = this.value; clearTimeout(nt); nt = setTimeout(function () { a.notiz = v; still({ aktion: 'notiz', nr: a.nr, text: v }, 'Notiz gespeichert'); }, 1200); };
+  }
+
+  /* ---------- Bestellung nachträglich ändern ---------- */
+  function iso(d) { return d ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') : ''; }
+  function bearbeiten(a) {
+    var feld = function (id, label, wert, art, extra) {
+      return '<label class="zf-l" for="' + id + '">' + label + '</label>' + (art === 'area'
+        ? '<textarea id="' + id + '" rows="' + (extra || 3) + '">' + esc(wert) + '</textarea>'
+        : '<input type="' + (art || 'text') + '" id="' + id + '" value="' + esc(wert) + '"' + (extra || '') + '>');
+    };
+    var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfBZurueck">← Zurück</button><h1>Bestellung ändern</h1><small>' + esc(a.nr) + ' · ' + esc(a.name) + '</small></div>' +
+      '<div class="card zf-bform"><p class="zf-sub">Änder einfach, was nicht mehr stimmt, und tipp auf „Speichern“. Die Kundin bekommt <b>keine</b> Mail. ' +
+      (a.status === 'Bestätigt' ? 'Steht die Bestellung in deinem Google Kalender, wird der Termin automatisch mitverschoben.' : '') + '</p>' +
+      '<div class="zf-bgrid">' +
+      '<div>' + feld('bfDatum', 'Datum', iso(a.tag), 'date') + '</div>' +
+      '<div>' + feld('bfZeit', 'Uhrzeit', a.zeit, 'text', ' placeholder="z. B. 15:30–16:00 Uhr" list="bfZeiten"') + '<datalist id="bfZeiten">' +
+        ['9:00–9:30 Uhr', '9:30–10:00 Uhr', '10:00–10:30 Uhr', '10:30–11:00 Uhr', '15:00–15:30 Uhr', '15:30–16:00 Uhr', '16:00–16:30 Uhr', '16:30–17:00 Uhr', '17:00–17:30 Uhr', '17:30–18:00 Uhr'].map(function (z) { return '<option value="' + z + '">'; }).join('') + '</datalist></div>' +
+      '</div>' +
+      '<label class="zf-l">Übergabe</label><div class="zf-akt" id="bfUeb"><button type="button" data-u="Abholung" class="' + (a.uebergabe !== 'Lieferung' ? 'on' : '') + '">Abholung</button><button type="button" data-u="Lieferung" class="' + (a.uebergabe === 'Lieferung' ? 'on' : '') + '">Lieferung</button></div>' +
+      '<div id="bfAdrBox"' + (a.uebergabe === 'Lieferung' ? '' : ' style="display:none"') + '>' + feld('bfAdr', 'Lieferadresse', a.adresse) + '</div>' +
+      feld('bfPos', 'Was wird gebacken? <span>(eine Zeile pro Position)</span>', a.posRoh.join('\n'), 'area', Math.max(3, a.posRoh.length + 1)) +
+      '<div class="zf-bgrid"><div>' + feld('bfAnlass', 'Anlass', a.anlass) + '</div><div>' + feld('bfPers', 'Personen', a.personen) + '</div><div>' + feld('bfBetrag', 'Betrag in €', a.betrag === '' || a.betrag == null ? '' : String(a.betrag).replace('.', ','), 'text', ' inputmode="decimal" placeholder="z. B. 49,50"') + '</div></div>' +
+      feld('bfNachr', 'Wünsche, Allergien, Hinweise der Kundin', a.nachricht, 'area', 2) +
+      '<details class="zf-bmehr"><summary>Kontaktdaten der Kundin ändern</summary>' +
+      feld('bfName', 'Name', a.name) + feld('bfTel', 'Telefon', a.tel, 'tel') + feld('bfMail', 'E-Mail', a.mail, 'email') + '</details>' +
+      '<div class="zf-senden"><button class="btn btn-sec" id="bfAbbr">Abbrechen</button><button class="btn btn-acc" id="bfSpeichern">Speichern</button></div></div></div>';
+    $('main').innerHTML = h; window.scrollTo(0, 0);
+    brot([['Anfragen', 'anfragen'], a.name, 'Ändern']);
+    var ueb = a.uebergabe === 'Lieferung' ? 'Lieferung' : 'Abholung';
+    [].forEach.call(document.querySelectorAll('#bfUeb button'), function (b) {
+      b.onclick = function () { ueb = b.dataset.u; [].forEach.call(document.querySelectorAll('#bfUeb button'), function (y) { y.classList.toggle('on', y === b); }); $('bfAdrBox').style.display = ueb === 'Lieferung' ? '' : 'none'; };
+    });
+    $('zfBZurueck').onclick = $('bfAbbr').onclick = function () { detail(a.nr); };
+    $('bfSpeichern').onclick = function () {
+      var betrag = $('bfBetrag').value.trim().replace(/[€\s]/g, '').replace(',', '.');
+      if (betrag && isNaN(Number(betrag))) { R().toast('Beim Betrag bitte nur eine Zahl eingeben, z. B. 49,50.', true); return; }
+      var pos = $('bfPos').value.split('\n').map(function (z) { return z.trim(); }).filter(Boolean);
+      if (!pos.length) { R().toast('Bitte mindestens eine Position eintragen.', true); return; }
+      var felder = {
+        'Uhrzeit': $('bfZeit').value.trim(), 'Übergabe': ueb, 'Lieferadresse': ueb === 'Lieferung' ? $('bfAdr').value.trim() : '',
+        'Positionen': pos.join('\n'), 'Anlass': $('bfAnlass').value.trim(), 'Personen': $('bfPers').value.trim(), 'Betrag €': betrag,
+        'Nachricht': $('bfNachr').value.trim(), 'Name': $('bfName').value.trim() || a.name, 'Telefon': $('bfTel').value.trim(), 'E-Mail': $('bfMail').value.trim()
+      };
+      R().laden(true, 'Wird gespeichert …');
+      aktion({ aktion: 'aendern', nr: a.nr, termin: $('bfDatum').value, felder: felder }).then(function (r) {
+        R().laden(false);
+        if (!r || !r.ok) { R().toast('Speichern hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
+        if (!r.geaendert || !r.geaendert.length) { R().toast('Es war nichts geändert.'); detail(a.nr); return; }
+        R().toast('Gespeichert ✓' + (r.kalender === 'verschoben' ? ' Der Termin im Kalender ist mitgezogen.' : r.kalender === 'fehler' ? ' Den Kalendertermin bitte selbst anpassen.' : ''), r.kalender === 'fehler');
+        holen().then(function () { detail(a.nr); });
+      }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte Seite neu laden und prüfen, ob die Änderung da ist.', true); });
+    };
   }
 
   /* ---------- Diese Woche ---------- */
@@ -308,7 +422,7 @@
         h += '<div class="card zf-tag"><h3>' + (i === 0 ? 'Heute' : i === 1 ? 'Morgen' : WT[t.getDay()]) + ' <small>' + t.getDate() + '. ' + M[t.getMonth()] + '</small></h3>' +
           (l.length ? l.map(function (a) {
             var fest = a.status === 'Bestätigt' || a.status === 'Abgeholt';
-            return '<div class="zf-wk' + (fest ? '' : ' blass') + (a.abgeholt ? ' fertig' : '') + '" data-nr="' + esc(a.nr) + '"><span class="z">' + esc(a.uebergabe + (a.zeit ? ' · ' + a.zeit : '')) + '</span><b>' + esc(a.pos.join(', ')) + '</b><small>' + esc(a.name + (a.tel ? ' · ' + a.tel : '')) + '</small>' + (fest ? '' : '<small>noch nicht bestätigt</small>') + (a.abgeholt ? '<small>✓ erledigt</small>' : '') + '</div>';
+            return '<div class="zf-wk' + (fest ? '' : ' blass') + (a.abgeholt ? ' fertig' : '') + '" data-nr="' + esc(a.nr) + '"><span class="z">' + esc(a.uebergabe + (a.zeit ? ' · ' + a.zeit : '')) + '</span><b>' + esc(a.pos.join(', ')) + '</b><small>' + esc(a.name + (a.tel ? ' · ' + a.tel : '')) + '</small>' + (a.bba ? '<small class="zf-bba">💶 BBA, bei Abholung kassieren</small>' : '') + (fest ? '' : '<small>noch nicht bestätigt</small>') + (a.abgeholt ? '<small>✓ erledigt</small>' : '') + '</div>';
           }).join('') : '<p class="zf-leer2">Nichts geplant</p>') + '</div>';
       }
       main.innerHTML = h + '</div></div>';
@@ -377,7 +491,7 @@
     heute.forEach(function (a) {
       var z = String(a.zeit).replace(/\s*Uhr/, '').replace(/:00/g, '');
       h += '<div class="zf-heute' + (a.abgeholt ? ' fertig' : '') + '"><div class="zf-uhr"><b>' + esc(z.split(/[–-]/)[0] || '–') + '</b><span>Uhr</span></div>' +
-        '<div><b>' + esc(a.pos.join(', ')) + '</b><small>' + esc(a.uebergabe + ' · ' + a.name + (a.tel ? ' · ' + a.tel : '')) + '</small>' +
+        '<div><b>' + esc(a.pos.join(', ')) + '</b><small>' + esc(a.uebergabe + ' · ' + a.name + (a.tel ? ' · ' + a.tel : '')) + '</small>' + (a.bba ? '<span class="zf-bba">💶 BBA, bei Abholung kassieren</span>' : '') +
         (a.nachricht && /allerg|nuss|nüsse|gluten|laktose|ohne/i.test(a.nachricht) ? '<span class="zf-allergie">⚠ ' + esc(a.nachricht.slice(0, 60)) + '</span>' : '') + '</div>' +
         '<button class="btn btn-sec btn-klein" data-ab="' + esc(a.nr) + '">' + (a.abgeholt ? '✓ Erledigt' : (a.uebergabe === 'Lieferung' ? 'Geliefert' : 'Abgeholt')) + '</button></div>';
     });
@@ -455,7 +569,7 @@
         NACHR = (j.nachrichten || []).map(function (r) {
           return { zeile: r._zeile, eingang: r['Eingang'] ? new Date(r['Eingang']) : null, status: r['Status'] || 'Neu', name: r['Name'] || '',
             vorname: vornameAus(r['Name']), mail: r['E-Mail'] || '', tel: (function (t) { t = String(t || ''); return /^[1-9]\d{6,}$/.test(t) ? '0' + t : t; })(r['Telefon']),
-            betreff: r['Betreff'] || '', text: r['Nachricht'] || '', notiz: r['Notiz'] || '' };
+            betreff: r['Betreff'] || '', text: r['Nachricht'] || '', notiz: r['Notiz'] || '', du: false };
         }).sort(function (a, b) { return (b.eingang || 0) - (a.eingang || 0); });
         nbadge(); return NACHR;
       });
@@ -499,6 +613,8 @@
   }
   function nachricht(zeile) {
     var m = NACHR.filter(function (x) { return x.zeile === zeile; })[0]; if (!m) return;
+    if (DATEN.some(function (x) { return x.du && gleicheKundin(x, m); })) m.du = true;
+    var nVorlage = function () { return hallo(m) + (m.du ? '\n\nvielen Dank für deine Nachricht!\n\n' : '\n\nvielen Dank für Ihre Nachricht!\n\n'); };
     var tel = m.tel.replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '43').replace(/^\+/, '');
     var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfNZurueck">← Zurück</button><h1>' + esc(m.name) + '</h1><span class="zf-pill ' + (NSTAT[m.status] || 'p-erl') + '">' + esc(m.status) + '</span></div>' +
       '<div class="zf-det"><div class="card">' +
@@ -510,15 +626,26 @@
       (m.mail ? '<a class="btn btn-sec btn-klein" target="_blank" rel="noopener" href="https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(m.mail) + '">Mails in Gmail</a>' : '') + '</div>' +
       '<div class="zf-haken"><button class="btn btn-sec btn-klein" id="zfNErl">' + (m.status === 'Erledigt' ? 'Wieder als neu markieren' : '✓ Als erledigt markieren') + '</button></div>' +
       (m.notiz ? '<p class="zf-gruss" style="white-space:pre-line">' + esc(m.notiz) + '</p>' : '') + '</div>' +
-      '<div class="card"><b>Antworten</b>' +
-      '<label class="zf-l" for="zfNBetr">Betreff</label><input type="text" id="zfNBetr" value="' + esc('Re: ' + (m.betreff || 'Deine Nachricht an Süßer Fink')) + '">' +
-      '<label class="zf-l" for="zfNTxt">Nachricht</label><textarea id="zfNTxt">' + esc(hallo(m.vorname) + '\n\nvielen Dank für deine Nachricht!\n\n') + '</textarea>' +
-      '<p class="zf-gruss">Darunter kommt automatisch dein Foto mit „Deine Anjuta“.</p>' +
+      '<div class="card"><div class="zf-antkopf"><b>Antworten</b>' + anredeSchalter(m.du) + '</div>' +
+      '<label class="zf-l" for="zfNBetr">Betreff</label><input type="text" id="zfNBetr" value="' + esc('Re: ' + (m.betreff || (m.du ? 'Deine Nachricht an Süßer Fink' : 'Ihre Nachricht an Süßer Fink'))) + '">' +
+      '<label class="zf-l" for="zfNTxt">Nachricht</label><textarea id="zfNTxt">' + esc(nVorlage()) + '</textarea>' +
+      '<p class="zf-gruss" id="zfNGruss">' + esc(grussHinweis(m.du)) + '</p>' +
       '<div class="zf-senden"><small>Geht von office@suesser-fink.at raus, eine Kopie landet in deinem Gmail.</small><button class="btn btn-acc" id="zfNSend">Antwort senden</button></div></div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);
     brot([['Nachrichten', 'nachrichten'], m.name]);
     var ta = $('zfNTxt'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
     $('zfNZurueck').onclick = function () { brot(['Nachrichten']); zeichneNachrichten(); };
+    [].forEach.call(document.querySelectorAll('.zf-anrede button'), function (b) {
+      b.onclick = function () {
+        var du = b.dataset.an === 'Du'; if (du === m.du) return;
+        var war = nVorlage(); m.du = du;
+        [].forEach.call(document.querySelectorAll('.zf-anrede button'), function (y) { y.classList.toggle('on', y === b); });
+        if ($('zfNTxt').value.trim() === war.trim()) $('zfNTxt').value = nVorlage();
+        $('zfNGruss').textContent = grussHinweis(du);
+        DATEN.forEach(function (x) { if (gleicheKundin(x, m)) x.du = du; });
+        aktion({ aktion: 'anrede', mail: m.mail, tel: m.tel, name: m.name, wert: du ? 'Du' : 'Sie' }).then(function (r) { if (r && r.ok) R().toast(du ? 'Gemerkt: ab jetzt per Du ✓' : 'Gemerkt: ab jetzt per Sie ✓'); });
+      };
+    });
     $('zfNErl').onclick = function () {
       var neu = m.status === 'Erledigt' ? 'Neu' : 'Erledigt';
       aktion({ aktion: 'nachricht_status', zeile: m.zeile, mail: m.mail, status: neu }).then(function (r) {
@@ -530,7 +657,7 @@
       R().frage('Antwort an ' + m.mail + ' senden?', 'Senden', 'Abbrechen').then(function (ok) {
         if (!ok) return;
         R().laden(true, 'Wird verschickt …');
-        aktion({ aktion: 'nachricht_antwort', zeile: m.zeile, mail: m.mail, betreff: $('zfNBetr').value.trim(), text: txt }).then(function (r) {
+        aktion({ aktion: 'nachricht_antwort', zeile: m.zeile, mail: m.mail, anrede: m.du ? 'Du' : 'Sie', betreff: $('zfNBetr').value.trim(), text: txt }).then(function (r) {
           R().laden(false);
           if (r && r.ok) { R().toast('Antwort ist raus ✓'); NFILTER = 'Neu'; nachrichten(); } else R().toast('Hat nicht geklappt: ' + ((r && r.fehler) || ''), true);
         }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte in Gmail unter „Gesendet“ nachsehen.', true); });

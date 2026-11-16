@@ -60,7 +60,7 @@
   function neu(kunde) {
     return { kunde: { name: (kunde && kunde.name) || '', tel: (kunde && kunde.tel) || '', mail: (kunde && kunde.mail) || '' }, gewaehlt: !!(kunde && kunde.name),
       termin: '', uebergabe: 'Abholung', zeit: '', zeitFrei: '', adresse: '', pos: [], anlass: '', personen: '', nachricht: '', notiz: '',
-      quelle: 'Telefon', kalender: true, mailen: false, kat: 'Torten', offen: null, suche: '' };
+      quelle: 'Telefon', kalender: true, mailen: false, kat: 'Torten', offen: null, suche: '', bba: false, anrede: (kunde && kunde.anrede === 'Du') ? 'Du' : 'Sie' };
   }
   function summe() { return S.pos.reduce(function (s, p) { return s + p.preis * p.menge; }, 0); }
   function posText(p) {
@@ -160,6 +160,8 @@
           '<button class="be-weg" data-weg="' + i + '" title="Entfernen">×</button></li>';
       }).join('') + '</ul><div class="be-summe"><span>Summe</span><b>' + eur(summe()) + '</b></div>' : '<p class="be-leer">Noch nichts ausgewählt. Links antippen, was sie bestellt.</p>') +
       '<div class="be-optionen">' +
+      '<label class="zf-sw"><input type="checkbox" id="beBBA"' + (S.bba ? ' checked' : '') + '> 💶 Bezahlung bei Abholung (BBA)</label>' +
+      (hatMail ? '<div class="zf-anrede be-anrede" role="group" aria-label="Anrede in Mails"><span>Anrede in Mails</span><button type="button" data-an="Sie" class="' + (S.anrede === 'Du' ? '' : 'on') + '">Sie</button><button type="button" data-an="Du" class="' + (S.anrede === 'Du' ? 'on' : '') + '">Du</button></div>' : '') +
       '<label class="zf-sw"><input type="checkbox" id="beKal"' + (S.kalender && !S.mailen ? ' checked' : '') + (S.mailen ? ' disabled' : '') + '> In meinen Google Kalender eintragen</label>' +
       (hatMail ? '<label class="zf-sw"><input type="checkbox" id="beMailen"' + (S.mailen ? ' checked' : '') + '> Bestätigung per Mail an die Kundin</label>' +
         (S.mailen ? '<p class="be-hinweis">Nach dem Speichern öffnet sich die Bestellung. Dort siehst du die Mail, kannst die Rechnung anhängen und schickst sie ab.</p>' : '') : '') +
@@ -242,6 +244,8 @@
       b.onclick = function () { var x = b.dataset.sorte.split(':'), p = S.pos[+x[0]], s = x.slice(1).join(':'), i = p.sorten.indexOf(s); if (i > -1) p.sorten.splice(i, 1); else p.sorten.push(s); zeichneZus(); };
     });
     if ($('beKal')) $('beKal').onchange = function () { S.kalender = this.checked; };
+    if ($('beBBA')) $('beBBA').onchange = function () { S.bba = this.checked; };
+    [].forEach.call(m.querySelectorAll('.be-anrede button'), function (b) { b.onclick = function () { S.anrede = b.dataset.an; zeichneZus(); }; });
     if ($('beMailen')) $('beMailen').onchange = function () { S.mailen = this.checked; zeichneZus(); };
     $('beSpeichern').onclick = speichern;
   }
@@ -259,7 +263,8 @@
     aktion({
       aktion: 'anlegen', kunde: S.kunde, termin: S.termin, uebergabe: S.uebergabe, zeit: zeit, adresse: S.adresse,
       positionen: S.pos.map(posText), betrag: Math.round(summe() * 100) / 100, anlass: S.anlass, nachricht: S.nachricht, notiz: S.notiz,
-      quelle: S.quelle, status: S.mailen ? 'Neu' : 'Bestätigt', kalender: S.kalender && !S.mailen
+      quelle: S.quelle, status: S.mailen ? 'Neu' : 'Bestätigt', kalender: S.kalender && !S.mailen,
+      zahlung: S.bba ? 'BBA' : '', anrede: S.kunde.mail ? S.anrede : ''
     }).then(function (r) {
       if (!r || !r.ok) { btn.disabled = false; btn.textContent = 'Bestellung speichern'; return fehler('Hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler')); }
       R().toast(r.nr + ' ist gespeichert' + (r.kalender && r.kalender !== 'fehler' ? ' und im Kalender ✓' : ' ✓'));

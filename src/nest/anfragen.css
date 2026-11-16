@@ -143,3 +143,27 @@
 .zf-mon .breit{grid-column:1/3;background:var(--van)}.zf-mon .breit b{font-size:22px}
 @media (max-width:980px){.zf-grid{grid-template-columns:1fr}.zf-tage{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.zf-chips{grid-template-columns:1fr 1fr;width:100%}.zf-hero{padding:20px}.zf-hero h1{font-size:32px}.zf-heute{grid-template-columns:56px minmax(0,1fr)}.zf-heute .btn{grid-column:2}.zf-neu{flex-direction:column}.zf-neu-re{flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* 16.11.2026: Anrede Sie/Du, Bezahlung bei Abholung (BBA), Bestellung ändern */
+.zf-antkopf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.zf-anrede{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:99px;padding:3px;background:#fff}
+.zf-anrede span{font-size:12px;color:var(--mut);padding:0 8px 0 10px}
+.zf-anrede button{border:0;background:transparent;border-radius:99px;padding:6px 14px;font-weight:600;cursor:pointer;color:var(--mut);min-height:32px}
+.zf-anrede button.on{background:var(--acc);color:#fff}
+.zf-bba{display:inline-block;background:#fdf2e3;color:#8a5a12;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.zf-pill.zf-bba{padding:3px 10px}
+small.zf-bba,span.zf-bba{margin-top:3px}
+.zf-bbazeile{margin-top:12px;padding-top:4px}
+.zf-bbazeile .zf-sw{margin-top:6px}
+.zf-bbazeile small{display:block;color:var(--mut);font-size:12px;margin:2px 0 0 26px}
+.zf-bearb{margin-left:auto}
+.zf-bform .zf-sub{margin:0 0 6px}
+.zf-bform input,.zf-bform textarea{width:100%;box-sizing:border-box}
+.zf-bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 14px}
+.zf-bmehr{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.zf-bmehr summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.zf-bform .zf-senden{justify-content:flex-end;gap:10px}
+.be-anrede{margin:10px 0 2px}
+.kd-anrede{margin-top:8px}
+.zf-bform input[type=date],.zf-bform input[type=tel],.zf-bform input[type=email]{width:100%;border:1px solid #d4d4d8;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;min-height:42px}
+.zf-bform textarea{min-height:0}

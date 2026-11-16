@@ -94,7 +94,7 @@
         quelle: r['Quelle'] || '', manuell: r['Bestellart'] === 'Manuell', nr: r['Nr'], status: r['Status'] || 'Neu', eingang: datumAus(r['Eingang']), tag: datumAus(r['Termin (Datum)']),
         pos: pos(r['Positionen']), anlass: r['Anlass'] || '', personen: r['Personen'] || '', uebergabe: r['Übergabe'] || '',
         adresse: r['Lieferadresse'] || '', richt: typeof r['Richtpreis'] === 'number' ? eur(r['Richtpreis']) : String(r['Richtpreis'] || ''),
-        betrag: zahl(r['Betrag €']), nachricht: r['Nachricht'] || '', notiz: r['Notiz'] || '', rechnung: r['Rechnung'] || '', bezahlt: r['Bezahlt'] === true
+        betrag: zahl(r['Betrag €']), nachricht: r['Nachricht'] || '', notiz: r['Notiz'] || '', rechnung: r['Rechnung'] || '', bezahlt: r['Bezahlt'] === true, du: String(r['Anrede'] || '').toLowerCase() === 'du'
       };
       var k = kunde(r['E-Mail'], r['Telefon'], r['Name']);
       setze(k, r['Name'], r['E-Mail'], r['Telefon'], a.eingang);
@@ -114,6 +114,7 @@
       if (!k) { k = kunde(r['E-Mail'], r['Telefon'], r['Name']); setze(k, r['Name'], r['E-Mail'], r['Telefon'], datumAus(r['Erste Anfrage'])); }
       if (r['Notiz']) k.notiz = r['Notiz'];
       if (r['Quelle']) k.quelle = r['Quelle'];
+      if (r['Anrede'] !== undefined) k.anredeBlatt = String(r['Anrede'] || '');
       if (!k.tel && r['Telefon']) k.tel = tel(r['Telefon']);
     });
     return Object.keys(map).map(function (id) { return kennzahlen(map[id]); })
@@ -139,7 +140,8 @@
     k.vorlieben = vorlieben(k);
     k.hinweise = hinweise(k);
     k.anlaesse = anlaesse(k);
-    k.anrede = k.firma ? 'Sie' : 'Du';
+    /* Standard „Sie“. „Du“, wenn Anjuta es bei der Kundin eingestellt hat (Blatt „Kunden“, sonst eine Anfrage mit Anrede Du). */
+    k.anrede = k.anredeBlatt !== undefined && k.anredeBlatt !== '' ? (k.anredeBlatt.toLowerCase() === 'du' ? 'Du' : 'Sie') : (k.anfragen.some(function (a) { return a.du; }) ? 'Du' : 'Sie');
     return k;
   }
 
@@ -265,7 +267,7 @@
     verlauf.sort(function (a, b) { return (b.wann || 0) - (a.wann || 0); });
 
     var h = '<div class="zf kd"><div class="kd-kopf card"><span class="kd-av gross' + (k.firma ? ' firma' : '') + '">' + esc(initialen(k.name)) + '</span>' +
-      '<div class="kd-kopf-t"><h1>' + esc(k.name || k.mail) + '</h1><div class="kd-tags">' + abzeichen(k) + '<span class="kd-tag t-leise">Anrede: ' + k.anrede + (k.vorname ? ', „Hallo ' + esc(k.vorname) + '“' : ', „Guten Tag“') + '</span></div>' +
+      '<div class="kd-kopf-t"><h1>' + esc(k.name || k.mail) + '</h1><div class="kd-tags">' + abzeichen(k) + '</div><div class="zf-anrede kd-anrede" role="group" aria-label="Anrede in Mails"><span>Anrede in Mails</span><button type="button" data-an="Sie" class="' + (k.anrede === 'Du' ? '' : 'on') + '">Sie</button><button type="button" data-an="Du" class="' + (k.anrede === 'Du' ? 'on' : '') + '">Du</button></div>' +
       '<div class="kd-kontakt">' + (k.mail ? '<a class="btn btn-sec btn-klein" href="mailto:' + esc(k.mail) + '">✉ ' + esc(k.mail) + '</a>' : '') +
       (k.tel ? '<a class="btn btn-sec btn-klein" href="tel:' + esc(k.tel.replace(/[^\d+]/g, '')) + '">☎ ' + esc(k.tel) + '</a>' : '') +
       '<button class="btn btn-acc btn-klein" id="kdBestK">+ Bestellung eintragen</button></div></div></div>' +
@@ -306,7 +308,18 @@
     h += '</div></div></div>';
     $('main').innerHTML = h; window.scrollTo(0, 0);
     if (window.SFBrot) window.SFBrot([['Kunden', 'kunden'], k.name || k.mail]);
-    $('kdBestK').onclick = function () { window.SFBestellung.neu({ name: k.name, tel: k.tel, mail: k.mail }); };
+    $('kdBestK').onclick = function () { window.SFBestellung.neu({ name: k.name, tel: k.tel, mail: k.mail, anrede: k.anrede }); };
+    [].forEach.call(document.querySelectorAll('.kd-anrede button'), function (b) {
+      b.onclick = function () {
+        var wert = b.dataset.an; if (wert === k.anrede) return;
+        fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ aktion: 'anrede', name: k.name, mail: k.mail, tel: k.tel, wert: wert }), redirect: 'follow' })
+          .then(function (r) { return r.json(); }).then(function (r) {
+            if (r && r.ok) { k.anrede = wert; k.anredeBlatt = wert === 'Du' ? 'Du' : ''; [].forEach.call(document.querySelectorAll('.kd-anrede button'), function (y) { y.classList.toggle('on', y.dataset.an === wert); }); window.SFR.toast(wert === 'Du' ? 'Gemerkt: ab jetzt per Du ✓' : 'Gemerkt: ab jetzt per Sie ✓'); }
+            else window.SFR.toast('Anrede konnte nicht gespeichert werden.', true);
+          }).catch(function () { window.SFR.toast('Keine Verbindung.', true); });
+      };
+    });
     $('kdNotizOk').onclick = function () {
       var t = $('kdNotiz').value.trim(), b = this; b.disabled = true; $('kdNotizStatus').textContent = 'Wird gespeichert …';
       fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },

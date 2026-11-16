@@ -23,8 +23,8 @@
   function datumLang(iso) { if (!iso) return ''; var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); return wochentag(d) + ', ' + (+p[2]) + '. ' + ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][+p[1] - 1] + ' ' + p[0]; }
   function tageBis(iso) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), h = new Date(); h.setHours(0, 0, 0, 0); return Math.round((d - h) / 864e5); }
   function isoIn(t) { var d = new Date(); d.setDate(d.getDate() + t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  /* Weihnachtsbäckerei gibt es bis 6. Jänner. Ab Juli zählt der 6. Jänner des Folgejahres. */
-  function saisonEndeIso() { var h = new Date(), j = h.getMonth() >= 6 ? h.getFullYear() + 1 : h.getFullYear(); return j + '-01-06'; }
+  /* Weihnachtsbäckerei gibt es bis 31. Dezember (danach ist eine Woche zu). Ab Juli zählt der 31. Dezember dieses Jahres, davor der des Vorjahres. */
+  function saisonEndeIso() { var h = new Date(), j = h.getMonth() >= 6 ? h.getFullYear() : h.getFullYear() - 1; return j + '-12-31'; }
   function hatWeihnachtsware() { return alleItems().some(function (x) { return x.gruppe === 'kekse'; }); }
   function nachSaison(iso) { return !!iso && hatWeihnachtsware() && iso > saisonEndeIso(); }
   function jahrVon(iso) { return +String(iso).slice(0, 4); }
@@ -483,7 +483,7 @@
         (fr.length ? ' Frei wären zum Beispiel: ' + fr.map(function (x) { return '<button type="button" class="af-tagvorschlag" data-tag="' + x + '">' + esc(datumLang(x).replace(/ \d{4}$/, '')) + '</button>'; }).join(' ') : '') +
         ' Oder ruf mich an: <a href="tel:' + esc(D.site.telefonLink) + '">' + esc(D.site.telefon) + '</a></p>';
     }
-    if (nachSaison(S.termin)) return '<p class="af-info af-warn">' + s + '. Meine Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum, vielleicht hat sich der Monat oder das Jahr verschoben.</p>';
+    if (nachSaison(S.termin)) return '<p class="af-info af-warn">' + s + '. Meine Weihnachtsbäckerei gibt es nur bis 31. Dezember. Bitte prüf das Datum, vielleicht hat sich der Monat oder das Jahr verschoben.</p>';
     if (t > 730) return '<p class="af-info af-warn">' + s + '. So weit im Voraus kann ich leider noch nichts annehmen. Bitte prüf das Datum.</p>';
     if (jahrVon(S.termin) > new Date().getFullYear() && t > 45) return '<p class="af-info af-warn">' + s + '. Achtung, das ist schon ' + jahrVon(S.termin) + '. Stimmt das Datum?</p>';
     if (t > 180) return '<p class="af-info af-warn">' + s + '. Das ist noch lange hin. Stimmt das Datum?</p>';
@@ -551,7 +551,7 @@
       case 'termin':
         if (!S.termin) return 'Bitte wähl ein Datum.';
         if (tageBis(S.termin) < 1) return 'Bitte wähl ein Datum ab morgen.';
-        if (nachSaison(S.termin)) return 'Die Weihnachtsbäckerei gibt es nur bis 6. Jänner. Bitte prüf das Datum.';
+        if (nachSaison(S.termin)) return 'Die Weihnachtsbäckerei gibt es nur bis 31. Dezember. Bitte prüf das Datum.';
         if (ausgebucht(S.termin)) return 'An diesem Tag bin ich leider schon ausgebucht. Bitte wähl einen anderen Tag.';
         if (tageBis(S.termin) > 730) return 'Bitte prüf das Datum, das liegt mehr als zwei Jahre in der Zukunft.';
         if (!S.uebergabe) return 'Bitte wähl: abholen oder liefern.';
