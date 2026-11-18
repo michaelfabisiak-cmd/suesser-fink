@@ -31,6 +31,12 @@
   "ctaText": "Erzähl mir von deinem Anlass. Gemeinsam planen wir deine Wunschtorte, von der Füllung bis zum Fotodruck.",
   "bilder": [
     {
+      "datei": "/assets/img/uploads/pandora-torte-v9yx.png",
+      "kat": "geburtstag",
+      "alt": "",
+      "anlass": ""
+    },
+    {
       "datei": "/assets/img/galerie/01-geburtstag.jpg",
       "kat": "geburtstag",
       "alt": "Geburtstagstorte zum 90er mit Noten und Gartenmotiv",
