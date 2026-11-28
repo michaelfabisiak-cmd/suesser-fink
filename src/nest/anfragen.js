@@ -227,7 +227,7 @@
     var gmail = a.mail ? 'https://mail.google.com/mail/u/0/#search/' + encodeURIComponent(a.mail) : '';
     var tel = a.tel.replace(/[^\d+]/g, ''), wa = tel.replace(/^0/, '43').replace(/^\+/, '');
     var h = '<div class="zf"><div class="zf-ebar"><button class="btn btn-sec" id="zfZurueck">← Zurück</button><h1>' + esc(a.name) + '</h1><span class="zf-pill ' + s[1] + '">' + esc(s[0]) + '</span>' + (a.bba ? '<span class="zf-pill zf-bba">BBA · Bezahlung bei Abholung</span>' : '') + '<small>' + esc(a.nr) + '</small>' +
-      (a.status !== 'Storniert' ? '<button class="btn btn-sec btn-klein zf-bearb" id="zfBearb">✏️ Bestellung ändern</button>' : '') + '</div>' +
+      (a.status !== 'Storniert' ? '<button class="btn btn-sec btn-klein zf-bearb" id="zfBearb">✏️ Bestellung ändern</button>' : '') + (window.SFZettel ? '<button class="btn btn-sec btn-klein' + (a.status === 'Storniert' ? ' zf-bearb' : '') + '" id="zfDruck">🖨 Zettel drucken</button>' : '') + '</div>' +
       '<div class="zf-det"><div class="card">' +
       (verlauf.length ? '<div class="zf-auto">' + verlauf.map(esc).join('<br>') + '</div>' : '') +
       '<ul class="zf-zeilen"><li><span>Termin</span><b>' + esc(a.terminText || tagLang(a.tag)) + '</b></li><li><span>' + esc(a.uebergabe) + '</span><b>' + esc(a.zeit || '–') + '</b></li>' +
@@ -350,6 +350,7 @@
       };
     });
     if ($('zfBearb')) $('zfBearb').onclick = function () { bearbeiten(a); };
+    if ($('zfDruck')) $('zfDruck').onclick = function () { window.SFZettel.zeige([a]); };
     var nt = null;
     $('zfNotiz').oninput = function () { var v = this.value; clearTimeout(nt); nt = setTimeout(function () { a.notiz = v; still({ aktion: 'notiz', nr: a.nr, text: v }, 'Notiz gespeichert'); }, 1200); };
   }
@@ -414,7 +415,7 @@
     return holen().then(function () {
       R().laden(false);
       var heute = new Date(); heute.setHours(0, 0, 0, 0);
-      var h = '<div class="zf"><div class="zf-kopf"><div><h1>Diese Woche in der Backstube</h1><p class="zf-sub">Was wann fertig sein muss. Bestätigte Bestellungen kräftig, offene Anfragen blass.</p></div><button class="btn btn-sec btn-klein" onclick="window.print()">Drucken</button></div><div class="zf-woche">';
+      var h = '<div class="zf"><div class="zf-kopf"><div><h1>Diese Woche in der Backstube</h1><p class="zf-sub">Was wann fertig sein muss. Bestätigte Bestellungen kräftig, offene Anfragen blass.</p></div><div class="kd-knoepfe"><button class="btn btn-sec btn-klein" onclick="window.print()">Wochenplan drucken</button>' + (window.SFZettel ? '<button class="btn btn-acc btn-klein" id="zfZettelWoche">🖨 Zettel der Woche</button>' : '') + '</div></div><div class="zf-woche">';
       for (var i = 0; i < 7; i++) {
         var t = new Date(heute); t.setDate(t.getDate() + i);
         var l = DATEN.filter(function (a) { return a.tag && a.tag.toDateString() === t.toDateString() && a.status !== 'Storniert'; })
@@ -427,6 +428,12 @@
       }
       main.innerHTML = h + '</div></div>';
       [].forEach.call(document.querySelectorAll('.zf-wk'), function (x) { x.onclick = function () { detail(x.dataset.nr); }; });
+      if ($('zfZettelWoche')) $('zfZettelWoche').onclick = function () {
+        var bis = new Date(heute); bis.setDate(bis.getDate() + 7);
+        var l = DATEN.filter(function (a) { return a.tag && a.tag >= heute && a.tag < bis && a.status === 'Bestätigt'; })
+          .sort(function (a, b) { return a.tag - b.tag || String(a.zeit).localeCompare(String(b.zeit)); });
+        window.SFZettel.zeige(l, 'Zettel der Woche');
+      };
     }).catch(function (e) {
       R().laden(false);
       if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }

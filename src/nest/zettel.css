@@ -1,0 +1,79 @@
+/* Süßer Fink · Nest: Bestellzettel (A5 bzw. 2 × A5 auf A4 quer) */
+.sz-overlay{position:fixed;inset:0;z-index:200;background:rgba(40,28,24,.72);display:flex;flex-direction:column}
+.sz-leiste{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;padding:12px 18px;border-bottom:1px solid var(--line)}
+.sz-leiste>div:first-child{display:flex;flex-direction:column}
+.sz-leiste small{color:var(--mut);font-size:12.5px}
+.sz-papier{display:flex;align-items:center;gap:4px;margin-left:auto;background:#f4f4f5;border-radius:99px;padding:3px}
+.sz-papier span{font-size:12.5px;color:var(--mut);padding:0 8px}
+.sz-papier button{border:0;background:none;border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--txt)}
+.sz-papier button.on{background:var(--acc);color:#fff;font-weight:600}
+.sz-knoepfe{display:flex;gap:8px}
+.sz-buehne{flex:1;overflow:auto;padding:28px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.sz-seite{background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.35);flex:none}
+.sz-seite.a5{width:148mm;height:210mm}
+.sz-seite.a4{width:297mm;height:210mm;display:flex}
+.sz-seite.a4 .sz,.sz-seite.a4 .sz-frei{width:148.5mm;height:210mm}
+.sz-schnitt{width:0;border-left:1px dashed #b9b0a8;position:relative}
+.sz-schnitt::before{content:'✂';position:absolute;top:4mm;left:-2.2mm;color:#b9b0a8;font-size:12px}
+@media (max-width:700px){.sz-buehne{padding:14px}.sz-buehne.a5 .sz-seite{zoom:.6}.sz-buehne.a4 .sz-seite{zoom:.32}.sz-papier{margin-left:0}}
+
+/* ---------- der Zettel ---------- */
+.sz{width:148mm;height:210mm;padding:8mm 9mm 7mm;display:flex;flex-direction:column;gap:2.6mm;font-family:'Jost',system-ui,sans-serif;font-size:9.6pt;color:#2a1d18;line-height:1.3;overflow:hidden}
+.sz-kopf{display:flex;justify-content:space-between;align-items:stretch;gap:4mm;padding-bottom:2.6mm;border-bottom:.5mm solid #5C1A23}
+.sz-marke{display:flex;align-items:center;gap:3mm}
+.sz-marke img{height:15mm;width:auto}
+.sz-marke b{display:block;font-family:'CG',Georgia,serif;font-size:19pt;font-weight:600;color:#5C1A23;line-height:1}
+.sz-marke small{display:block;color:#7a6a60;font-size:8.5pt;margin-top:1mm;letter-spacing:.04em}
+.sz-ablage{border:.6mm solid #5C1A23;border-radius:2mm;min-width:36mm;padding:1.6mm 3mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.sz-ablage span{font-size:9pt;font-weight:500;letter-spacing:.12em;color:#5C1A23}
+.sz-ablage b{font-family:'CG',Georgia,serif;font-size:17pt;font-weight:600;line-height:1.05;text-transform:uppercase;letter-spacing:.03em}
+.sz-ablage small{font-size:10pt;font-weight:500}
+
+.sz-zeile{display:flex;align-items:center;gap:5mm}
+.sz-ueb label,.sz-zahl label,.sz-abg{display:inline-flex;align-items:center;gap:1.6mm;font-weight:500}
+.sz-box{width:4mm;height:4mm;border:.35mm solid #2a1d18;border-radius:.6mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt;line-height:1;font-weight:600;flex:none}
+.sz-box.an{color:#5C1A23;border-color:#5C1A23}
+.sz-uhr{margin-left:auto;flex:1}
+.sz-f{display:flex;align-items:baseline;gap:2mm;border-bottom:.25mm solid #cbbfb5;padding:1mm 0 .6mm;min-width:0}
+.sz-f span{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:#7a6a60;flex:none}
+.sz-f b{font-weight:500;font-size:10.4pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.sz-f b.sz-klein{font-size:9pt}
+.sz-block{display:flex;flex-direction:column;gap:1.2mm}
+.sz-zwei{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.sz-zwei.sz-block{display:grid}
+.sz-port b{font-size:12pt;font-weight:600}
+
+.sz-pos{width:100%;border-collapse:collapse;margin-top:.6mm}
+.sz-pos th{text-align:left;font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:#7a6a60;font-weight:500;border-bottom:.35mm solid #2a1d18;padding:0 0 1mm}
+.sz-pos th:last-child,.sz-pos td:last-child{text-align:right;width:17mm;padding-left:2mm;border-left:.25mm solid #cbbfb5}
+.sz-pos td{border-bottom:.25mm solid #cbbfb5;padding:1.3mm 0;vertical-align:top;font-size:10pt}
+.sz-pos td:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+.sz-pos tr.leer td{height:6.4mm}
+
+.sz-sonst{flex:1;display:flex;flex-direction:column;min-height:16mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 6.1mm,#cbbfb5 6.1mm,#cbbfb5 6.35mm);background-position:0 4mm}
+.sz-sonst span{display:block;height:4mm;line-height:4mm;font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:#7a6a60}
+.sz-sonst p{font-size:9.6pt;line-height:6.35mm;margin:0}
+
+.sz-fuss{display:flex;justify-content:space-between;align-items:center;gap:4mm;border-top:.35mm solid #2a1d18;padding-top:2.2mm}
+.sz-zahl{display:flex;flex-wrap:wrap;gap:1.6mm 4.5mm;font-size:9.2pt}
+.sz-gesamt{border:.6mm solid #5C1A23;border-radius:2mm;padding:1.4mm 3.5mm;text-align:right;min-width:34mm}
+.sz-gesamt span{display:block;font-size:7.6pt;text-transform:uppercase;letter-spacing:.1em;color:#5C1A23}
+.sz-gesamt b{font-size:14.5pt;font-weight:600;font-variant-numeric:tabular-nums;min-height:1.2em;display:block}
+
+.sz-kanal{display:flex;align-items:center;flex-wrap:nowrap;gap:1.2mm;font-size:8pt;white-space:nowrap;color:#4a3a32;border-top:.25mm solid #cbbfb5;padding-top:2mm}
+.sz-kanal>span{font-size:7.6pt;text-transform:uppercase;letter-spacing:.08em;color:#7a6a60;margin-right:.5mm}
+.sz-kanal i{font-style:normal;padding:.2mm 1.1mm;border:.35mm solid transparent;border-radius:99px}
+.sz-kanal i.an{border-color:#5C1A23;color:#5C1A23;font-weight:600}
+.sz-abg{margin-left:auto;font-size:9.2pt}
+
+/* ---------- Drucken: nur die Zettel ---------- */
+@media print{
+  body.sz-druckt>*:not(#szOverlay){display:none!important}
+  body.sz-druckt{background:#fff!important}
+  body.sz-druckt .sz-overlay{position:static;background:none;display:block}
+  body.sz-druckt .sz-leiste{display:none}
+  body.sz-druckt .sz-buehne{display:block;padding:0;overflow:visible}
+  body.sz-druckt .sz-seite{box-shadow:none;zoom:1;break-after:page;page-break-after:always}
+  body.sz-druckt .sz-seite:last-child{break-after:auto;page-break-after:auto}
+  .sz,.sz *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
