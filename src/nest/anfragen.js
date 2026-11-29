@@ -247,7 +247,7 @@
       (a.status !== 'Storniert' ? '<div class="zf-bbazeile"><label class="zf-sw"><input type="checkbox" id="zfBBA"' + (a.bba ? ' checked' : '') + '> 💶 Bezahlung bei Abholung (BBA)</label><small>Kein Rechnungsversand, die Kundin zahlt bar oder mit Karte beim Abholen.</small></div>' : '') +
       '<label class="zf-l" for="zfNotiz">Notiz für dich</label><textarea id="zfNotiz" class="zf-notiz" placeholder="z. B. Aufschrift in Gold, Kerze mitgeben …">' + esc(a.notiz) + '</textarea>' +
       '<div class="zf-storno">' + (a.status !== 'Storniert'
-        ? '<button type="button" class="btn btn-sec btn-klein" id="zfStorno">✕ Bestellung stornieren</button><small>Die Kundin bekommt keine Mail. Die Bestellung bleibt unter „Abgesagt“ sichtbar.</small>'
+        ? '<button type="button" class="btn btn-sec btn-klein" id="zfStorno">✕ Bestellung stornieren</button><small>Die Kundin bekommt keine Mail. Ein Termin im Google Kalender wird gelöscht. Die Bestellung bleibt unter „Abgesagt“ sichtbar.</small>'
         : '<button type="button" class="btn btn-sec btn-klein" id="zfStornoZurueck">↩ Storno zurücknehmen</button><small>Versehentlich storniert? Damit ist sie wieder bestätigt.</small>') + '</div>' +
       '</div>';
 
@@ -367,9 +367,10 @@
         aktion({ aktion: 'status', nr: a.nr, status: 'Storniert' }).then(function (r) {
           if (!r || !r.ok) { R().laden(false); R().toast('Stornieren hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
           a.status = 'Storniert';
-          return stornoNotiz('Storniert').then(function () {
+          var kal = r.kalender;
+          return stornoNotiz('Storniert' + (kal === 'geloescht' ? ', Kalendertermin gelöscht,' : '')).then(function () {
             R().laden(false);
-            R().toast('Storniert ✓' + (warBest ? ' Falls der Termin in deinem Google Kalender steht, bitte dort selbst löschen.' : ''));
+            R().toast('Storniert ✓' + (kal === 'geloescht' ? ' Der Termin im Kalender ist gelöscht.' : kal === 'fehler' ? ' Den Termin im Google Kalender bitte selbst löschen.' : (kal === undefined && warBest) ? ' Falls der Termin in deinem Google Kalender steht, bitte dort selbst löschen.' : ''), kal === 'fehler');
             holen().then(function () { detail(a.nr); });
           });
         }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte Seite neu laden und prüfen, ob die Bestellung storniert ist.', true); });
@@ -382,8 +383,9 @@
         aktion({ aktion: 'status', nr: a.nr, status: 'Bestätigt' }).then(function (r) {
           if (!r || !r.ok) { R().laden(false); R().toast('Das hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
           a.status = 'Bestätigt';
-          return stornoNotiz('Storno zurückgenommen').then(function () {
-            R().laden(false); R().toast('Wieder bestätigt ✓');
+          var kal = r.kalender;
+          return stornoNotiz('Storno zurückgenommen' + (kal === 'eingetragen' ? ', Kalendertermin wieder eingetragen,' : '')).then(function () {
+            R().laden(false); R().toast('Wieder bestätigt ✓' + (kal === 'eingetragen' ? ' Der Termin ist wieder im Kalender.' : kal === 'fehler' ? ' Den Kalendertermin bitte selbst eintragen.' : ''), kal === 'fehler');
             holen().then(function () { detail(a.nr); });
           });
         }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte Seite neu laden.', true); });
