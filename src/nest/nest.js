@@ -18,6 +18,7 @@
     { id: 'anfragen', label: 'Anfragen', icon: 'M4 6h16v12H4zM4 7l8 6 8-6' },
     { id: 'nachrichten', label: 'Nachrichten', icon: 'M5 5h14v10H9l-4 4zM9 9h6M9 12h4' },
     { id: 'woche', label: 'Wochenplan', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4' },
+    { id: 'weihnachten', label: 'Weihnachten', icon: 'M12 3l1.6 3.6L17 8l-3.4 1.4L12 13l-1.6-3.6L7 8l3.4-1.4zM5 16h14l-1.5 5h-11z' },
     { id: 'kalender', label: 'Kalender', icon: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 14h2M13 14h2M9 17h2' },
     { id: 'kunden', label: 'Kunden', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5M16 4.5a3.3 3.3 0 0 1 0 6.3M18 14.8c1.7.7 2.8 2.5 3 5.2' },
     { gruppe: 'Website bearbeiten', art: 'web' },
@@ -301,6 +302,7 @@
     else if (id === 'anfragen') weg = window.SFAnfragen.liste() || Promise.resolve();
     else if (id === 'nachrichten') weg = window.SFAnfragen.nachrichten() || Promise.resolve();
     else if (id === 'woche') weg = window.SFAnfragen.woche() || Promise.resolve();
+    else if (id === 'weihnachten') weg = (window.SFWeihnachten && window.SFWeihnachten.seite()) || Promise.resolve();
     else if (id === 'kalender') weg = (window.SFKalender && window.SFKalender.seite()) || Promise.resolve();
     else if (id === 'kunden') weg = (window.SFKunden && window.SFKunden.liste()) || Promise.resolve();
     else weg = dateiEditor(n);
