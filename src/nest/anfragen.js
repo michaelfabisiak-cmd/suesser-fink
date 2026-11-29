@@ -246,6 +246,9 @@
       ((a.status === 'Bestätigt' || a.status === 'Abgeholt') ? '<div class="zf-haken"><label class="zf-sw"><input type="checkbox" id="zfAbgeholt"' + (a.abgeholt ? ' checked' : '') + '> ' + (a.uebergabe === 'Lieferung' ? 'Geliefert' : 'Abgeholt') + '</label><label class="zf-sw"><input type="checkbox" id="zfBezahlt"' + (a.bezahlt ? ' checked' : '') + '> Bezahlt</label></div>' : '') +
       (a.status !== 'Storniert' ? '<div class="zf-bbazeile"><label class="zf-sw"><input type="checkbox" id="zfBBA"' + (a.bba ? ' checked' : '') + '> 💶 Bezahlung bei Abholung (BBA)</label><small>Kein Rechnungsversand, die Kundin zahlt bar oder mit Karte beim Abholen.</small></div>' : '') +
       '<label class="zf-l" for="zfNotiz">Notiz für dich</label><textarea id="zfNotiz" class="zf-notiz" placeholder="z. B. Aufschrift in Gold, Kerze mitgeben …">' + esc(a.notiz) + '</textarea>' +
+      '<div class="zf-storno">' + (a.status !== 'Storniert'
+        ? '<button type="button" class="btn btn-sec btn-klein" id="zfStorno">✕ Bestellung stornieren</button><small>Die Kundin bekommt keine Mail. Die Bestellung bleibt unter „Abgesagt“ sichtbar.</small>'
+        : '<button type="button" class="btn btn-sec btn-klein" id="zfStornoZurueck">↩ Storno zurücknehmen</button><small>Versehentlich storniert? Damit ist sie wieder bestätigt.</small>') + '</div>' +
       '</div>';
 
     // Antwort-Karte
@@ -351,6 +354,41 @@
     });
     if ($('zfBearb')) $('zfBearb').onclick = function () { bearbeiten(a); };
     if ($('zfDruck')) $('zfDruck').onclick = function () { window.SFZettel.zeige([a]); };
+    function stornoNotiz(txt) {
+      var jetzt = new Date(), st = jetzt.getDate() + '.' + (jetzt.getMonth() + 1) + '. ' + String(jetzt.getHours()).padStart(2, '0') + ':' + String(jetzt.getMinutes()).padStart(2, '0');
+      a.notiz = (a.notiz ? a.notiz + '\n' : '') + txt + ' am ' + st;
+      return aktion({ aktion: 'notiz', nr: a.nr, text: a.notiz });
+    }
+    if ($('zfStorno')) $('zfStorno').onclick = function () {
+      var warBest = a.status === 'Bestätigt';
+      R().frage('Bestellung ' + a.nr + ' von ' + a.name + (a.tag ? ' (' + tagLang(a.tag) + ')' : '') + ' stornieren? Die Kundin bekommt keine Mail.', 'Stornieren', 'Abbrechen').then(function (ok) {
+        if (!ok) return;
+        R().laden(true, 'Wird storniert …');
+        aktion({ aktion: 'status', nr: a.nr, status: 'Storniert' }).then(function (r) {
+          if (!r || !r.ok) { R().laden(false); R().toast('Stornieren hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
+          a.status = 'Storniert';
+          return stornoNotiz('Storniert').then(function () {
+            R().laden(false);
+            R().toast('Storniert ✓' + (warBest ? ' Falls der Termin in deinem Google Kalender steht, bitte dort selbst löschen.' : ''));
+            holen().then(function () { detail(a.nr); });
+          });
+        }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte Seite neu laden und prüfen, ob die Bestellung storniert ist.', true); });
+      });
+    };
+    if ($('zfStornoZurueck')) $('zfStornoZurueck').onclick = function () {
+      R().frage('Storno von ' + a.nr + ' zurücknehmen? Die Bestellung ist dann wieder bestätigt.', 'Zurücknehmen', 'Abbrechen').then(function (ok) {
+        if (!ok) return;
+        R().laden(true, 'Wird gespeichert …');
+        aktion({ aktion: 'status', nr: a.nr, status: 'Bestätigt' }).then(function (r) {
+          if (!r || !r.ok) { R().laden(false); R().toast('Das hat nicht geklappt: ' + ((r && r.fehler) || 'unbekannter Fehler'), true); return; }
+          a.status = 'Bestätigt';
+          return stornoNotiz('Storno zurückgenommen').then(function () {
+            R().laden(false); R().toast('Wieder bestätigt ✓');
+            holen().then(function () { detail(a.nr); });
+          });
+        }).catch(function () { R().laden(false); R().toast('Verbindung unterbrochen. Bitte Seite neu laden.', true); });
+      });
+    };
     var nt = null;
     $('zfNotiz').oninput = function () { var v = this.value; clearTimeout(nt); nt = setTimeout(function () { a.notiz = v; still({ aktion: 'notiz', nr: a.nr, text: v }, 'Notiz gespeichert'); }, 1200); };
   }
@@ -394,7 +432,9 @@
       var felder = {
         'Uhrzeit': $('bfZeit').value.trim(), 'Übergabe': ueb, 'Lieferadresse': ueb === 'Lieferung' ? $('bfAdr').value.trim() : '',
         'Positionen': pos.join('\n'), 'Anlass': $('bfAnlass').value.trim(), 'Personen': $('bfPers').value.trim(), 'Betrag €': betrag,
-        'Nachricht': $('bfNachr').value.trim(), 'Name': $('bfName').value.trim() || a.name, 'Telefon': $('bfTel').value.trim(), 'E-Mail': $('bfMail').value.trim()
+        'Nachricht': $('bfNachr').value.trim(), 'Name': $('bfName').value.trim() || a.name, 'Telefon': $('bfTel').value.trim(), 'E-Mail': $('bfMail').value.trim(),
+        // Das Script liest das Datum aus felder.termin (vorher nur oben mitgeschickt → Datum wurde nie gespeichert)
+        'termin': $('bfDatum').value
       };
       R().laden(true, 'Wird gespeichert …');
       aktion({ aktion: 'aendern', nr: a.nr, termin: $('bfDatum').value, felder: felder }).then(function (r) {

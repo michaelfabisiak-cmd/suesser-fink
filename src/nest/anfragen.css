@@ -167,3 +167,6 @@ small.zf-bba,span.zf-bba{margin-top:3px}
 .kd-anrede{margin-top:8px}
 .zf-bform input[type=date],.zf-bform input[type=tel],.zf-bform input[type=email]{width:100%;border:1px solid #d4d4d8;border-radius:8px;padding:9px 11px;font:inherit;background:#fff;min-height:42px}
 .zf-bform textarea{min-height:0}
+.zf-storno{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(92,26,35,.18)}
+.zf-storno small{color:#8a7666;font-size:12.5px}
+#zfStorno{color:#9b2c2c}
