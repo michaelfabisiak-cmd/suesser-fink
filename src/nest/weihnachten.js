@@ -50,7 +50,7 @@
     var art = k[2] ? 'Sackerl' : (/gold/i.test(k[1]) ? 'Goldkarton' : 'Dose'), rest = (k[4] || '').trim();
     var sorten = [], hinweis = '';
     teile.slice(1).forEach(function (t) {
-      if (/^Sorten:/i.test(t)) sorten = t.replace(/^Sorten:\s*/i, '').split(/,\s*/);
+      if (/^Sorten:/i.test(t)) sorten = t.replace(/^Sorten:\s*/i, '').replace(/\s*\(gleichmäßig aufgeteilt\)/i, '').split(/,\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
       else if (/^(Hinweis|Inhalt):/i.test(t)) { if (/^Hinweis/i.test(t)) hinweis = t.replace(/^Hinweis:\s*/i, ''); }
       else if (!/^(Verpackung|Größe):/i.test(t)) hinweis = hinweis ? hinweis + ' · ' + t : t;
     });
