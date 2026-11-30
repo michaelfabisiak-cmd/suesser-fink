@@ -3,16 +3,12 @@
   "schlusssatz": "Ich freue mich auf diese süßen Sonntagnachmittage.",
   "orte": [
     {
-      "name": "Adventmarkt beim Oberlaaer Dorf-Wirt",
-      "beschreibung": "Sa 11 bis 20 Uhr · So 10 bis 19 Uhr",
+      "name": "Dorfmarkt Oberlaa",
+      "beschreibung": "Oberlaaerstr. 42 · Mit Köstlichkeiten vor Ort · 9 bis 14 Uhr",
       "termine": [
         {
-          "datum": "2026-11-21",
-          "anzeige": "Sa, 21. November"
-        },
-        {
-          "datum": "2026-11-22",
-          "anzeige": "So, 22. November"
+          "datum": "2026-12-05",
+          "anzeige": "Sa, 5. Dezember"
         }
       ]
     },
@@ -21,18 +17,8 @@
       "beschreibung": "Mit meiner Kuchenvitrine beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
       "termine": [
         {
-          "datum": "2026-11-29",
-          "anzeige": "So, 29. November"
-        }
-      ]
-    },
-    {
-      "name": "Dorfmarkt Oberlaa",
-      "beschreibung": "Mit Köstlichkeiten vor Ort · 9 bis 14 Uhr",
-      "termine": [
-        {
-          "datum": "2026-12-05",
-          "anzeige": "Sa, 5. Dezember"
+          "datum": "2026-12-13",
+          "anzeige": "So, 13. Dezember"
         }
       ]
     }
