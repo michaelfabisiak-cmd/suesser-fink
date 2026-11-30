@@ -8,6 +8,8 @@
   var REPO = 'michaelfabisiak-cmd/suesser-fink', BRANCH = 'main', API = 'https://api.github.com';
   var TOKEN_KEY = 'sf-redaktion-token';
   var SCHEMA = null, TOKEN = null, USER = null;
+  var NUR_BEST = false;   // Handy/Tablet ohne GitHub-Anmeldung: nur der Bereich Bestellungen
+  var ERLAUBT_OHNE_GITHUB = ['zentrale', 'anfragen', 'nachrichten', 'woche', 'weihnachten', 'kalender', 'kunden'];
   var M = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   var WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
@@ -123,6 +125,9 @@
     });
   }
   function dateiLesen(pfad) {
+    /* Ohne GitHub-Anmeldung (Handy/Tablet) nur lesen, das Repo ist öffentlich */
+    if (!TOKEN) return fetch('https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + encodeURI(pfad) + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('Lesen ' + r.status); return r.text(); }).then(function (t) { return { text: t, sha: null }; });
     return gh('/repos/' + REPO + '/contents/' + encodeURI(pfad) + '?ref=' + BRANCH).then(function (d) { return { text: b64dec(d.content), sha: d.sha }; });
   }
   /* Ein Commit mit allen Änderungen. dateien: [{pfad, text} | {pfad, b64} | {pfad, loeschen:true}]
@@ -257,6 +262,8 @@
     var s = $('side'); s.innerHTML = '';
     var box = s;
     NAV.forEach(function (b) {
+      if (NUR_BEST && b.gruppe && b.art !== 'best') { box = null; return; }
+      if (NUR_BEST && !b.gruppe && (!box || ERLAUBT_OHNE_GITHUB.indexOf(b.id) < 0)) return;
       if (b.gruppe) {
         if (b.zu) {
           var d = el('details', { class: 'nav-gr ' + b.art }); d.appendChild(el('summary', { text: b.gruppe }));
@@ -271,6 +278,9 @@
         onclick: function () { wechselErlaubt().then(function (ok) { if (ok) gehe(b.id); }); }
       }));
     });
+    if (window.SFGeraet && window.SFGeraet.hatSchluessel()) s.appendChild(el('button', { class: 'nav-geraet', html: '<span class="ni">📱</span><span class="nl">Handy oder Tablet verbinden</span>', onclick: function () { window.SFGeraet.dialog(); } }));
+    if (NUR_BEST) s.appendChild(el('div', { class: 'nav-nurbest' }, [el('p', { text: 'Auf diesem Gerät siehst du nur deine Bestellungen. Website bearbeiten geht am Laptop, oder hier nach einer Anmeldung.' }),
+      el('button', { class: 'btn btn-sec btn-klein', text: 'Für Website anmelden', onclick: anmelden })]));
     s.appendChild(el('a', { class: 'nav-web', href: '/', target: '_blank', rel: 'noopener', html: 'Website ansehen <span>↗</span>' }));
   }
   /* Brotkrümel über jeder Seite: immer ein Weg zurück ins Nest */
@@ -287,6 +297,7 @@
   window.SFBrot = brot;
   window.SFGehe = function (id) { wechselErlaubt().then(function (ok) { if (ok) gehe(id); }); };
   function gehe(id, nachher) {
+    if (NUR_BEST && ERLAUBT_OHNE_GITHUB.indexOf(id) < 0) id = 'zentrale';
     AKTIV = id; FOTOS = {}; setzeDirty(false);
     [].forEach.call($('side').querySelectorAll('button'), function (x) { x.classList.toggle('on', x.dataset.id === id); if (x.dataset.id === id && x.parentNode.tagName === 'DETAILS') x.parentNode.open = true; });
     try { history.replaceState(null, '', '#' + id); } catch (x) { }
@@ -1090,6 +1101,7 @@
 
   /* ---------- Start ---------- */
   function start() {
+    NUR_BEST = false; document.body.classList.remove('nur-best');
     $('vLogin').classList.add('hidden');
     laden(true, 'Anmeldung wird geprüft …');
     Promise.all([gh('/user'), gh('/repos/' + REPO), SCHEMA ? SCHEMA : fetch('schema.json?v=' + Date.now()).then(function (r) { return r.json(); })]).then(function (r) {
@@ -1110,13 +1122,50 @@
       else zeigLogin('Verbindung hat nicht geklappt. Bitte prüfe das Internet und lade die Seite neu.');
     });
   }
+  /* Handy/Tablet: nur mit Zugangsschlüssel, ohne GitHub. Zeigt nur den Bereich Bestellungen. */
+  function startOhneGithub() {
+    NUR_BEST = true; document.body.classList.add('nur-best');
+    $('vLogin').classList.add('hidden');
+    laden(true, 'Nest wird vorbereitet …');
+    (SCHEMA ? Promise.resolve(SCHEMA) : fetch('schema.json?v=' + Date.now()).then(function (r) { return r.json(); })).then(function (sc) {
+      SCHEMA = sc;
+      $('vApp').classList.remove('hidden');
+      $('av').innerHTML = '<img src="/icon-192.png" alt="">';
+      $('bLogout').textContent = 'Gerät abmelden';
+      seitenleiste();
+      if (window.SFAnfragen) window.SFAnfragen.zaehler();
+      var ziel = location.hash.slice(1); if (!navNach(ziel).id) ziel = 'zentrale';
+      if (/[?&]anfrage=/.test(location.search)) ziel = 'anfragen'; else if (/[?&]nachricht=/.test(location.search)) ziel = 'nachrichten';
+      gehe(ziel);
+    }).catch(function (e) { console.error(e); zeigLogin('Verbindung hat nicht geklappt. Bitte prüfe das Internet und lade die Seite neu.'); });
+  }
+  function geraetAbmelden() {
+    frage('Dieses Gerät vom Nest abmelden? Danach braucht es wieder einen Code vom Laptop.', 'Abmelden', 'Abbrechen').then(function (ja) {
+      if (!ja) return;
+      try { localStorage.removeItem('sf-zentrale-key'); localStorage.removeItem(TOKEN_KEY); } catch (x) { }
+      location.reload();
+    });
+  }
   window.addEventListener('hashchange', function () {
     var z = location.hash.slice(1); if (!SCHEMA || !navNach(z).id || z === AKTIV) return;
     wechselErlaubt().then(function (ok) { if (ok) gehe(z); else try { history.replaceState(null, '', '#' + AKTIV); } catch (x) { } });
   });
   $('brand').addEventListener('click', function (e) { e.preventDefault(); if (SCHEMA) window.SFGehe('zentrale'); });
   $('bLogin').addEventListener('click', anmelden);
-  $('bLogout').addEventListener('click', function () { wechselErlaubt().then(function (ok) { if (ok) { DIRTY = false; abmelden(); } }); });
-  try { TOKEN = localStorage.getItem(TOKEN_KEY); } catch (x) { }
-  if (TOKEN) start(); else zeigLogin();
+  $('bLogout').addEventListener('click', function () { if (NUR_BEST) { geraetAbmelden(); return; } wechselErlaubt().then(function (ok) { if (ok) { DIRTY = false; abmelden(); } }); });
+  /* „Mit Code verbinden“ auf der Anmeldeseite (Handy/Tablet) */
+  var bCode = $('bCode');
+  if (bCode && window.SFGeraet) bCode.addEventListener('click', function () {
+    bCode.classList.add('hidden');
+    window.SFGeraet.feld($('codeFeld'), function () { startOhneGithub(); });
+  });
+  function weiter() {
+    try { TOKEN = localStorage.getItem(TOKEN_KEY); } catch (x) { }
+    if (TOKEN) start();
+    else if (window.SFGeraet && window.SFGeraet.hatSchluessel()) startOhneGithub();
+    else zeigLogin();
+  }
+  var ausQr = window.SFGeraet && window.SFGeraet.ausAdresse();
+  if (ausQr) { laden(true, 'Gerät wird verbunden …'); ausQr.then(function () { toast('Verbunden ✓ Dieses Gerät ist jetzt eingerichtet.'); weiter(); }, function (e) { weiter(); setTimeout(function () { toast(e.message, true); }, 400); }); }
+  else weiter();
 })();

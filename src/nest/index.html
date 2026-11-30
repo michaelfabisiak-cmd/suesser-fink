@@ -7,12 +7,19 @@
 <title>Nest · Süßer Fink</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="nest.css?v=10">
+<link rel="manifest" href="/nest/nest.webmanifest">
+<meta name="theme-color" content="#5C1A23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="nest.css?v=11">
 <link rel="stylesheet" href="anfragen.css?v=5">
 <link rel="stylesheet" href="kunden.css?v=2">
 <link rel="stylesheet" href="kalender.css?v=1">
 <link rel="stylesheet" href="zettel.css?v=1">
-<link rel="stylesheet" href="weihnachten.css?v=1">
+<link rel="stylesheet" href="weihnachten.css?v=2">
+<link rel="stylesheet" href="geraet.css?v=1">
 </head>
 <body>
 
@@ -25,6 +32,12 @@
     <button class="btn btn-acc btn-gross" id="bLogin">Anmelden</button>
     <p class="login-klein">Die Anmeldung läuft über GitHub. Beim allerersten Mal fragt GitHub auf Englisch nach der Erlaubnis, dort auf <b>„Authorize“</b> klicken. Danach merkt sich der Browser die Anmeldung.</p>
     <p class="login-fehler hidden" id="loginFehler"></p>
+    <div class="login-code">
+      <p class="login-oder">Auf dem Handy oder Tablet?</p>
+      <button class="btn btn-sec btn-gross" id="bCode">Mit Code verbinden</button>
+      <div id="codeFeld"></div>
+      <p class="login-klein">Den Code bekommst du am Laptop im Nest unter <b>„Handy oder Tablet verbinden“</b>. Danach siehst du hier deine Bestellungen, ganz ohne GitHub.</p>
+    </div>
   </div>
 </section>
 
@@ -48,13 +61,15 @@
 <div class="toast" id="toast"></div>
 <div class="modal hidden" id="modal"><div class="modal-box"><p id="modalTxt"></p><div class="modal-btns"><button class="btn btn-sec" id="modalNein">Abbrechen</button><button class="btn btn-acc" id="modalJa">OK</button></div></div></div>
 
+<script src="qrcode.js?v=1"></script>
+<script src="geraet.js?v=1"></script>
 <script src="zettel.js?v=1"></script>
-<script src="anfragen.js?v=16"></script>
+<script src="anfragen.js?v=17"></script>
 <script src="kunden.js?v=4"></script>
 <script src="bestellung.js?v=2"></script>
 <script src="kalender.js?v=1"></script>
 <script src="auswertung.js?v=1"></script>
-<script src="weihnachten.js?v=2"></script>
-<script src="nest.js?v=15"></script>
+<script src="weihnachten.js?v=3"></script>
+<script src="nest.js?v=16"></script>
 </body>
 </html>

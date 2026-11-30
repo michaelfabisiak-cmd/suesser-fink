@@ -131,14 +131,10 @@
   function einrichten(main, fehler) {
     R().laden(false);
     main.innerHTML = '<div class="zf"><h1>Willkommen im Nest</h1><div class="card zf-setup">' +
-      '<b>Einmalig einrichten</b><p>Damit dieses Gerät deine Anfragen sehen darf, braucht es einmal den Zugangsschlüssel. Michael gibt ihn dir, er steht auch in deinem Sheet im Blatt „Einstellungen“.</p>' +
+      '<b>Dieses Gerät einmal verbinden</b><p>Öffne am Laptop das Nest und tippe links unten auf <b>„📱 Handy oder Tablet verbinden“</b>. Dort steht ein 6-stelliger Code. Den gibst du hier ein, fertig.</p>' +
       (fehler ? '<p class="zf-fehler">' + esc(fehler) + '</p>' : '') +
-      '<input type="password" id="zfKey" placeholder="Zugangsschlüssel" autocomplete="off"><button class="btn btn-acc" id="zfKeyOk">Speichern</button></div></div>';
-    $('zfKeyOk').onclick = function () {
-      var v = $('zfKey').value.trim(); if (!v) return;
-      try { localStorage.setItem(KEY_NAME, v); } catch (e) { }
-      liste();
-    };
+      '<div id="zfCode"></div></div></div>';
+    if (window.SFGeraet) window.SFGeraet.feld($('zfCode'), function () { location.reload(); });
   }
 
   /* ---------- Liste ---------- */
@@ -151,7 +147,7 @@
     R().laden(true, 'Anfragen werden geladen …');
     return holen().then(function () { R().laden(false); zeichneListe(); if (DEEP.a) { var d = DEEP.a; DEEP.a = null; deepWeg(); detail(d); } }).catch(function (e) {
       R().laden(false);
-      if (e.zugang) { try { localStorage.removeItem(KEY_NAME); } catch (x) { } einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      if (e.zugang) { try { localStorage.removeItem(KEY_NAME); } catch (x) { } einrichten(main, 'Dieses Gerät ist nicht mehr verbunden. Bitte mit einem neuen Code verbinden.'); return; }
       main.innerHTML = '<div class="zf"><h1>Anfragen</h1><div class="card">Die Anfragen konnten gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
     });
   }
@@ -478,7 +474,7 @@
       };
     }).catch(function (e) {
       R().laden(false);
-      if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      if (e.zugang) { einrichten(main, 'Dieses Gerät ist nicht mehr verbunden. Bitte mit einem neuen Code verbinden.'); return; }
       main.innerHTML = '<div class="zf"><div class="card">Konnte nicht geladen werden. Bitte Seite neu laden.</div></div>';
     });
   }
@@ -497,7 +493,7 @@
       R().laden(false); zeichneZentrale();
     }).catch(function (e) {
       R().laden(false);
-      if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      if (e.zugang) { einrichten(main, 'Dieses Gerät ist nicht mehr verbunden. Bitte mit einem neuen Code verbinden.'); return; }
       main.innerHTML = '<div class="zf"><div class="card">Das Nest konnte gerade nicht geladen werden. Bitte prüf das Internet und lade die Seite neu.</div></div>';
     });
   }
@@ -635,7 +631,7 @@
     R().laden(true, 'Nachrichten werden geladen …');
     return holeNachrichten().then(function () { R().laden(false); zeichneNachrichten(); if (DEEP.n) { var d = +DEEP.n; DEEP.n = null; deepWeg(); nachricht(d); } }).catch(function (e) {
       R().laden(false);
-      if (e.zugang) { einrichten(main, 'Der Schlüssel passt nicht. Bitte nochmal eingeben.'); return; }
+      if (e.zugang) { einrichten(main, 'Dieses Gerät ist nicht mehr verbunden. Bitte mit einem neuen Code verbinden.'); return; }
       main.innerHTML = '<div class="zf"><div class="card">Konnte nicht geladen werden. Bitte Seite neu laden.</div></div>';
     });
   }

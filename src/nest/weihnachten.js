@@ -1,7 +1,9 @@
 /* Süßer Fink · Nest: Weihnachten (Packliste)
    Nur Kekse und Weihnachtsprodukte, Torten bleiben draußen. Aufgebaut wie Anjutas Keks-Excel:
    Abholung, Kunde, Kanal, Zahlung, Gebinde, Mischung/Sorten als Kürzel, Zimtsterne, Elisen, Aranzini, Stollen klein/groß, Betrag.
-   „Gepackt“ merkt sich das Gerät. Drucken auf A4 quer, Herunterladen als Excel (CSV). Rechnet nur im Browser, speichert nichts. */
+   „Gepackt“ steht im Sheet (Spalte „Gepackt“, Script v23) und gilt damit auf Laptop, Tablet und Handy gleich.
+   Häkchen, die ein Gerät vorher nur bei sich gespeichert hatte, werden beim ersten Laden einmalig ins Sheet übernommen.
+   Drucken auf A4 quer, Herunterladen als Excel (CSV). */
 (function () {
   'use strict';
   var URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyZyFvddXPg7hKZQNbWyEa4aS_FhcTI4axRd7tznned8RWLDbnRt6IzFf8noaa8Q-7Gkw/exec';
@@ -32,8 +34,34 @@
   function eur(n) { n = Number(n) || 0; return '€ ' + n.toLocaleString('de-AT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function zahl(v) { if (typeof v === 'number') return v; var m = String(v || '').replace(/\./g, '').match(/(\d+(?:,\d{1,2})?)/); return m ? Number(m[1].replace(',', '.')) : 0; }
   function minuten(t) { var m = String(t || '').match(/(\d{1,2})(?:[:.](\d{2}))?/); if (!m) return /vorm|^vm/i.test(t) ? 540 : /mittag/i.test(t) ? 720 : /nachm|^nm/i.test(t) ? 900 : 9999; return (+m[1]) * 60 + (+(m[2] || 0)); }
-  function gepackt() { try { return JSON.parse(localStorage.getItem(PACK_KEY) || '{}'); } catch (e) { return {}; } }
-  function setzGepackt(nr, an) { var g = gepackt(); if (an) g[nr] = Date.now(); else delete g[nr]; try { localStorage.setItem(PACK_KEY, JSON.stringify(g)); } catch (e) { } }
+  var PACK = {}, GELADEN = 0, LAEUFT = {};
+  function gepackt() { return PACK; }
+  function aktion(obj) {
+    return fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()), {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(obj), redirect: 'follow'
+    }).then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.fehler) || 'Fehler'); return j; });
+  }
+  /* Sofort anzeigen, im Hintergrund ins Sheet schreiben. Klappt das nicht, Häkchen zurück und Bescheid geben. */
+  function setzGepackt(nr, an) {
+    if (an) PACK[nr] = 1; else delete PACK[nr];
+    LAEUFT[nr] = (LAEUFT[nr] || 0) + 1;
+    aktion({ aktion: 'gepackt', nr: nr, wert: !!an }).catch(function () {
+      if (an) delete PACK[nr]; else PACK[nr] = 1;
+      R().toast('„Gepackt“ konnte nicht gespeichert werden. Bitte Internet prüfen und nochmal antippen.', true);
+      if (location.hash === '#weihnachten') zeichne();
+    }).then(function () { LAEUFT[nr]--; });
+  }
+  /* Alte Häkchen, die nur auf diesem Gerät lagen (bis Nest v15), einmalig ins Sheet übernehmen */
+  function altesUebernehmen() {
+    var alt = {}; try { alt = JSON.parse(localStorage.getItem(PACK_KEY) || '{}'); } catch (e) { }
+    var nrs = Object.keys(alt).filter(function (nr) { return !PACK[nr] && ALLE.some(function (a) { return String(a.nr) === nr; }); });
+    if (!nrs.length) { try { localStorage.removeItem(PACK_KEY); } catch (e) { } return; }
+    nrs.forEach(function (nr) { PACK[nr] = 1; });
+    Promise.all(nrs.map(function (nr) { return aktion({ aktion: 'gepackt', nr: nr, wert: true }); })).then(function () {
+      try { localStorage.removeItem(PACK_KEY); } catch (e) { }
+      R().toast(nrs.length + (nrs.length === 1 ? ' Häkchen' : ' Häkchen') + ' von diesem Gerät ins Nest übernommen ✓');
+    }).catch(function () { /* bleibt lokal liegen, nächster Versuch beim nächsten Laden */ });
+  }
 
   function holen() {
     return fetch(URL_SCRIPT + '?key=' + encodeURIComponent(key()) + '&t=' + Date.now(), { redirect: 'follow' })
@@ -83,7 +111,7 @@
     var a = {
       nr: r['Nr'], status: r['Status'] || 'Neu', name: String(r['Name'] || ''), tel: String(r['Telefon'] || ''), tag: tag, zeit: String(r['Uhrzeit'] || ''),
       uebergabe: r['Übergabe'] || 'Abholung', adresse: r['Lieferadresse'] || '', quelle: r['Bestellart'] === 'Manuell' ? (r['Quelle'] || '') : 'Website',
-      bba: String(r['Zahlung'] || '').toUpperCase() === 'BBA', bezahlt: r['Bezahlt'] === true, abgeholt: r['Abgeholt'] === true || r['Status'] === 'Abgeholt',
+      gepackt: !!r['Gepackt'], bba: String(r['Zahlung'] || '').toUpperCase() === 'BBA', bezahlt: r['Bezahlt'] === true, abgeholt: r['Abgeholt'] === true || r['Status'] === 'Abgeholt',
       rechnung: re, betrag: zahl(r['Betrag €']) || zahl(r['Richtpreis']), notiz: notiz.replace(/\s*·?\s*aus Keks-Excel übernommen/, '').replace(/Rechnung\s+RG\S+\s*·?\s*/i, '').trim(),
       nachricht: String(r['Nachricht'] || ''), pos: pos
     };
@@ -107,15 +135,25 @@
   function tagKopf(d) { return WTL[d.getDay()] + ', ' + d.getDate() + '. ' + MON[d.getMonth()]; }
 
   /* ---------- Seite ---------- */
-  function seite() {
+  function seite(still) {
     var main = $('main');
-    R().laden(true, 'Weihnachtsbestellungen werden geladen …');
+    if (!still) R().laden(true, 'Weihnachtsbestellungen werden geladen …');
     return holen().then(function (roh) {
       R().laden(false);
       ALLE = roh.map(norm).filter(function (a) { return a.pos.some(function (p) { return WEIHNACHT.test(p); }); });
+      var neu = {};
+      ALLE.forEach(function (a) { if (a.gepackt) neu[a.nr] = 1; });
+      Object.keys(LAEUFT).forEach(function (nr) { if (LAEUFT[nr] > 0) { if (PACK[nr]) neu[nr] = 1; else delete neu[nr]; } });   // gerade gespeicherte Häkchen nicht überschreiben
+      PACK = neu; GELADEN = Date.now();
+      altesUebernehmen();
       zeichne(main);
     });
   }
+  /* Packen zu zweit: wenn das Nest wieder in den Vordergrund kommt, frisch laden (Häkchen vom anderen Gerät) */
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && location.hash === '#weihnachten' && Date.now() - GELADEN > 20000 && !document.getElementById('wnOverlay'))
+      seite(true).catch(function () { });
+  });
   function zeichne(main) {
     main = main || $('main');
     var L = liste(), g = gepackt(), offen = L.filter(function (a) { return !g[a.nr]; }).length;
@@ -157,7 +195,7 @@
         '<td class="r">' + (a.betrag ? eur(a.betrag) : '') + '</td></tr>';
     });
     return h + '</tbody></table></div><p class="wn-legende"><b>Kürzel:</b> ' + SORTEN.map(function (s) { return s[1] + ' = ' + s[0]; }).join(' · ') +
-      '<br><b>Per:</b> T Telefon · M Mail · W WhatsApp · P persönlich · Web Website &nbsp; · &nbsp; „Gepackt“ merkt sich dieses Gerät.</p>';
+      '<br><b>Per:</b> T Telefon · M Mail · W WhatsApp · P persönlich · Web Website &nbsp; · &nbsp; „Gepackt“ sehen alle deine Geräte.</p>';
   }
   function zaehle(L) {
     var geb = {}, dazu = {};
