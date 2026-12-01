@@ -72,3 +72,5 @@ table.wn-t .wn-notiz{font-size:12.5px;color:var(--mut);max-width:220px}
   .wn-blatt,.wn-blatt *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media(max-width:600px){.wn-kpi b{font-size:22px}.wn-tabs button{padding:10px 12px}}
+.wn-summe{margin-bottom:14px}.wn-summe p{margin:4px 0 0;font-size:15px}.wn-summe p b{font-size:22px}
+.wn-hinweis{opacity:.7;font-style:italic}

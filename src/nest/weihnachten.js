@@ -22,7 +22,7 @@
   var KANAL = { 'E-Mail': 'M', 'Mail': 'M', 'Telefon': 'T', 'WhatsApp': 'W', 'Persönlich': 'P', 'Markt': 'P', 'Instagram': 'I' };
   var WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], WTL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
   var MON = ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-  var ZEITEN = [['woche', 'Nächste 7 Tage', 7], ['zwei', 'Nächste 14 Tage', 14], ['xmas', 'Bis Weihnachten', null], ['alle', 'Alle kommenden', 9999]];
+  var ZEITEN = [['woche', 'Nächste 7 Tage', 7], ['zwei', 'Nächste 14 Tage', 14], ['xmas', 'Bis Weihnachten', null], ['alle', 'Alle kommenden', 9999], ['saison', 'Ganze Saison', 0]];
   var ALLE = [], ZEIT = 'xmas', TAB = 'pack', MIT_NEU = true, MIT_ABGEHOLT = false;
 
   function $(i) { return document.getElementById(i); }
@@ -121,13 +121,16 @@
   }
   function zahlung(a) { return a.bezahlt ? 'bezahlt' : a.bba ? 'BBA' : a.rechnung ? 'Rechnung' : ''; }
   function kanal(a) { return a.quelle === 'Website' ? 'Web' : (KANAL[a.quelle] || ''); }
+  /* Ganze Saison: 1. Oktober bis 31. Jänner, inklusive schon abgeholter Bestellungen (für die Jahresauswertung) */
+  function saison() { var h = heute(), j = h.getMonth() >= 6 ? h.getFullYear() : h.getFullYear() - 1; return [new Date(j, 9, 1), new Date(j + 1, 1, 1)]; }
   function bis() { var z = ZEITEN.filter(function (x) { return x[0] === ZEIT; })[0]; return z[2] === null ? new Date(heute().getFullYear(), 11, 25) : plus(z[2]); }
   function liste() {
     var h = heute(), b = bis();
     return ALLE.filter(function (a) {
       if (a.status === 'Storniert' || !a.tag) return false;
-      if (!MIT_ABGEHOLT && a.abgeholt) return false;
       if (!MIT_NEU && a.status !== 'Bestätigt' && a.status !== 'Abgeholt') return false;
+      if (ZEIT === 'saison') { var sz = saison(); return a.tag >= sz[0] && a.tag < sz[1]; }
+      if (!MIT_ABGEHOLT && a.abgeholt) return false;
       return a.tag >= h && a.tag < b;
     }).sort(function (x, y) { return x.tag - y.tag || minuten(x.zeit) - minuten(y.zeit) || x.name.localeCompare(y.name); });
   }
@@ -160,17 +163,17 @@
     var h = '<div class="zf wn"><div class="zf-kopf"><div><h1>Weihnachten</h1><p class="zf-sub">Nur Kekse und Weihnachtsprodukte, Torten bleiben draußen. Zum Einpacken in der Backstube.</p></div>' +
       '<div class="kd-knoepfe"><button class="btn btn-sec btn-klein" id="wnCsv">⬇ Als Excel</button><button class="btn btn-acc btn-klein" id="wnDruck">🖨 Drucken</button></div></div>' +
       '<div class="wn-leiste"><div class="wn-chips">' + ZEITEN.map(function (z) { return '<button data-z="' + z[0] + '" class="' + (ZEIT === z[0] ? 'on' : '') + '">' + z[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="wn-opt"><label><input type="checkbox" id="wnNeu"' + (MIT_NEU ? ' checked' : '') + '> auch unbestätigte</label><label><input type="checkbox" id="wnAbg"' + (MIT_ABGEHOLT ? ' checked' : '') + '> auch abgeholte</label></div></div>' +
+      '<div class="wn-opt"><label><input type="checkbox" id="wnNeu"' + (MIT_NEU ? ' checked' : '') + '> auch unbestätigte</label>' + (ZEIT === 'saison' ? '<label class="wn-hinweis">inkl. abgeholte</label>' : '<label><input type="checkbox" id="wnAbg"' + (MIT_ABGEHOLT ? ' checked' : '') + '> auch abgeholte</label>') + '</div></div>' +
       '<div class="wn-kpi"><div class="card"><b>' + L.length + '</b><span>Bestellungen</span></div><div class="card"><b>' + offen + '</b><span>noch zu packen</span></div>' +
       '<div class="card"><b>' + L.reduce(function (s, a) { return s + a.kekse.reduce(function (t, k) { return t + k.n; }, 0); }, 0) + '</b><span>Kartons, Dosen, Sackerl</span></div>' +
       '<div class="card"><b>' + eur(L.reduce(function (s, a) { return s + a.betrag; }, 0)).replace(/,00$/, ',-') + '</b><span>Bestellwert</span></div></div>' +
       '<div class="wn-tabs"><button data-t="pack" class="' + (TAB === 'pack' ? 'on' : '') + '">Packliste</button><button data-t="menge" class="' + (TAB === 'menge' ? 'on' : '') + '">Verpackungen &amp; Stückzahlen</button></div>';
     h += TAB === 'pack' ? packliste(L, g) : mengen(L);
     main.innerHTML = h + '</div>';
-    [].forEach.call(main.querySelectorAll('[data-z]'), function (b) { b.onclick = function () { ZEIT = b.dataset.z; zeichne(); }; });
+    [].forEach.call(main.querySelectorAll('[data-z]'), function (b) { b.onclick = function () { ZEIT = b.dataset.z; if (ZEIT === 'saison') TAB = 'menge'; zeichne(); }; });
     [].forEach.call(main.querySelectorAll('[data-t]'), function (b) { b.onclick = function () { TAB = b.dataset.t; zeichne(); }; });
     $('wnNeu').onchange = function () { MIT_NEU = this.checked; zeichne(); };
-    $('wnAbg').onchange = function () { MIT_ABGEHOLT = this.checked; zeichne(); };
+    if ($('wnAbg')) $('wnAbg').onchange = function () { MIT_ABGEHOLT = this.checked; zeichne(); };
     [].forEach.call(main.querySelectorAll('[data-pack]'), function (c) { c.onchange = function () { setzGepackt(c.dataset.pack, c.checked); zeichne(); }; });
     [].forEach.call(main.querySelectorAll('[data-nr]'), function (x) { x.onclick = function () { if (window.SFAnfragen) window.SFAnfragen.detail(x.dataset.nr); }; });
     $('wnDruck').onclick = druck;
@@ -206,9 +209,13 @@
     return { geb: geb, dazu: dazu };
   }
   function mengen(L) {
-    var z = zaehle(L);
+    var z = zaehle(L), stk = 0, kg = 0;
+    L.forEach(function (a) { a.kekse.forEach(function (k) { stk += k.n; kg += k.n * k.g / 1000; }); });
+    var summe = '<div class="card wn-summe"><h3 class="wn-h">Kekse gesamt' + (ZEIT === 'saison' ? ' · ganze Saison' : '') + '</h3><p><b>' +
+      kg.toLocaleString('de-AT', { maximumFractionDigits: 1 }) + ' kg</b> in ' + stk + ' Kartons, Dosen und Sackerl · ' + L.length + (L.length === 1 ? ' Bestellung' : ' Bestellungen') + ' · ' +
+      eur(L.reduce(function (s, a) { return s + a.betrag; }, 0)).replace(/,00$/, ',-') + ' Bestellwert</p></div>';
     function zeilen(o) { var k = Object.keys(o).sort(function (a, b) { return a.localeCompare(b, 'de', { numeric: true }); }); return k.length ? k.map(function (x) { return '<li><span>' + esc(x) + '</span><b>' + o[x] + ' Stück</b></li>'; }).join('') : '<li><span>–</span></li>'; }
-    return '<div class="wn-grid"><div class="card"><h3 class="wn-h">Verpackungen</h3><ul class="wn-liste">' + zeilen(z.geb) + '</ul></div>' +
+    return summe + '<div class="wn-grid"><div class="card"><h3 class="wn-h">Verpackungen</h3><ul class="wn-liste">' + zeilen(z.geb) + '</ul></div>' +
       '<div class="card"><h3 class="wn-h">Weihnachtsprodukte</h3><ul class="wn-liste">' + zeilen(z.dazu) + '</ul></div></div>';
   }
 
