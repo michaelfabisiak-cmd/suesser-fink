@@ -17,8 +17,20 @@
       "beschreibung": "Mit meiner Kuchenvitrine beim Dorf-Wirt · jeden zweiten Sonntag ab 14 Uhr",
       "termine": [
         {
-          "datum": "2026-12-13",
-          "anzeige": "So, 13. Dezember"
+          "datum": "2027-01-10",
+          "anzeige": "So, 10. Jänner"
+        },
+        {
+          "datum": "2027-01-24",
+          "anzeige": "So, 24. Jänner"
+        },
+        {
+          "datum": "2027-02-07",
+          "anzeige": "So, 7. Februar"
+        },
+        {
+          "datum": "2027-02-21",
+          "anzeige": "So, 21. Februar"
         }
       ]
     }
