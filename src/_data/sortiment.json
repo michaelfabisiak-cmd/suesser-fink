@@ -66,6 +66,12 @@
   "tortenSub": "Meine Klassiker. Innen leichter als gewohnt, im Geschmack dafür kräftiger.",
   "torten": [
     {
+      "name": "Punschtorte mit Neujahrsgruß",
+      "allergene": "A · C · F · G · H",
+      "text": "Flaumige Orangenpunschmasse, hauchdünn mit rosa Fondant glasiert und mit Neujahrsgruß 2027 verziert",
+      "foto": "/assets/img/uploads/neujahrstorte-cremefarben-m2el.jpg"
+    },
+    {
       "name": "Tirmaisutorte",
       "text": "in Kaffee-Amaretto getränkte Biskotten mit himmlisch leichter Mascarponecreme",
       "allergene": "A · C · F · G",
@@ -143,12 +149,6 @@
       "fotoAlt": "Schokolade & Frucht von Süßer Fink, ganze Torte",
       "fotoSchnitt": "/assets/img/torten/schokolade-frucht-schnitt.jpg",
       "fotoVariante": "/assets/img/torten/schokolade-orange.jpg"
-    },
-    {
-      "name": "Punschtorte mit Neujahrsgruß",
-      "allergene": "A · C · F · G · H",
-      "text": "Flaumige Orangenpunschmasse, hauchdünn mit rosa Fondant glasiert und mit Neujahrsgruß 2027 verziert",
-      "foto": "/assets/img/uploads/neujahrstorte-cremefarben-m2el.jpg"
     }
   ],
   "tortenPreise": [
