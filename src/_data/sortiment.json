@@ -265,7 +265,7 @@
     {
       "id": "bruchschokolade",
       "name": "Bruchschokolade",
-      "neu": true,
+      "neu": false,
       "text": "Drei Sorten, von Hand gebrochen und mit Schleife verpackt. Das Mitbringsel aus Oberlaa. Tipp auf das Bild, dann siehst du alle drei.",
       "allergene": "je nach Sorte",
       "varianten": [
