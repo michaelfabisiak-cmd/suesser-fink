@@ -312,6 +312,30 @@
       "foto": "/assets/img/schoko/krokant.jpg",
       "fotoSchnitt": "/assets/img/schoko/krokant-offen.jpg",
       "fotoAlt": "Bruchschokolade von Süßer Fink mit Bordeaux-Schleife"
+    },
+    {
+      "name": "Punschkrapferl",
+      "preise": [
+        {
+          "groesse": "einzeln",
+          "zusatz": "Würfel 4x4 cm",
+          "preis": "€ 3,50"
+        },
+        {
+          "groesse": "Geschenkbox klein",
+          "zusatz": "9 Stk.",
+          "preis": "€ 30,-"
+        },
+        {
+          "groesse": "Geschenkbox groß",
+          "zusatz": "15 Stk.",
+          "preis": "€ 45,-"
+        }
+      ],
+      "text": "flaumige in Orangenpunsch getränkte Biskuitmasse, hauch dünn mit rosa Fondant glasiert und verziert ",
+      "neu": true,
+      "foto": "/assets/img/uploads/img-3554-8g0u.jpg",
+      "id": "punschkrapferl"
     }
   ],
   "wunschTitel": "Deine Wunschtorte",
