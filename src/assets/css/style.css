@@ -1279,3 +1279,33 @@ nav a{white-space:nowrap}
 .nl-ok{margin:0;font-size:.95rem;color:var(--ink)}
 @media (max-width:760px){.nl-in{grid-template-columns:1fr}.nl{padding:32px 0 44px}}
 .af-nl{margin-top:10px}
+
+/* --- Silvester-Band auf der Startseite (Punschkrapferl) -------------------- */
+.sv{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#7A2632 0,#4A141C 52%,#2E0B11 100%);color:var(--vanille);padding:46px 0}
+.sv-himmel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sv-in{position:relative;display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr) 190px;gap:40px;align-items:center}
+.sv-bild{display:block;border-radius:24px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.sv-bild img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.sv-kicker{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#F0CF97}
+.sv h2{text-wrap:balance;color:var(--vanille);font-size:clamp(1.9rem,3.4vw,2.35rem);line-height:1.1;margin:8px 0 12px}
+.sv p{margin:0 0 16px;opacity:.94}
+.sv-preise{list-style:none;margin:0 0 22px;padding:0;max-width:400px}
+.sv-preise li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:8px 0;border-top:1px solid rgba(240,207,151,.32)}
+.sv-preise small{margin-left:8px;opacity:.78}
+.sv-preise b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:#F0CF97;font-variant-numeric:lining-nums;white-space:nowrap}
+.sv-btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.sv .sv-btn{background:#F0CF97;color:#4A141C;margin:0}
+.sv-frist{font-size:.9rem;opacity:.9}
+.sv-glaeser{width:100%;height:auto;overflow:visible}
+.sv-l{transform:translate(58px,24px) rotate(9deg);transform-origin:0 186px;animation:svL 5s ease-in-out infinite}
+.sv-r{transform:translate(142px,24px) rotate(-9deg);transform-origin:0 186px;animation:svR 5s ease-in-out infinite}
+.sv-kling{opacity:0;animation:svKling 5s ease-out infinite}
+.sv-glaeser .p{animation:svPerl 2.4s linear infinite}
+.sv-glaeser .p2{animation-duration:3s;animation-delay:-1s}.sv-glaeser .p3{animation-duration:2.7s;animation-delay:-1.8s}.sv-glaeser .p4{animation-duration:2.1s;animation-delay:-.6s}.sv-glaeser .p5{animation-duration:3.3s;animation-delay:-2.3s}
+@keyframes svL{0%,72%,100%{transform:translate(58px,24px) rotate(2deg)}82%,88%{transform:translate(58px,24px) rotate(8.5deg)}}
+@keyframes svR{0%,72%,100%{transform:translate(142px,24px) rotate(-2deg)}82%,88%{transform:translate(142px,24px) rotate(-8.5deg)}}
+@keyframes svKling{0%,80%{opacity:0}83%{opacity:1}95%,100%{opacity:0}}
+@keyframes svPerl{from{transform:translateY(0)}to{transform:translateY(-90px)}}
+@media(max-width:1000px){.sv-in{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:34px}.sv-glaeser{position:absolute;right:18px;top:-40px;width:90px;display:none}}
+@media(max-width:760px){.sv{padding:44px 0}.sv-in{grid-template-columns:1fr;gap:26px}.sv-glaeser{display:block;position:static;width:120px;margin:0 auto;order:-1}.sv-bild{max-width:340px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.sv-glaeser *{animation:none!important}}

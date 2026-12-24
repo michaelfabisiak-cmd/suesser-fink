@@ -1,0 +1,53 @@
+{# Silvester-Band auf der Startseite: Punschkrapferl. Verschwindet nach startseite.silvester.bis von selbst. #}
+{% set sv = startseite.silvester %}
+{% if sv and sv.an %}
+<section class="sv" id="silvester" data-bis="{{ sv.bis }}" aria-labelledby="svTitel">
+  <canvas class="sv-himmel" aria-hidden="true"></canvas>
+  <div class="wrap sv-in">
+    <a class="sv-bild" href="/sortiment/#punschkrapferl"><img src="{{ sv.foto }}" alt="{{ sv.fotoAlt }}" width="1200" height="1200" loading="lazy"></a>
+    <div class="sv-text">
+      <span class="sv-kicker">{{ sv.kicker }}</span>
+      <h2 id="svTitel">{{ sv.titel }}</h2>
+      <p>{{ sv.text }}</p>
+      {% for k in sortiment.klein %}{% if k.id == "punschkrapferl" %}
+      <ul class="sv-preise">{% for q in k.preise %}<li><span>{{ q.groesse }}{% if loop.index > 1 %}<small>{{ q.zusatz }}</small>{% endif %}</span><b>{{ q.preis }}</b></li>{% endfor %}</ul>
+      {% endif %}{% endfor %}
+      <div class="sv-btns"><a href="/anfrage/?weg=klein" class="btn sv-btn">{{ sv.button }}</a><span class="sv-frist" data-bis="{{ sv.fristBis }}" data-danach="{{ sv.fristDanach }}">{{ sv.frist }}</span></div>
+    </div>
+    <svg class="sv-glaeser" viewBox="0 0 200 230" aria-hidden="true">
+      <defs><linearGradient id="svSekt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DFA6"/><stop offset="1" stop-color="#C2955A"/></linearGradient>
+      <clipPath id="svKelch"><path d="M-17 34 L17 34 L14 100 Q12 122 0 124 Q-12 122 -14 100Z"/></clipPath></defs>
+      {% for seite in ["l", "r"] %}<g class="sv-{{ seite }}"><path d="M-17 34 L17 34 L14 100 Q12 122 0 124 Q-12 122 -14 100Z" fill="url(#svSekt)" opacity=".92"/>
+        <g clip-path="url(#svKelch)" fill="#FFFDF6"><circle class="p p1" cx="-6" cy="122" r="2.8"/><circle class="p p2" cx="4" cy="122" r="2.0"/><circle class="p p3" cx="9" cy="122" r="2.9"/><circle class="p p4" cx="-1" cy="122" r="2.3"/><circle class="p p5" cx="-10" cy="122" r="1.7"/></g>
+        <path d="M-19 10 L19 10 L14 100 Q12 122 0 124 Q-12 122 -14 100Z M0 124 V186 M-19 189 Q0 182 19 189" fill="rgba(255,253,246,.10)" stroke="#F3E3C3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-12 20 L-9 92" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45" fill="none"/></g>{% endfor %}
+      <g class="sv-kling" stroke="#F6DFA6" stroke-width="2.4" stroke-linecap="round"><path d="M100 22V8M86 26l-8-11M114 26l8-11"/></g>
+    </svg>
+  </div>
+</section>
+<script>
+(function () {
+  var s = document.getElementById('silvester'); if (!s) return;
+  if (new Date() > new Date(s.dataset.bis + 'T23:59:59')) { s.remove(); return; }
+  var fr = s.querySelector('.sv-frist'); if (fr && fr.dataset.bis && new Date() > new Date(fr.dataset.bis + 'T23:59:59')) fr.textContent = fr.dataset.danach;
+  var c = s.querySelector('canvas'), x = c.getContext('2d'), F = ['#F6DFA6', '#E0B878', '#F4A9B8', '#FFFDF6'], W, H, R = [], P = [], an = false, naechste = 0, letzte = 0;
+  var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mass() { var d = Math.min(2, window.devicePixelRatio || 1); W = s.clientWidth; H = s.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (ruhig) still(); }
+  function still() { x.clearRect(0, 0, W, H); [[.12, .2, 46], [.78, .1, 30], [.9, .22, 52]].forEach(function (b, k) { x.strokeStyle = F[k]; x.globalAlpha = .55; x.lineWidth = 1.6; for (var i = 0; i < 16; i++) { var a = i * Math.PI / 8; x.beginPath(); x.moveTo(b[0] * W + Math.cos(a) * b[2] * .35, b[1] * H + Math.sin(a) * b[2] * .35); x.lineTo(b[0] * W + Math.cos(a) * b[2], b[1] * H + Math.sin(a) * b[2]); x.stroke(); } }); }
+  function start() { var l = Math.random(), px = (W < 1000 ? .05 + l * .9 : l < .45 ? .03 + l * .62 : .79 + (l - .45) * .34) * W; R.push({ x: px, y: H + 5, vx: (Math.random() - .5) * 22, ziel: H * (.08 + Math.random() * .24), f: F[Math.floor(Math.random() * 3)] }); }
+  function platzen(r) { var n = W < 760 ? 60 : 100, g = (W < 760 ? 150 : 210) + Math.random() * 110; for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, v = g * (.25 + .75 * Math.sqrt(Math.random())); P.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, d: 1.5 + Math.random() * .9, f: i % 5 ? r.f : F[3] }); } }
+  function bild(t) {
+    if (!an) return; var d = Math.min(.04, (t - letzte) / 1000 || 0); letzte = t;
+    if (t > naechste) { start(); naechste = t + 700 + Math.random() * 900; }
+    x.clearRect(0, 0, W, H); x.lineCap = 'round';
+    R = R.filter(function (r) { var v = 130 + (r.y - r.ziel) * 1.5; r.y -= v * d; r.x += r.vx * d; var g = x.createLinearGradient(r.x, r.y, r.x, r.y + 46); g.addColorStop(0, r.f); g.addColorStop(1, 'rgba(246,223,166,0)'); x.globalAlpha = .9; x.strokeStyle = g; x.lineWidth = 2.4; x.beginPath(); x.moveTo(r.x, r.y); x.lineTo(r.x - r.vx * .12, r.y + 46); x.stroke(); if (r.y <= r.ziel + 4) { platzen(r); return false; } return true; });
+    P = P.filter(function (p) { p.t += d; if (p.t > p.d) return false; var b = Math.pow(.2, d); p.vx *= b; p.vy = p.vy * b + 26 * d; var ox = p.x, oy = p.y; p.x += p.vx * d; p.y += p.vy * d; x.globalAlpha = (1 - p.t / p.d) * .95; x.strokeStyle = p.f; x.lineWidth = 2; x.beginPath(); x.moveTo(ox - p.vx * .1, oy - p.vy * .1); x.lineTo(p.x, p.y); x.stroke(); return true; });
+    x.globalAlpha = 1; requestAnimationFrame(bild);
+  }
+  mass(); addEventListener('resize', mass);
+  if (ruhig) return;
+  function lauf(v) { if (v && !an) { an = true; letzte = performance.now(); naechste = 0; requestAnimationFrame(bild); } else if (!v) an = false; }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { lauf(e[0].isIntersecting); }).observe(s); else lauf(true);
+})();
+</script>
+{% endif %}
