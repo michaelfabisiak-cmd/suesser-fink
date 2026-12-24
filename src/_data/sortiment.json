@@ -1,6 +1,6 @@
 {
   "seoTitel": "Torten und Preise · Sortiment · Süßer Fink Wien-Oberlaa",
-  "seoBeschreibung": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis}, Wunschtorten ab {Wunschtortenpreis} pro Portion, Weihnachtsbäckerei ab {Kekspreis}. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+  "seoBeschreibung": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis}, Wunschtorten ab {Wunschtortenpreis} pro Portion, Christstollen ab {Preis Christstollen}. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
   "heroKicker": "Sortiment und Preise",
   "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
   "heroText": "Hier findest du meine Klassiker mit allen Preisen und darunter, was eine Wunschtorte kostet. Deine Größe ist nicht dabei? Ich backe dir jede Größe, von 3 Portionen bis zur Torte für 100 Gäste.",
@@ -72,7 +72,7 @@
       "foto": "/assets/img/uploads/neujahrstorte-cremefarben-m2el.jpg"
     },
     {
-      "name": "Tirmaisutorte",
+      "name": "Tiramisutorte",
       "text": "in Kaffee-Amaretto getränkte Biskotten mit himmlisch leichter Mascarponecreme",
       "allergene": "A · C · F · G",
       "foto": "/assets/img/uploads/biskottentorte-heller-kxnj.jpg"
@@ -213,7 +213,7 @@
       ],
       "text": "flaumige in Orangenpunsch getränkte Biskuitmasse, hauch dünn mit rosa Fondant glasiert und verziert ",
       "neu": true,
-      "foto": "/assets/img/uploads/img-3554-8g0u.jpg",
+      "foto": "/assets/img/uploads/punschkrapferl-quadrat.jpg",
       "id": "punschkrapferl",
       "allergene": "A · C · F · G · H"
     },
@@ -437,8 +437,8 @@
       "antwort": "Ich rechne in Portionen, nicht in Zentimetern. 6 Portionen passen für einen kleinen Kaffeetisch, 10 bis 16 für eine Familienfeier, 20 bis 35 für eine größere Feier. Für Hochzeiten und große Feste backe ich auch Torten für 100 Gäste und mehr, gerne mehrstöckig. Kleinere Torten ab 3 Portionen gibt es auf Anfrage."
     },
     {
-      "frage": "Kann ich Torte und Kekse in einer Anfrage bestellen?",
-      "antwort": "Ja. In der Anfrage legst du einfach alles hinein, was du möchtest: eine oder mehrere Torten, Kekse, Gugelhupf oder Schokolade. Termin und Kontaktdaten gibst du am Ende nur einmal an."
+      "frage": "Kann ich mehrere Dinge in einer Anfrage bestellen?",
+      "antwort": "Ja. In der Anfrage legst du einfach alles hinein, was du möchtest: eine oder mehrere Torten, Gugelhupf oder Schokolade. Termin und Kontaktdaten gibst du am Ende nur einmal an."
     },
     {
       "frage": "Gibt es vegane Torten oder Rücksicht auf Allergien?",
@@ -457,7 +457,7 @@
       "antwort": "Ich, Anjuta Fink. Ich bin Konditormeisterin und backe jede Torte selbst in meiner Backstube in Wien-Oberlaa. Süßer Fink ist ein geprüfter Meisterbetrieb. Deshalb ist die Zahl der Torten pro Tag begrenzt."
     }
   ],
-  "antwortBlock": "Preise bei Süßer Fink: Torten {Torten-Preisliste}, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen {Mousse-Preisliste}. Wunschtorten ab {Wunschtortenpreis} pro Portion, für 20 Gäste rund {Wunschtorte für 20 Gäste}. Essbarer Fotodruck {Fotodruckpreis} pro A4-Druck. Linzertorte {Preise Linzertorte}, Gugelhupf {Preis Gugelhupf}, Bruchschokolade ab {Preis Bruchschokolade}. Zu Weihnachten: Kekse im Goldkarton ab {Kekspreis} für 300 g, in der Keksdose ab {Keksdosenpreis}, Christstollen ab {Preis Christstollen}. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "antwortBlock": "Preise bei Süßer Fink: Torten {Torten-Preisliste}, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen {Mousse-Preisliste}. Wunschtorten ab {Wunschtortenpreis} pro Portion, für 20 Gäste rund {Wunschtorte für 20 Gäste}. Essbarer Fotodruck {Fotodruckpreis} pro A4-Druck. Linzertorte {Preise Linzertorte}, Gugelhupf {Preis Gugelhupf}, Bruchschokolade ab {Preis Bruchschokolade}. Christstollen ab {Preis Christstollen}, Elisenlebkuchen {Preis Elisenlebkuchen}. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
   "wunschFoto": "/assets/img/torten/wunschtorte-hochzeit.jpg",
   "wunschFotoAlt": "Hochzeitstorte von Süßer Fink, als Wunschtorte gebacken",
   "wunschAnkerTitel": "Was eine Wunschtorte kostet",
@@ -484,9 +484,10 @@
   ],
   "wunschDekorTitel": "Das Dekor kommt dazu",
   "weihnachten": {
-    "an": false,
+    "an": true,
+    "kekseAn": false,
     "titel": "Weihnachtsbäckerei",
-    "intro": "Zehn Sorten aus meiner Backstube, frisch auf Bestellung gebacken. Am liebsten als bunte Mischung, im Goldkarton oder in der Keksdose.",
+    "intro": "Christstollen und Lebkuchen aus meiner Backstube, frisch auf Bestellung gebacken.",
     "foto": "/assets/img/weihnachten/keksdose-offen.jpg",
     "fotoAlt": "Weihnachtliche Keksdose von Süßer Fink, offen und mit Teebäckerei gefüllt",
     "packungen": [
@@ -551,6 +552,7 @@
       },
       {
         "name": "Zimtsterne",
+        "aus": true,
         "preise": [
           {
             "menge": "200 g",

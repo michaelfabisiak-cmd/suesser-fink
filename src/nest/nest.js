@@ -782,6 +782,7 @@
       CACHE[SORT] = null; CACHE[START] = null;
       Promise.all([holeDatei(SORT), holeDatei(START)]).then(function () {
         CACHE[SORT].daten.weihnachten.an = an;
+        if (an) CACHE[SORT].daten.weihnachten.kekseAn = true; /* neue Saison: Kekse wieder dabei */
         if ('neuAn' in CACHE[START].daten) CACHE[START].daten.neuAn = an;
         return speichereDateien('Weihnachtsbäckerei ' + (an ? 'eingeblendet' : 'ausgeblendet'), [SORT, START]);
       }).then(function () { toast(an ? 'Eingeblendet. In etwa einer Minute ist es auf der Website.' : 'Ausgeblendet. In etwa einer Minute ist es von der Website verschwunden.'); gehe('start'); }).catch(function () { });

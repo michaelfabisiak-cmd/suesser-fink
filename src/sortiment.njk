@@ -49,6 +49,7 @@ eleventyComputed:
   </div>
   <div class="wrap">
 
+    {% if w.kekseAn != false %}
     <div class="kekse-vorstellung">
       <h2 class="kd-h">{{ w.sortenTitel }}</h2>
       <p class="kd-intro">{{ w.sortenText }}</p>
@@ -78,6 +79,7 @@ eleventyComputed:
     </div>
 
     <h3 class="blocktitel" style="text-align:center">{{ w.dazuTitel }}</h3>
+    {% endif %}
     <div class="dazu-grid">
       {% for x in w.dazu %}{% if not x.aus %}
       <div class="dz">
@@ -97,6 +99,7 @@ eleventyComputed:
       </div>
       {% endif %}{% endfor %}
     </div>
+    {% if w.kekseAn == false %}<p class="note">Allergene in der Weihnachtsbäckerei: {{ w.kekseAllergene }}. Frag mich gerne nach einer bestimmten Sorte.</p>{% endif %}
     <p class="note">{{ w.dazuHinweis }} {{ w.hinweis }}</p>
     <div class="center" style="margin-top:22px"><a href="/anfrage/" class="btn btn-primary">Zur Anfrage</a>
       <a href="tel:{{ site.telefonLink }}" class="btn btn-ghost">{{ site.telefon }}</a></div>

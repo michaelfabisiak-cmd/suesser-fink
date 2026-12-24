@@ -96,7 +96,7 @@
           "availability": "https://schema.org/PreOrder",
           "url": "{{ site.url }}/sortiment/"
         },
-{% if sortiment.weihnachten.an %}
+{% if sortiment.weihnachten.an and sortiment.weihnachten.kekseAn != false %}
         {
           "@type": "Offer",
           "name": "Weihnachtsbäckerei, zehn Sorten Kekse",

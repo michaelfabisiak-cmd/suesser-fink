@@ -5,6 +5,7 @@ kurz: Zehn Sorten Kekse für deine Keksdose, dazu Christstollen, Zimtsterne und 
 bild: /assets/img/weihnachten/keksdose-offen.jpg
 bildAlt: Weihnachtliche Keksdose von Süßer Fink, offen und gefüllt mit Teebäckerei
 saison: true
+entwurf: true
 ---
 Ab sofort kannst du deine Weihnachtsbäckerei bei mir vorbestellen. Zehn Sorten backe ich heuer, von Vanillekipferl über Linzeraugen bis zu den Marillensternen.
 

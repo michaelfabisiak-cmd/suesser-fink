@@ -18,7 +18,7 @@
   "bestellSchritte": [
     {
       "titel": "Auswählen",
-      "text": "Torte, Wunschtorte, Kekse oder etwas Kleines. Leg alles in deine Anfrage."
+      "text": "Torte, Wunschtorte oder etwas Kleines. Leg alles in deine Anfrage."
     },
     {
       "titel": "Wunschtermin",
@@ -61,8 +61,8 @@
     {
       "icon": "stern",
       "titel": "Weihnachtsbäckerei",
-      "text": "Zehn Sorten Kekse als bunte Mischung, Stollen und Lebkuchen.",
-      "preis": "ab {Kekspreis}",
+      "text": "Christstollen, Elisenlebkuchen und Aranzini-Honiglebkuchen.",
+      "preis": "ab {Preis Elisenlebkuchen}",
       "link": "/sortiment/#weihnachten",
       "saison": true
     },

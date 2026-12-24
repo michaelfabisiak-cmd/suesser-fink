@@ -67,7 +67,9 @@
   var BERATUNG = { name: 'Sorte noch offen, bitte beraten', typ: 'Torte', preise: tortenTabelle, beratung: true };
   function sorteNach(name) { for (var i = 0; i < SORTEN.length; i++) if (SORTEN[i].name === name) return SORTEN[i]; return name === BERATUNG.name ? BERATUNG : null; }
   var weihnachtenAn = !!(SO.weihnachten && SO.weihnachten.an);
-  var KEKSDATEN = weihnachtenAn ? {
+  /* kekseAn: false = Kekse aus, Stollen und Lebkuchen bleiben */
+  var kekseAn = weihnachtenAn && SO.weihnachten.kekseAn !== false;
+  var KEKSDATEN = kekseAn ? {
     kekse: (SO.weihnachten.kekse || []).filter(aktiv), packungen: SO.weihnachten.packungen || []
   } : null;
   /* „Etwas Kleines“ kommt direkt aus dem Sortiment (eine einzige Stelle zum Pflegen).
@@ -98,7 +100,7 @@
   var BACKSTUBE = null;
   if (weihnachtenAn) {
     var dz = (SO.weihnachten.dazu || []).filter(aktiv);
-    BACKSTUBE = { gruppe: SO.weihnachten.dazuTitel || 'Dazu aus der Backstube', foto: dz[0] && dz[0].foto,
+    BACKSTUBE = { gruppe: kekseAn ? SO.weihnachten.dazuTitel || 'Dazu aus der Backstube' : 'Frisch aus der Backstube', foto: dz[0] && dz[0].foto,
       artikel: dz.reduce(function (a, d) { return a.concat((d.preise || []).map(function (q) { return { name: d.name + (q.menge ? ' ' + q.menge : ''), preis: num(q.preis) }; })); }, []) };
     if (!BACKSTUBE.artikel.length) BACKSTUBE = null;
   }
@@ -119,7 +121,7 @@
   /* ---------- Wege und Schritte ---------- */
   var TITEL = { start: 'Was darf es sein?', sorte: 'Sorte', groesse: 'Größe', anlass: 'Anlass', gaeste: 'Gäste', aussehen: 'Aussehen', geschmack: 'Geschmack',
     artikel: 'Auswahl', keksdose: 'Keksdose', backstube: 'Dazu', korb: 'Deine Anfrage', termin: 'Termin', kontakt: 'Kontakt', pruefen: 'Prüfen und senden' };
-  var WEGE = { klassiker: ['sorte', 'groesse'], wunsch: ['anlass', 'gaeste', 'aussehen', 'geschmack'], kekse: ['keksdose', 'backstube'], klein: ['artikel'] };
+  var WEGE = { klassiker: ['sorte', 'groesse'], wunsch: ['anlass', 'gaeste', 'aussehen', 'geschmack'], kekse: kekseAn ? ['keksdose', 'backstube'] : ['backstube'], klein: ['artikel'] };
   var WEGNAME = { klassiker: 'Torte aus dem Sortiment', wunsch: 'Wunschtorte', kekse: 'Weihnachtsbäckerei', klein: 'Etwas Kleines' };
   function schritte() {
     if (S.phase === 'ende') return ['korb', 'termin', 'kontakt', 'pruefen'];
@@ -328,8 +330,8 @@
     var ab = function (arr) { return arr.length ? Math.min.apply(null, arr) : 0; };
     var kleinAb = ab(kleinGruppen().reduce(function (a, g) { return a.concat(g.artikel.map(function (x) { return x.preis; })); }, []));
     var n = alleItems().length;
-    var h = kopf(n ? 'Was darf noch dazu?' : 'Was darf ich für dich backen?', n ? 'Du kannst so viel dazunehmen, wie du möchtest.' : 'Tipp einfach an, was am besten passt. Später kannst du noch mehr dazulegen, zum Beispiel eine zweite Torte oder Kekse.') + '<div class="af-grid af-grid-2">';
-    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse als bunte Mischung, Stollen, Zimtsterne, Lebkuchen.', 'ab € 18,50', 'af-card-saison');
+    var h = kopf(n ? 'Was darf noch dazu?' : 'Was darf ich für dich backen?', n ? 'Du kannst so viel dazunehmen, wie du möchtest.' : 'Tipp einfach an, was am besten passt. Später kannst du noch mehr dazulegen, zum Beispiel eine zweite Torte' + (kekseAn ? ' oder Kekse' : ' oder einen Gugelhupf') + '.') + '<div class="af-grid af-grid-2">';
+    if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', kekseAn ? 'Kekse als bunte Mischung, Stollen, Zimtsterne, Lebkuchen.' : 'Christstollen und Lebkuchen.', 'ab ' + (kekseAn || !BACKSTUBE ? '€ 18,50' : eur(Math.min.apply(null, BACKSTUBE.artikel.map(function (a) { return a.preis; })))), 'af-card-saison');
     h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Du wählst Sorte und Größe.', 'ab € 27,-');
     h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Deine Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit, auch mit Fotodruck. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
     h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (kleinGruppen().some(function (g) { return g.gruppe === 'Teebäckerei'; }) ? ', Teebäckerei' : '') + '.', 'ab ' + eur(kleinAb));
@@ -416,7 +418,8 @@
     return kopf('Deine Kekse', 'Erst die Verpackung, dann die Größe. Hinein kommt die bunte Mischung oder deine Lieblingssorten.') + '<div id="afKeksdose"></div>';
   };
   R.backstube = function () {
-    var h = kopf('Darf noch etwas dazu?', 'Christstollen, Zimtsterne und Lebkuchen frisch aus meiner Backstube. Das ist freiwillig, du kannst auch einfach weiter.');
+    var h = kekseAn ? kopf('Darf noch etwas dazu?', 'Christstollen, Zimtsterne und Lebkuchen frisch aus meiner Backstube. Das ist freiwillig, du kannst auch einfach weiter.')
+      : kopf('Was darf es sein?', 'Christstollen und Lebkuchen frisch aus meiner Backstube.');
     if (BACKSTUBE) h += gruppe(BACKSTUBE);
     return h;
   };
@@ -433,7 +436,7 @@
       else h += '<button type="button" class="af-edit" data-act="bearbeiten" data-val="' + esc(x.id) + '">Ändern</button>';
       h += '<button type="button" class="af-del" data-act="entfernen" data-val="' + esc(x.id) + '" aria-label="' + esc(x.titel) + ' entfernen">Entfernen</button></div></li>';
     });
-    h += '</ul><button type="button" class="af-mehr-btn" data-act="mehr"><span aria-hidden="true">+</span> Noch etwas dazu <em>Torte, Wunschtorte, Kekse oder etwas Kleines</em></button>';
+    h += '</ul><button type="button" class="af-mehr-btn" data-act="mehr"><span aria-hidden="true">+</span> Noch etwas dazu <em>Torte, Wunschtorte' + (kekseAn ? ', Kekse' : '') + ' oder etwas Kleines</em></button>';
     var g = gesamt(), ph = preisHtml(g);
     if (ph) h += '<div class="af-rv-preis"><span>Richtpreis</span><strong>' + ph + '</strong></div>';
     return h;
@@ -515,7 +518,7 @@
     if (ph) h += '<div class="af-rv-preis"><span>Richtpreis' + (S.uebergabe === 'liefern' ? ', zzgl. Lieferung' : '') + '</span><strong>' + ph + '</strong></div>';
     h += '</div><div class="af-trust"><p><strong>So geht es weiter:</strong> Ich lese deine Anfrage persönlich und melde mich spätestens am nächsten Werktag mit dem genauen Preis. Verbindlich wird es erst, wenn ich dir den Termin bestätige.</p></div>';
     h += '<label class="af-check af-dsgvo"><input type="checkbox" data-bind="dsgvo"' + (S.dsgvo ? ' checked' : '') + '><span>Ich bin einverstanden, dass meine Angaben (auch zu Allergien) zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="/datenschutz/" target="_blank">Datenschutzerklärung</a>. Für Bestellungen gelten die <a href="/bestellbedingungen/" target="_blank">Bestellbedingungen</a>.</span></label>';
-    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, ich möchte ab und zu Post aus der Süßer-Fink-Backstube: neue Sorten, Saisonstart und die Weihnachtskekse zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
+    h += '<label class="af-check af-nl"><input type="checkbox" data-bind="newsletter"' + (S.newsletter ? ' checked' : '') + '><span>Ja, ich möchte ab und zu Post aus der Süßer-Fink-Backstube: neue Sorten, Saisonstart und Termine zuerst. <small>Freiwillig, du kannst dich jederzeit mit einem Klick abmelden.</small></span></label>';
     /* Haken „Nein danke, keine Erinnerung“ kommt erst, wenn Anjuta die Service-Erinnerung einschaltet (siehe Vorschau 14.11.2026). */
     return h;
   };
@@ -546,7 +549,7 @@
         if (!S.keks.groesse) return 'Bitte wähl die Größe.';
         if (S.keks.inhalt === 'auswahl' && !S.keks.sorten.length) return 'Bitte tipp mindestens eine Sorte an, oder nimm die bunte Mischung.';
         return '';
-      case 'backstube': return keksdoseHatWas() || itemPreis().summe ? '' : 'Du hast noch keine Kekse gewählt. Geh einen Schritt zurück oder wähl hier etwas aus.';
+      case 'backstube': return keksdoseHatWas() || itemPreis().summe ? '' : kekseAn ? 'Du hast noch keine Kekse gewählt. Geh einen Schritt zurück oder wähl hier etwas aus.' : 'Bitte wähl etwas aus.';
       case 'korb': return alleItems().length ? '' : 'Leg zuerst etwas in deine Anfrage.';
       case 'termin':
         if (!S.termin) return 'Bitte wähl ein Datum.';
