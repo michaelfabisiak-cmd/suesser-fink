@@ -112,6 +112,7 @@
   "klein": [
     {
       "gruppe": "Teebäckerei",
+      "aus": true,
       "hinweis": "Gemischte Teebäckerei, auch außerhalb der Weihnachtszeit",
       "nurOhneWeihnachten": true,
       "artikel": [

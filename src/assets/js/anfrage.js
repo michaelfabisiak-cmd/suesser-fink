@@ -91,7 +91,7 @@
   }
   function kleinGruppen() {
     var aus = kleinAusSortiment(), namen = aus.map(function (g) { return g.gruppe.toLowerCase(); });
-    var extra = (A.klein || []).filter(function (g) { return !(g.nurOhneWeihnachten && weihnachtenAn) && namen.indexOf(String(g.gruppe).toLowerCase()) < 0; });
+    var extra = (A.klein || []).filter(function (g) { return !g.aus && !(g.nurOhneWeihnachten && weihnachtenAn) && namen.indexOf(String(g.gruppe).toLowerCase()) < 0; });
     return aus.concat(extra);
   }
   /* „Dazu aus der Backstube“ (Stollen, Lebkuchen …) kommt direkt aus der Weihnachtsbäckerei im Sortiment */
@@ -332,7 +332,7 @@
     if (weihnachtenAn) h += karte('weg', 'kekse', S.weg === 'kekse', 'stern', 'Weihnachtsbäckerei', 'Kekse als bunte Mischung, Stollen, Zimtsterne, Lebkuchen.', 'ab € 18,50', 'af-card-saison');
     h += karte('weg', 'klassiker', S.weg === 'klassiker', 'torte', 'Eine Torte aus meinem Sortiment', 'Fertige Sorten, fixe Preise. Du wählst Sorte und Größe.', 'ab € 27,-');
     h += karte('weg', 'wunsch', S.weg === 'wunsch', 'wunsch', 'Deine Wunschtorte', 'Für Geburtstag, Taufe, Hochzeit, auch mit Fotodruck. Wir planen sie gemeinsam.', 'ab € 6,50 pro Portion');
-    h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (weihnachtenAn ? '' : ', Teebäckerei') + '.', 'ab ' + eur(kleinAb));
+    h += karte('weg', 'klein', S.weg === 'klein', 'gugelhupf', 'Etwas Kleines', 'Gugelhupf, Linzertorte, Bruchschokolade' + (kleinGruppen().some(function (g) { return g.gruppe === 'Teebäckerei'; }) ? ', Teebäckerei' : '') + '.', 'ab ' + eur(kleinAb));
     h += '</div>';
     if (n) h += '<button type="button" class="af-more af-zurueck-korb" data-act="zumKorb">&larr; Zurück zu deiner Anfrage (' + n + ')</button>';
     return h;

@@ -484,7 +484,7 @@
   ],
   "wunschDekorTitel": "Das Dekor kommt dazu",
   "weihnachten": {
-    "an": true,
+    "an": false,
     "titel": "Weihnachtsbäckerei",
     "intro": "Zehn Sorten aus meiner Backstube, frisch auf Bestellung gebacken. Am liebsten als bunte Mischung, im Goldkarton oder in der Keksdose.",
     "foto": "/assets/img/weihnachten/keksdose-offen.jpg",
