@@ -1,6 +1,6 @@
 {
   "seoTitel": "Torten und Preise · Sortiment · Süßer Fink Wien-Oberlaa",
-  "seoBeschreibung": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis}, Wunschtorten ab {Wunschtortenpreis} pro Portion, Christstollen ab {Preis Christstollen}. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
+  "seoBeschreibung": "Torten ab {Tortenpreis} für 6 Portionen, Moussetörtchen ab {Moussepreis} und Wunschtorten ab {Wunschtortenpreis} pro Portion. Alle Preise und Allergene der Auftragskonditorei Süßer Fink in Wien-Oberlaa.",
   "heroKicker": "Sortiment und Preise",
   "heroTitel": "Weniger Zucker,<br>voller Geschmack.",
   "heroText": "Hier findest du meine Klassiker mit allen Preisen und darunter, was eine Wunschtorte kostet. Deine Größe ist nicht dabei? Ich backe dir jede Größe, von 3 Portionen bis zur Torte für 100 Gäste.",
@@ -24,7 +24,6 @@
     },
     {
       "name": "Zimt-Mousse mit Bratapfel",
-      "saison": true,
       "text": "Haselnuss-Krokantboden mit himmlischer Zimt-Mousse und aromatischem Bratapfelkompott.",
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-zimt-bratapfel.jpg",
@@ -34,7 +33,6 @@
     },
     {
       "name": "Maroni-Mousse mit Kirsche",
-      "saison": true,
       "text": "Saftiger Schokoladenboden mit säuerlichem Kirschkompott und süßer Maronimousse.",
       "allergene": "A · C · F · G · H",
       "foto": "/assets/img/torten/mousse-maroni-kirsche.jpg",
@@ -457,7 +455,7 @@
       "antwort": "Ich, Anjuta Fink. Ich bin Konditormeisterin und backe jede Torte selbst in meiner Backstube in Wien-Oberlaa. Süßer Fink ist ein geprüfter Meisterbetrieb. Deshalb ist die Zahl der Torten pro Tag begrenzt."
     }
   ],
-  "antwortBlock": "Preise bei Süßer Fink: Torten {Torten-Preisliste}, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen {Mousse-Preisliste}. Wunschtorten ab {Wunschtortenpreis} pro Portion, für 20 Gäste rund {Wunschtorte für 20 Gäste}. Essbarer Fotodruck {Fotodruckpreis} pro A4-Druck. Linzertorte {Preise Linzertorte}, Gugelhupf {Preis Gugelhupf}, Bruchschokolade ab {Preis Bruchschokolade}. Christstollen ab {Preis Christstollen}, Elisenlebkuchen {Preis Elisenlebkuchen}. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
+  "antwortBlock": "Preise bei Süßer Fink: Torten {Torten-Preisliste}, größere Torten bis 100 Gäste und mehr auf Anfrage. Moussetörtchen {Mousse-Preisliste}. Wunschtorten ab {Wunschtortenpreis} pro Portion, für 20 Gäste rund {Wunschtorte für 20 Gäste}. Essbarer Fotodruck {Fotodruckpreis} pro A4-Druck. Linzertorte {Preise Linzertorte}, Gugelhupf {Preis Gugelhupf}, Bruchschokolade ab {Preis Bruchschokolade}. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten.",
   "wunschFoto": "/assets/img/torten/wunschtorte-hochzeit.jpg",
   "wunschFotoAlt": "Hochzeitstorte von Süßer Fink, als Wunschtorte gebacken",
   "wunschAnkerTitel": "Was eine Wunschtorte kostet",
@@ -484,7 +482,7 @@
   ],
   "wunschDekorTitel": "Das Dekor kommt dazu",
   "weihnachten": {
-    "an": true,
+    "an": false,
     "kekseAn": false,
     "titel": "Weihnachtsbäckerei",
     "intro": "Christstollen und Lebkuchen aus meiner Backstube, frisch auf Bestellung gebacken.",

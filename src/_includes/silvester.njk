@@ -28,8 +28,10 @@
 <script>
 (function () {
   var s = document.getElementById('silvester'); if (!s) return;
-  if (new Date() > new Date(s.dataset.bis + 'T23:59:59')) { s.remove(); return; }
-  var fr = s.querySelector('.sv-frist'); if (fr && fr.dataset.bis && new Date() > new Date(fr.dataset.bis + 'T23:59:59')) fr.textContent = fr.dataset.danach;
+  /* Datum allein = bis Tagesende, mit Uhrzeit (2026-12-29T11:00) = genau bis dahin */
+  function ende(v) { return new Date(v.indexOf('T') > 0 ? v : v + 'T23:59:59'); }
+  if (new Date() > ende(s.dataset.bis)) { s.remove(); return; }
+  var fr = s.querySelector('.sv-frist'); if (fr && fr.dataset.bis && new Date() > ende(fr.dataset.bis)) fr.textContent = fr.dataset.danach;
   var c = s.querySelector('canvas'), x = c.getContext('2d'), F = ['#F6DFA6', '#E0B878', '#F4A9B8', '#FFFDF6'], W, H, R = [], P = [], an = false, naechste = 0, letzte = 0;
   var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mass() { var d = Math.min(2, window.devicePixelRatio || 1); W = s.clientWidth; H = s.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (ruhig) still(); }
