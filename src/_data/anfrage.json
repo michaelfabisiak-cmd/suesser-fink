@@ -14,6 +14,19 @@
   ],
   "vorlaufKlassiker": 4,
   "vorlaufWunschtorte": 14,
+  "sperren": [
+    {
+      "von": "2026-12-30",
+      "bis": "2026-12-31",
+      "ab": "2026-12-29T11:00:00+01:00",
+      "text": "Für 30. und 31. Dezember war am 29. Dezember um 11 Uhr Bestellschluss."
+    },
+    {
+      "von": "2027-01-01",
+      "bis": "2027-01-08",
+      "text": "Von 1. bis 8. Jänner mache ich eine kleine Auszeit."
+    }
+  ],
   "dankeTitel": "Deine Anfrage ist bei mir.",
   "dankeText": "Ich schaue mir deine Wünsche in Ruhe an und melde mich spätestens am nächsten Werktag mit allen Details und deinem Preis.",
   "antwortBlock": "So bestellst du bei Süßer Fink: Anfrage online über dieses Formular, telefonisch unter 0677 620 84 787 oder per Mail an office@suesser-fink.at. In eine Anfrage passen mehrere Dinge, zum Beispiel Torte und Gugelhupf. Anjuta Fink antwortet spätestens am nächsten Werktag mit Preis und Terminbestätigung. Vorlauf: 4 Tage für Klassiker, 2 Wochen für Wunschtorten. Abholung von 9 bis 11 Uhr oder von 15 bis 18 Uhr in der Hinteren Liesingbachstraße 25, 1100 Wien-Oberlaa.",

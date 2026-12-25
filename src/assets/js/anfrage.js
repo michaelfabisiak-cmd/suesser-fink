@@ -30,7 +30,9 @@
   function jahrVon(iso) { return +String(iso).slice(0, 4); }
   /* Ausgebuchte oder gesperrte Tage: kommen aus Anjutas Script (nur Daten, keine Namen). Klappt das Laden nicht, geht alles wie bisher. */
   var TAGE = null;
-  function ausgebucht(iso) { return !!(TAGE && iso && (TAGE.gesperrt.indexOf(iso) >= 0 || TAGE.voll.indexOf(iso) >= 0)); }
+  /* Feste Sperren aus anfrage.json (z. B. Bestellschluss Silvester, Urlaub). „ab“ = gilt erst ab diesem Zeitpunkt. */
+  function sperre(iso) { return iso ? (A.sperren || []).filter(function (s) { return iso >= s.von && iso <= s.bis && (!s.ab || new Date() >= new Date(s.ab)); })[0] || null : null; }
+  function ausgebucht(iso) { return !!sperre(iso) || !!(TAGE && iso && (TAGE.gesperrt.indexOf(iso) >= 0 || TAGE.voll.indexOf(iso) >= 0)); }
   function freieTage(iso, n) {
     var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), out = [];
     for (var k = 1; k <= 28 && out.length < n; k++) {
@@ -482,7 +484,7 @@
     var s = '<strong>' + esc(datumLang(S.termin)) + '</strong>, in ' + t + (t === 1 ? ' Tag' : ' Tagen');
     if (ausgebucht(S.termin)) {
       var fr = freieTage(S.termin, 3);
-      return '<p class="af-info af-warn"><strong>' + esc(datumLang(S.termin)) + '</strong>: An diesem Tag bin ich leider schon ausgebucht.' +
+      return '<p class="af-info af-warn"><strong>' + esc(datumLang(S.termin)) + '</strong>: ' + esc(sperre(S.termin) ? sperre(S.termin).text : 'An diesem Tag bin ich leider schon ausgebucht.') +
         (fr.length ? ' Frei wären zum Beispiel: ' + fr.map(function (x) { return '<button type="button" class="af-tagvorschlag" data-tag="' + x + '">' + esc(datumLang(x).replace(/ \d{4}$/, '')) + '</button>'; }).join(' ') : '') +
         ' Oder ruf mich an: <a href="tel:' + esc(D.site.telefonLink) + '">' + esc(D.site.telefon) + '</a></p>';
     }
@@ -555,7 +557,7 @@
         if (!S.termin) return 'Bitte wähl ein Datum.';
         if (tageBis(S.termin) < 1) return 'Bitte wähl ein Datum ab morgen.';
         if (nachSaison(S.termin)) return 'Die Weihnachtsbäckerei gibt es nur bis 31. Dezember. Bitte prüf das Datum.';
-        if (ausgebucht(S.termin)) return 'An diesem Tag bin ich leider schon ausgebucht. Bitte wähl einen anderen Tag.';
+        if (ausgebucht(S.termin)) return (sperre(S.termin) ? sperre(S.termin).text : 'An diesem Tag bin ich leider schon ausgebucht.') + ' Bitte wähl einen anderen Tag.';
         if (tageBis(S.termin) > 730) return 'Bitte prüf das Datum, das liegt mehr als zwei Jahre in der Zukunft.';
         if (!S.uebergabe) return 'Bitte wähl: abholen oder liefern.';
         if (S.uebergabe === 'abholen' && !S.zeit) return 'Bitte wähl eine Abholzeit.';
